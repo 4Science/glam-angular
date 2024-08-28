@@ -61,6 +61,7 @@ import { SearchResult } from '../../../../shared/search/models/search-result.mod
 import { followLink } from '../../../../shared/utils/follow-link-config.model';
 import { PaginationComponentOptions } from '../../../pagination/pagination-component-options.model';
 import { PaginatedSearchOptions } from '../../../search/models/paginated-search-options.model';
+import { MarkdownViewerComponent } from '../../../markdown-viewer/markdown-viewer.component';
 
 /**
  * Component representing the Grid component section.
@@ -77,6 +78,7 @@ import { PaginatedSearchOptions } from '../../../search/models/paginated-search-
     RouterLink,
     NgxSkeletonLoaderModule,
     NgTemplateOutlet,
+    MarkdownViewerComponent,
   ],
   standalone: true,
 })
