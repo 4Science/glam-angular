@@ -208,4 +208,45 @@ export class LocationService {
       throw Error(LocationErrorCodes.INVALID_COORDINATES);
     }
   }
+
+  /**
+   * Converts sexagesimal (DMS) coordinates to decimal degrees.
+   * Accepts formats like: "40° 26' 46" N, 79° 58' 56" W"
+   * @param sexagesimal string
+   * @returns {LocationDDCoordinates} decimal coordinates
+   */
+  public sexagesimalToDecimal(sexagesimal: string): LocationDDCoordinates | null {
+    // Helper to parse a single coordinate
+    function parseDMS(dms: string, isLat: boolean): number {
+      const regex = /([\d.]+)[°\s]+([\d.]+)['′\s]+([\d.]+)(?:["″\s]+)?([NSEW])?/i;
+      const match = dms.trim().match(regex);
+      if (!match) {
+        return NaN;
+      }
+      const deg = parseFloat(match[1]);
+      const min = parseFloat(match[2]);
+      const sec = parseFloat(match[3]);
+      let dir = match[4];
+      let dec = deg + min / 60 + sec / 3600;
+      if (dir) {
+        dir = dir.toUpperCase();
+        if ((isLat && dir === 'S') || (!isLat && dir === 'W')) {
+          dec = -dec;
+        }
+      }
+      return dec;
+    }
+
+    // Split input into latitude and longitude
+    const parts = sexagesimal.split(/,/).map(p => p.trim()).filter(Boolean);
+    if (parts.length < 2) {
+      return null;
+    }
+    const lat = parseDMS(parts[0], true);
+    const lon = parseDMS(parts[1], false);
+    if (isNaN(lat) || isNaN(lon)) {
+      return null;
+    }
+    return { latitude: lat, longitude: lon };
+  }
 }
