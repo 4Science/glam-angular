@@ -113,7 +113,7 @@ export const layoutBoxesMap = new Map<FieldRenderingType, MetadataBoxFieldRender
   } as MetadataBoxFieldRenderOptions],
   [FieldRenderingType.TAGSEARCH, {
     componentRef: TagSearchComponent,
-    structured: false,
+    structured: true,
   } as MetadataBoxFieldRenderOptions],
   [FieldRenderingType.LONGMARKDOWN, {
     componentRef: LongmarkdownComponent,
