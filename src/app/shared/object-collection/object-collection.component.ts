@@ -34,6 +34,7 @@ import { PaginatedList } from '../../core/data/paginated-list.model';
 import { RemoteData } from '../../core/data/remote-data';
 import { Context } from '../../core/shared/context.model';
 import { PageInfo } from '../../core/shared/page-info.model';
+import { SearchService } from '../../core/shared/search/search.service';
 import { ViewMode } from '../../core/shared/view-mode.model';
 import { isEmpty } from '../empty.util';
 import { ObjectDetailComponent } from '../object-detail/object-detail.component';
@@ -216,6 +217,11 @@ export class ObjectCollectionComponent implements OnInit {
   currentMode$: Observable<ViewMode>;
 
   /**
+   * Emits the current map mode
+   */
+  currentMapModes$: Observable<ViewMode[]>;
+
+  /**
    * The available view modes
    */
   viewModeEnum = ViewMode;
@@ -234,12 +240,15 @@ export class ObjectCollectionComponent implements OnInit {
    *    Router is a singleton service provided by Angular.
    * @param elementRef
    *    Used only to read DOM for the element width
+   * @param searchService
+   * @param platformId
    */
   constructor(
     private cdRef: ChangeDetectorRef,
     private route: ActivatedRoute,
     private router: Router,
     private elementRef: ElementRef,
+    private searchService: SearchService,
     @Inject(PLATFORM_ID) private platformId: any) {
   }
 
@@ -250,6 +259,9 @@ export class ObjectCollectionComponent implements OnInit {
         map((params) => isEmpty(params?.view) ? ViewMode.ListElement : params.view),
         distinctUntilChanged(),
       );
+
+    this.currentMapModes$ = this.searchService.getMapModes();
+
     if (isPlatformBrowser(this.platformId)) {
       const width = this.elementRef.nativeElement.offsetWidth;
       this.placeholderFontClass = setPlaceHolderAttributes(width);

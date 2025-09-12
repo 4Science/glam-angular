@@ -10,13 +10,24 @@ import {
   Router,
 } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
+import { TranslateModule } from '@ngx-translate/core';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { of as observableOf } from 'rxjs';
 
+import {
+  APP_CONFIG,
+  APP_DATA_SERVICES_MAP,
+} from '../../../config/app-config.interface';
+import { environment } from '../../../environments/environment.test';
+import { SearchService } from '../../core/shared/search/search.service';
 import { ViewMode } from '../../core/shared/view-mode.model';
+import { getMockSearchService } from '../mocks/search-service.mock';
 import { getMockThemeService } from '../mocks/theme-service.mock';
 import { ObjectDetailComponent } from '../object-detail/object-detail.component';
+import { ObjectGeospatialMapComponent } from '../object-geospatial-map/object-geospatial-map.component';
 import { ObjectGridComponent } from '../object-grid/object-grid.component';
 import { ThemedObjectListComponent } from '../object-list/themed-object-list.component';
+import { ObjectTableComponent } from '../object-table/object-table.component';
 import { RouterStub } from '../testing/router.stub';
 import { ThemeService } from '../theme-support/theme.service';
 import { ObjectCollectionComponent } from './object-collection.component';
@@ -35,18 +46,27 @@ describe('ObjectCollectionComponent', () => {
   };
   beforeEach(waitForAsync(async () => {
     await TestBed.configureTestingModule({
-      imports: [ObjectCollectionComponent],
+      imports: [ObjectCollectionComponent, TranslateModule.forRoot(), NgxSkeletonLoaderModule],
       providers: [
         { provide: ActivatedRoute, useValue: activatedRouteStub },
         { provide: Router, useClass: RouterStub },
         { provide: ThemeService, useValue: getMockThemeService() },
+        { provide: SearchService, useValue: getMockSearchService() },
+        { provide: APP_DATA_SERVICES_MAP, useValue: {} },
+        { provide: APP_CONFIG, useValue: environment },
         provideMockStore(),
       ],
       schemas: [NO_ERRORS_SCHEMA],
     })
       .overrideComponent(ObjectCollectionComponent, {
         remove: {
-          imports: [ ThemedObjectListComponent, ObjectGridComponent, ObjectDetailComponent],
+          imports: [
+            ThemedObjectListComponent,
+            ObjectGridComponent,
+            ObjectDetailComponent,
+            ObjectTableComponent,
+            ObjectGeospatialMapComponent,
+          ],
         },
       })
       .compileComponents();  // compile template and css

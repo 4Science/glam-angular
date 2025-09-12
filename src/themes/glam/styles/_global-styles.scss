@@ -125,3 +125,27 @@ ds-expandable-admin-sidebar-section {
     }
   }
 }
+
+.timeline-card-tooltip {
+  &.show {
+    opacity: 1;
+  }
+  .tooltip-inner {
+    max-width: unset;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: unset;
+    text-align: unset;
+  }
+
+  .arrow::before {
+    z-index: 5;
+  }
+
+  &.bs-tooltip-top {
+    .arrow::before{
+      border-top-color: var(--ds-timeline-bg-color);
+    }
+  }
+}

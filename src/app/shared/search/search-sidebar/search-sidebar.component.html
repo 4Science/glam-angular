@@ -12,6 +12,8 @@
         <ds-view-mode-switch *ngIf="showViewModes" class="d-none d-md-block"
                              [viewModeList]="viewModeList"
                              (changeViewMode)="changeViewMode.emit($event)"></ds-view-mode-switch>
+        <ds-map-mode-switch *ngIf="showMapModes" class="d-none d-md-block"
+                             [viewModeList]="viewModeList"></ds-map-mode-switch>
         <div class="sidebar-content">
             <ds-search-switch-configuration *ngIf="configurationList"
                                             [configurationList]="configurationList"

@@ -51,4 +51,22 @@
        <span class="fas fa-map"></span><span class="sr-only">{{'search.view-switch.show-geospatialMap' | translate}}</span>
     </button>
   }
+
+  @if (isToShow(viewModeEnum.Timeline)) {
+    <button
+      [attr.aria-current]="currentMode === viewModeEnum.Timeline"
+      [attr.aria-label]="'search.view-switch.show-timeline' | translate"
+       routerLink="."
+       [queryParams]="{view: 'timeline'}"
+       queryParamsHandling="merge"
+       (click)="switchViewTo(viewModeEnum.Timeline)"
+       routerLinkActive="active"
+       [class.active]="currentMode === viewModeEnum.Timeline"
+       class="btn btn-secondary"
+       [attr.data-test]="'timeline-view' | dsBrowserOnly">
+       <span class="fas fa-timeline"></span><span class="sr-only">{{'search.view-switch.show-timeline' | translate}}</span>
+    </button>
+  }
+
+
 </div>

@@ -413,6 +413,14 @@ export class SearchService implements OnDestroy {
   }
 
   /**
+   * get the current map mode list based on the current URL
+   * @returns {Observable<ViewMode>} The current view mode
+   */
+  getMapModes(): Observable<ViewMode[]> {
+    return this.routeService.getQueryParamMap().pipe(map((params) => params.getAll('map')));
+  }
+
+  /**
    * Changes the current view mode in the current URL
    * @param {ViewMode} viewMode Mode to switch to
    * @param {string[]} searchLinkParts
@@ -430,6 +438,54 @@ export class SearchService implements OnDestroy {
         this.paginationService.updateRouteWithUrl(this.searchConfigurationService.paginationID, hasValue(searchLinkParts) ? searchLinkParts : [this.getSearchLink()], pageParams, queryParams);
       });
   }
+
+  /**
+   * Toggle the map modes in the current URL
+   * @param {ViewMode | ViewMode[]} mapMode Mode to switch to
+   * @param {string[]} searchLinkParts
+   */
+  toggleMapMode(mapMode: ViewMode, searchLinkParts?: string[]) {
+    this.getMapModes().pipe(
+      take(1),
+      map((currentModesRaw) => {
+        let currentModes: ViewMode[] = Array.isArray(currentModesRaw)
+          ? currentModesRaw
+          : (currentModesRaw ? [currentModesRaw] : []);
+
+        if (currentModes.includes(mapMode)) {
+          currentModes = currentModes.filter((m) => m !== mapMode);
+        } else {
+          currentModes.push(mapMode);
+        }
+        return currentModes.length > 0 ? { map: currentModes } : {};
+      }),
+      switchMap((queryParams) =>
+        this.paginationService
+          .getCurrentPagination(
+            this.searchConfigurationService.paginationID,
+            new PaginationComponentOptions(),
+          )
+          .pipe(
+            take(1),
+            map((paginationOptions) => {
+              return { ...queryParams, page: paginationOptions.currentPage };
+            }),
+          ),
+      ),
+    ).subscribe((params) => {
+      const pageParams = { page: params.page };
+
+      this.paginationService.updateRouteWithUrl(
+        this.searchConfigurationService.paginationID,
+        hasValue(searchLinkParts) ? searchLinkParts : [this.getSearchLink()],
+        pageParams,
+        { map: params.map },
+      );
+    });
+  }
+
+
+
 
   /**
    * Send search event to rest api using angularitics

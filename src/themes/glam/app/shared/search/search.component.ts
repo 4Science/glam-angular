@@ -3,10 +3,23 @@ import {
   NgIf,
   NgTemplateOutlet,
 } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+} from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { Observable } from 'rxjs';
+import {
+  distinctUntilChanged,
+  map,
+} from 'rxjs/operators';
 
+import { ViewMode } from '../../../../../app/core/shared/view-mode.model';
+import { ObjectTimelineComponent } from '../../../../../app/shared/object-timeline/object-timeline.component';
 import { ItemExportModalLauncherComponent } from '../../../../../app/shared/search/item-export/item-export-modal-launcher/item-export-modal-launcher.component';
 import { SearchComponent as BaseComponent } from '../../../../../app/shared/search/search.component';
 import { SearchChartsComponent } from '../../../../../app/shared/search/search-charts/search-charts.component';
@@ -36,10 +49,38 @@ import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-swi
     ItemExportModalLauncherComponent,
     SearchLabelsComponent,
     NgTemplateOutlet,
+    ObjectTimelineComponent,
+    NgxSkeletonLoaderModule,
   ],
 })
 
 /**
  * This component renders a sidebar, a search input bar and the search results.
  */
-export class SearchComponent extends BaseComponent {}
+export class SearchComponent extends BaseComponent implements OnInit  {
+
+  protected readonly viewModeEnum = ViewMode;
+
+  route = inject(ActivatedRoute);
+
+  /**
+   * Emits the current view mode
+   */
+  currentMode$: Observable<ViewMode>;
+
+  /**
+   * Emits the current map mode
+   */
+  currentMapModes$: Observable<ViewMode[]>;
+
+  ngOnInit() {
+    super.ngOnInit();
+    this.currentMapModes$ = this.service.getMapModes();
+    this.currentMode$ = this.route
+      .queryParams
+      .pipe(
+        map((params) => params.map),
+        distinctUntilChanged(),
+      );
+  }
+}

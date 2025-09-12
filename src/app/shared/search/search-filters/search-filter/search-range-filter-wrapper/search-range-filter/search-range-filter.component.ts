@@ -41,6 +41,7 @@ import {
   isNotEmpty,
 } from '../../../../../empty.util';
 import { DebounceDirective } from '../../../../../utils/debounce.directive';
+import { FacetValues } from '../../../../models/facet-values.model';
 import {
   facetLoad,
   SearchFacetFilterComponent,
@@ -127,7 +128,35 @@ export class SearchRangeFilterComponent extends SearchFacetFilterComponent imple
     super.ngOnInit();
     this.initMin();
     this.initMax();
-    this.sub = this.getMinMaxParams().subscribe((minmax) => this.initRange(minmax));
+    this.sub =
+      this.getMinMaxParams()
+        .pipe(
+          switchMap((minmax: [string, string]) => {
+            return this.facetValues$.pipe(
+              map((values) => this.extractFacets(values, minmax)),
+            );
+          }),
+        )
+        .subscribe((minmax) => this.initRange(minmax));
+  }
+
+  private extractFacets(facets: FacetValues[], minmax: [string, string]): [string, string] {
+    let min = minmax[0], max = minmax[1];
+    const facet = facets[0];
+    const regex = new RegExp(
+      `^(-?[0-9]{1,4})(\\D?-\\D?)(-?[0-9]{1,4})$`,
+    );
+    if (!hasValue(min)) {
+      const facetMinValue = facet.page[0].value;
+      const parts = facetMinValue.match(regex);
+      min =  parts.length > 1 ? parts[1].trim() : `${this.min}`;
+    }
+    if (!hasValue(max)) {
+      const facetMaxValue = facet.page[facet.page.length - 1].value;
+      const parts = facetMaxValue.match(regex);
+      max =  parts.length > 3 ? parts[3].trim() : `${this.max}`;
+    }
+    return [min, max];
   }
 
   /**
@@ -163,8 +192,8 @@ export class SearchRangeFilterComponent extends SearchFacetFilterComponent imple
     return this.route.queryParamMap
       .pipe(
         map(paramMaps => [
-          paramMaps.get(this.filterConfig.paramName + RANGE_FILTER_MIN_SUFFIX) ?? `${this.min}`,
-          paramMaps.get(this.filterConfig.paramName + RANGE_FILTER_MAX_SUFFIX) ?? `${this.max}`,
+          paramMaps.get(this.filterConfig.paramName + RANGE_FILTER_MIN_SUFFIX),
+          paramMaps.get(this.filterConfig.paramName + RANGE_FILTER_MAX_SUFFIX),
         ]),
       );
   }

@@ -16,7 +16,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
-import { environment } from '../../../environments/environment';
 import { SearchService } from '../../core/shared/search/search.service';
 import { ViewMode } from '../../core/shared/view-mode.model';
 import {
@@ -62,14 +61,14 @@ export class ViewModeSwitchComponent implements OnInit, OnDestroy {
    * Subscription to unsubscribe OnDestroy
    * @private
    */
-  private sub: Subscription;
+  protected sub: Subscription;
 
   /**
    * Emits event when the user select a new view mode
    */
   @Output() changeViewMode: EventEmitter<ViewMode> = new EventEmitter<ViewMode>();
 
-  constructor(private searchService: SearchService, private router: Router) {
+  constructor(protected searchService: SearchService, protected router: Router) {
   }
 
   /**
@@ -78,9 +77,6 @@ export class ViewModeSwitchComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (isEmpty(this.viewModeList)) {
       this.viewModeList = [ViewMode.ListElement, ViewMode.GridElement];
-      if (environment.geospatialMapViewer.enableSearchViewMode) {
-        this.viewModeList.push(ViewMode.GeospatialMap);
-      }
     }
 
     this.sub = this.searchService.getViewMode().pipe(
