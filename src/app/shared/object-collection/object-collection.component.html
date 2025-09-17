@@ -1,3 +1,13 @@
+@if ((currentMapModes$ | async).includes(viewModeEnum.Timeline)) {
+  <div class="container mb-3 p-0">
+    @defer {
+      <ds-object-timeline [objects]="$any(objects?.payload.page) || []"></ds-object-timeline>
+    } @placeholder {
+      <ngx-skeleton-loader [theme]="{height: '400px', width: '100%'}"></ngx-skeleton-loader>
+    }
+  </div>
+}
+
 @if ((currentMapModes$ | async).includes(viewModeEnum.GeospatialMap)) {
   @defer {
     <ds-object-geospatial-map [objects]="objects">

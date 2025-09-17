@@ -22,10 +22,8 @@ import { FacetValue } from '../models/facet-value.model';
 import { FilterType } from '../models/filter-type.model';
 import { SearchFilterConfig } from '../models/search-filter-config.model';
 import { RemoteData } from './../../../core/data/remote-data';
-import { ActivatedRoute } from '@angular/router';
-import { MockActivatedRoute } from '../../mocks/active-router.mock';
-import { SearchChartsComponent } from './search-charts.component';
 import { SearchChartComponent } from './search-chart/search-chart.component';
+import { SearchChartsComponent } from './search-charts.component';
 
 describe('SearchChartsComponent', () => {
   let comp: SearchChartsComponent;
@@ -69,7 +67,6 @@ describe('SearchChartsComponent', () => {
       providers: [
         { provide: SearchService, useValue: searchServiceStub },
         { provide: SEARCH_CONFIG_SERVICE, useValue: searchConfigService },
-        { provide: ActivatedRoute, useValue: new MockActivatedRoute() },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(SearchChartsComponent, { remove: { imports: [SearchChartComponent] } }).compileComponents();

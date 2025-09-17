@@ -14,16 +14,6 @@
                   [refreshFilters]="refreshFilters"
                   [showChartsToggle]="showChartsToggle"></ds-search-charts>
 
-@if ((currentMapModes$ | async).includes(viewModeEnum.Timeline)) {
-  <div class="container mb-3">
-    @if((resultsRD$ | async)?.hasCompleted) {
-      <ds-object-timeline [objects]="(resultsRD$ | async)?.payload?.page || []"></ds-object-timeline>
-    } @else if ((initialized$ | async) !== true || (resultsRD$ | async) === null) {
-      <ngx-skeleton-loader [theme]="{height: '400px', width: '100%'}"></ngx-skeleton-loader>
-    }
-  </div>
-}
-
 <div *ngIf="!showSidebar && (initialized$ | async)">
   <ng-template *ngTemplateOutlet="searchContent"></ng-template>
 </div>

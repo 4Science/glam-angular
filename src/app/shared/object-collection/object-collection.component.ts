@@ -46,6 +46,7 @@ import { PaginationComponentOptions } from '../pagination/pagination-component-o
 import { setPlaceHolderAttributes } from '../utils/object-list-utils';
 import { CollectionElementLinkType } from './collection-element-link.type';
 import { ListableObject } from './shared/listable-object.model';
+import { ObjectTimelineComponent } from '../object-timeline/object-timeline.component';
 
 /**
  * Component that can render a list of listable objects in different view modes
@@ -55,7 +56,7 @@ import { ListableObject } from './shared/listable-object.model';
   styleUrls: ['./object-collection.component.scss'],
   templateUrl: './object-collection.component.html',
   standalone: true,
-  imports: [NgIf, ThemedObjectListComponent, NgClass, ObjectGridComponent, ObjectDetailComponent, AsyncPipe, ObjectTableComponent, ObjectGeospatialMapComponent, NgxSkeletonLoaderModule],
+  imports: [ThemedObjectListComponent, NgClass, ObjectGridComponent, ObjectDetailComponent, AsyncPipe, ObjectTableComponent, ObjectGeospatialMapComponent, NgxSkeletonLoaderModule, ObjectTimelineComponent],
 })
 export class ObjectCollectionComponent implements OnInit {
   /**

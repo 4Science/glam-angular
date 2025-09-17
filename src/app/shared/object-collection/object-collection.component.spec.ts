@@ -31,6 +31,7 @@ import { ObjectTableComponent } from '../object-table/object-table.component';
 import { RouterStub } from '../testing/router.stub';
 import { ThemeService } from '../theme-support/theme.service';
 import { ObjectCollectionComponent } from './object-collection.component';
+import { ObjectTimelineComponent } from '../object-timeline/object-timeline.component';
 
 describe('ObjectCollectionComponent', () => {
   let fixture: ComponentFixture<ObjectCollectionComponent>;
@@ -66,6 +67,7 @@ describe('ObjectCollectionComponent', () => {
             ObjectDetailComponent,
             ObjectTableComponent,
             ObjectGeospatialMapComponent,
+            ObjectTimelineComponent,
           ],
         },
       })
