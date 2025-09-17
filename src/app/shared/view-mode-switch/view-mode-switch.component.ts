@@ -12,6 +12,7 @@ import {
   RouterLink,
   RouterLinkActive,
 } from '@angular/router';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -24,7 +25,6 @@ import {
 } from '../empty.util';
 import { BrowserOnlyPipe } from '../utils/browser-only.pipe';
 import { currentPath } from '../utils/route.utils';
-import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 /**
  * Component to switch between list and grid views.

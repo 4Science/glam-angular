@@ -12,8 +12,8 @@ import {
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {
-  NgbPopover, NgbPopoverModule,
-  NgbTooltip,
+  NgbPopover,
+  NgbPopoverModule,
   NgbTooltipModule,
 } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';

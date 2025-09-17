@@ -2,7 +2,6 @@ import {
   AsyncPipe,
   isPlatformBrowser,
   NgClass,
-  NgIf,
 } from '@angular/common';
 import {
   ChangeDetectorRef,
@@ -42,11 +41,11 @@ import { ObjectGeospatialMapComponent } from '../object-geospatial-map/object-ge
 import { ObjectGridComponent } from '../object-grid/object-grid.component';
 import { ThemedObjectListComponent } from '../object-list/themed-object-list.component';
 import { ObjectTableComponent } from '../object-table/object-table.component';
+import { ObjectTimelineComponent } from '../object-timeline/object-timeline.component';
 import { PaginationComponentOptions } from '../pagination/pagination-component-options.model';
 import { setPlaceHolderAttributes } from '../utils/object-list-utils';
 import { CollectionElementLinkType } from './collection-element-link.type';
 import { ListableObject } from './shared/listable-object.model';
-import { ObjectTimelineComponent } from '../object-timeline/object-timeline.component';
 
 /**
  * Component that can render a list of listable objects in different view modes

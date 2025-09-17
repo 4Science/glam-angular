@@ -6,7 +6,8 @@ import {
 import {
   Component,
   inject,
- Input, OnInit,
+  Input,
+  OnInit,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
@@ -19,6 +20,7 @@ import {
 } from 'rxjs/operators';
 
 import { ViewMode } from '../../../../../app/core/shared/view-mode.model';
+import { MapModeSwitchComponent } from '../../../../../app/shared/map-mode-switch/map-mode-switch.component';
 import { ObjectTimelineComponent } from '../../../../../app/shared/object-timeline/object-timeline.component';
 import { ItemExportModalLauncherComponent } from '../../../../../app/shared/search/item-export/item-export-modal-launcher/item-export-modal-launcher.component';
 import { SearchComponent as BaseComponent } from '../../../../../app/shared/search/search.component';
@@ -29,7 +31,6 @@ import { ThemedSearchSidebarComponent } from '../../../../../app/shared/search/s
 import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form/themed-search-form.component';
 import { PageWithSidebarComponent } from '../../../../../app/shared/sidebar/page-with-sidebar.component';
 import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-switch/view-mode-switch.component';
-import { MapModeSwitchComponent } from '../../../../../app/shared/map-mode-switch/map-mode-switch.component';
 
 @Component({
   selector: 'ds-themed-search',

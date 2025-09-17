@@ -28,10 +28,10 @@ import { ObjectGeospatialMapComponent } from '../object-geospatial-map/object-ge
 import { ObjectGridComponent } from '../object-grid/object-grid.component';
 import { ThemedObjectListComponent } from '../object-list/themed-object-list.component';
 import { ObjectTableComponent } from '../object-table/object-table.component';
+import { ObjectTimelineComponent } from '../object-timeline/object-timeline.component';
 import { RouterStub } from '../testing/router.stub';
 import { ThemeService } from '../theme-support/theme.service';
 import { ObjectCollectionComponent } from './object-collection.component';
-import { ObjectTimelineComponent } from '../object-timeline/object-timeline.component';
 
 describe('ObjectCollectionComponent', () => {
   let fixture: ComponentFixture<ObjectCollectionComponent>;

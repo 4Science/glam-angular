@@ -201,10 +201,10 @@ export class SearchChartsComponent implements OnInit {
     if (hasValue(filterConfig)) {
       return this.searchConfigService.searchOptions.pipe(
         switchMap((options) => {
-            return this.searchService.getFacetValuesFor(filterConfig, 1, options).pipe(
-              filter((RD) => !RD.isLoading),
-              map((valuesRD) => valuesRD.payload.totalElements > 0));
-          },
+          return this.searchService.getFacetValuesFor(filterConfig, 1, options).pipe(
+            filter((RD) => !RD.isLoading),
+            map((valuesRD) => valuesRD.payload.totalElements > 0));
+        },
         ));
     }
     return of(false);
