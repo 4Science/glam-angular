@@ -6,7 +6,7 @@ import {
 import {
   Component,
   inject,
-  OnInit,
+ Input, OnInit,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
@@ -29,6 +29,7 @@ import { ThemedSearchSidebarComponent } from '../../../../../app/shared/search/s
 import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form/themed-search-form.component';
 import { PageWithSidebarComponent } from '../../../../../app/shared/sidebar/page-with-sidebar.component';
 import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-switch/view-mode-switch.component';
+import { MapModeSwitchComponent } from '../../../../../app/shared/map-mode-switch/map-mode-switch.component';
 
 @Component({
   selector: 'ds-themed-search',
@@ -51,6 +52,7 @@ import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-swi
     NgTemplateOutlet,
     ObjectTimelineComponent,
     NgxSkeletonLoaderModule,
+    MapModeSwitchComponent,
   ],
 })
 
@@ -72,6 +74,11 @@ export class SearchComponent extends BaseComponent implements OnInit  {
    * Emits the current map mode
    */
   currentMapModes$: Observable<ViewMode[]>;
+
+  /**
+   * Whether to show the map mode switch
+   */
+  @Input() showMapModes = true;
 
   ngOnInit() {
     super.ngOnInit();

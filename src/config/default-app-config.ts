@@ -1130,6 +1130,7 @@ export class DefaultAppConfig implements AppConfig {
     issuedDateMetadataField: 'dc.date.issued',
     startDateMetadataField: 'dc.date.start',
     endDateMetadataField: 'dc.date.end',
+    authorMetadata: ['dc.contributor.author', 'dc.contributor.editor', 'dc.contributor.contributor', 'dc.creator', 'glam.type.coar'],
     intervalItemsColors: [
       '#8C54FF',
       '#7A47E8',

@@ -8,6 +8,7 @@
        (click)="switchViewTo(viewModeEnum.ListElement)"
        [class.active]="currentMode === viewModeEnum.ListElement"
        class="btn btn-secondary"
+       ngbTooltip="{{'search.view-switch.show-list' | translate}}"
        [attr.data-test]="'list-view' | dsBrowserOnly">
        <i class="fas fa-list"></i>
     </button>
@@ -20,6 +21,7 @@
        (click)="switchViewTo(viewModeEnum.GridElement)"
        [class.active]="currentMode === viewModeEnum.GridElement"
        class="btn btn-secondary"
+       ngbTooltip="{{'search.view-switch.show-grid' | translate}}"
        [attr.data-test]="'grid-view' | dsBrowserOnly">
        <i class="fas fa-th-large"></i>
     </button>
@@ -32,6 +34,7 @@
        (click)="switchViewTo(viewModeEnum.DetailedListElement)"
        [class.active]="currentMode === viewModeEnum.DetailedListElement"
        class="btn btn-secondary"
+       ngbTooltip="{{'search.view-switch.show-detail' | translate}}"
        [attr.data-test]="'detail-view' | dsBrowserOnly">
       <i class="far fa-square"></i>
     </button>
@@ -47,6 +50,7 @@
        routerLinkActive="active"
        [class.active]="currentMode === viewModeEnum.GeospatialMap"
        class="btn btn-secondary"
+       ngbTooltip="{{'search.view-switch.show-geospatialMap' | translate}}"
        [attr.data-test]="'geospatial-view' | dsBrowserOnly">
        <span class="fas fa-map"></span><span class="sr-only">{{'search.view-switch.show-geospatialMap' | translate}}</span>
     </button>
@@ -63,6 +67,7 @@
        routerLinkActive="active"
        [class.active]="currentMode === viewModeEnum.Timeline"
        class="btn btn-secondary"
+       ngbTooltip="{{'search.view-switch.show-timeline' | translate}}"
        [attr.data-test]="'timeline-view' | dsBrowserOnly">
        <span class="fas fa-timeline"></span><span class="sr-only">{{'search.view-switch.show-timeline' | translate}}</span>
     </button>

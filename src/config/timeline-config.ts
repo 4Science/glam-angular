@@ -39,4 +39,9 @@ export class TimelineConfig implements Config {
    */
   dotItemsColors?: string[];
 
+  /**
+   * A list of metadata fields to be used to represent the authors of an item in the timeline
+   */
+  authorMetadata?: string[];
+
 }

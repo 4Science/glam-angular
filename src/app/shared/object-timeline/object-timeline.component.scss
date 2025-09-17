@@ -3,7 +3,7 @@
   overflow: hidden; /* inner .rows will scroll */
   position: relative; /* anchor absolute nav buttons */
   padding: .5rem 0;
-  background: var(--ds-background, #fff);
+  background-color: #f8f9fa;
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: .25rem;
 }
@@ -115,7 +115,7 @@ button.nav:disabled {
   z-index: 4;
 
   ds-thumbnail {
-    width: var(--ds-thumbnail-max-width);
+    max-width: var(--ds-thumbnail-max-width);
   }
 
   .content {
@@ -137,7 +137,7 @@ button.nav:disabled {
 /* Horizontal variant */
 .timeline-container.horizontal {
   height: 380px; /* can be shorter since width scrolls */
-  padding: .75rem 0;
+  padding: .75rem 0 0;
 }
 
 .timeline.horizontal {
@@ -212,7 +212,7 @@ button.nav:disabled {
   top: 50%; /* anchor at center line vertically */
   left: 50%;
   transform: translateX(-.5rem) translateY(-50%);
-  background: #fff;
+  background-color: #f8f9fa;
   display: inline-block;
   padding: 0 4px;
   border-radius: 2px;

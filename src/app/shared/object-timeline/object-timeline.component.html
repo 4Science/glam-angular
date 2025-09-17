@@ -1,6 +1,7 @@
 @if (direction === 'horizontal') {
   <div class="timeline-container horizontal">
-    <button type="button" class="nav left pr-0" (click)="onArrowLeft()" [class.disabled]="atTop" [dsBtnDisabled]="atTop" aria-label="Previous">
+    <button type="button" class="nav left pr-0" (click)="onArrowLeft()" [class.disabled]="atTop" [dsBtnDisabled]="atTop"
+            aria-label="Previous">
       <i class="fa fa-fast-backward" aria-hidden="true"></i>
     </button>
     <div class="timeline horizontal">
@@ -9,7 +10,8 @@
         <div class="empty-state">No items to display.</div>
       }
       @if (datasetInitialized && entries?.length) {
-        <div class="rows horizontal d-flex justify-content-space-around position-relative" #rows (scroll)="onScroll()" (wheel)="onWheel($event)" (mouseenter)="onMouseEnter()"
+        <div class="rows horizontal d-flex justify-content-space-around position-relative" #rows (scroll)="onScroll()"
+             (wheel)="onWheel($event)" (mouseenter)="onMouseEnter()"
              (mouseleave)="onMouseLeave()" (mousemove)="onMouseMove($event)">
           <div class="h-separator flex-grow-1 flex-shrink-1" aria-hidden="true">
             <div class="h-separator-line"></div>
@@ -48,11 +50,11 @@
                                    [style.background]="it.connectorColorHex"
                                    aria-hidden="true"></div>
                               <div class="h-marker dot"
-                                   [ngbTooltip]="timelineCard"
+                                   [ngbPopover]="timelineCard"
                                    triggers="manual"
-                                   #t="ngbTooltip"
-                                   placement="top"
-                                   tooltipClass="timeline-card-tooltip"
+                                   #t="ngbPopover"
+                                   placement="auto"
+                                   popoverClass="timeline-card-tooltip"
                                    (click)="selectItem(it, t)"
                                    container="body"
                                    [style.left.px]="computeLeftPxAt(colIndex, it)"
@@ -61,7 +63,7 @@
                                    [style.box-shadow]="it.shadowCss"
                                    aria-hidden="true">
                                 <div class="h-100 w-100 p-0 m-0"
-                                     [ngbTooltip]="it.title"
+                                     [ngbTooltip]="selectedItem === it ? undefined : it.title"
                                      container="body"></div>
                               </div>
                             }
@@ -79,11 +81,11 @@
                                    [style.background]="it.connectorColorHex"
                                    aria-hidden="true"></div>
                               <div class="h-marker bar"
-                                   [ngbTooltip]="timelineCard"
+                                   [ngbPopover]="timelineCard"
                                    triggers="manual"
-                                   #t="ngbTooltip"
-                                   placement="top"
-                                   tooltipClass="timeline-card-tooltip"
+                                   #t="ngbPopover"
+                                   placement="auto"
+                                   popoverClass="timeline-card-tooltip"
                                    (click)="selectItem(it, t)"
                                    container="body"
                                    [style.left.px]="computeLeftPxAt(colIndex, it)"
@@ -113,11 +115,11 @@
                                    [style.background]="it.connectorColorHex"
                                    aria-hidden="true"></div>
                               <div class="h-marker dot"
-                                   [ngbTooltip]="timelineCard"
+                                   [ngbPopover]="timelineCard"
                                    triggers="manual"
-                                   #t="ngbTooltip"
-                                   placement="top"
-                                   tooltipClass="timeline-card-tooltip"
+                                   #t="ngbPopover"
+                                   placement="auto"
+                                   popoverClass="timeline-card-tooltip"
                                    (click)="selectItem(it, t)"
                                    container="body"
                                    [style.left.px]="computeLeftPxAt(colIndex, it)"
@@ -126,7 +128,7 @@
                                    [style.box-shadow]="it.shadowCss"
                                    aria-hidden="true">
                                 <div class="h-100 w-100 p-0 m-0"
-                                     [ngbTooltip]="it.title"
+                                     [ngbTooltip]="selectedItem === it ? undefined : it.title"
                                      container="body"></div>
                               </div>
                             }
@@ -144,11 +146,11 @@
                                    [style.background]="it.connectorColorHex"
                                    aria-hidden="true"></div>
                               <div class="h-marker bar"
-                                   [ngbTooltip]="timelineCard"
+                                   [ngbPopover]="timelineCard"
                                    triggers="manual"
-                                   #t="ngbTooltip"
-                                   placement="top"
-                                   tooltipClass="timeline-card-tooltip"
+                                   #t="ngbPopover"
+                                   placement="auto"
+                                   popoverClass="timeline-card-tooltip"
                                    (click)="selectItem(it, t)"
                                    container="body"
                                    [style.left.px]="computeLeftPxAt(colIndex, it)"
@@ -177,7 +179,8 @@
         </div>
       }
     </div>
-    <button type="button" class="nav right pr-0" (click)="onArrowRight()" [class.disabled]="atBottom" [dsBtnDisabled]="atBottom" aria-label="Next">
+    <button type="button" class="nav right pr-0" (click)="onArrowRight()" [class.disabled]="atBottom"
+            [dsBtnDisabled]="atBottom" aria-label="Next">
       <i class="fa fa-fast-forward" aria-hidden="true"></i>
     </button>
   </div>

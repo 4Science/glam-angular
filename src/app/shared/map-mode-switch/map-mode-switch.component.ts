@@ -9,12 +9,13 @@ import { environment } from '../../../environments/environment';
 import { ViewMode } from '../../core/shared/view-mode.model';
 import { BrowserOnlyPipe } from '../utils/browser-only.pipe';
 import { ViewModeSwitchComponent } from '../view-mode-switch/view-mode-switch.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'ds-map-mode-switch',
   templateUrl: './map-mode-switch.component.html',
   standalone: true,
-  imports: [ RouterLink, TranslateModule, BrowserOnlyPipe],
+  imports: [RouterLink, TranslateModule, BrowserOnlyPipe, NgbTooltipModule],
 })
 export class MapModeSwitchComponent extends ViewModeSwitchComponent implements OnInit {
 

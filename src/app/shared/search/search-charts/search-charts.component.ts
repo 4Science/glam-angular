@@ -44,6 +44,7 @@ import {
 import { VarDirective } from '../../utils/var.directive';
 import { SearchFilterConfig } from '../models/search-filter-config.model';
 import { SearchChartComponent } from './search-chart/search-chart.component';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 
 @Component({
   selector: 'ds-search-charts',
@@ -123,15 +124,29 @@ export class SearchChartsComponent implements OnInit {
   hasValidCharts = false;
 
   /**
+   * Flag to indicate if the timeline viewer is open
+   */
+  isTimelineOpen$ = this.router.events.pipe(
+    filter((event) => event instanceof NavigationEnd),
+    switchMap(() => this.activatedRoute.queryParamMap),
+    map((params) => params.getAll('map').includes('timeline')),
+  )
+
+  /**
    *
    * @param cdr
    * @param searchService
+   * @param router
+   * @param activatedRoute
+   * @param _window
    * @param platformId
    * @param searchConfigService
    */
   constructor(
     private cdr: ChangeDetectorRef,
     private searchService: SearchService,
+    private router: Router,
+    private activatedRoute: ActivatedRoute,
     @Inject(PLATFORM_ID) protected platformId: any,
     @Inject(SEARCH_CONFIG_SERVICE) private searchConfigService: SearchConfigurationService,
   ) {}

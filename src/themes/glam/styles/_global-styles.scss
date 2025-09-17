@@ -126,12 +126,14 @@ ds-expandable-admin-sidebar-section {
   }
 }
 
-.timeline-card-tooltip {
+.timeline-card-tooltip.popover {
+  max-width: unset !important;
+  width: auto !important;
   &.show {
     opacity: 1;
   }
-  .tooltip-inner {
-    max-width: unset;
+  .popover-body {
+    max-width: initial !important;
     padding: 0;
     background: transparent;
     border: none;
@@ -143,7 +145,10 @@ ds-expandable-admin-sidebar-section {
     z-index: 5;
   }
 
-  &.bs-tooltip-top {
+  &.bs-popover-top {
+    .arrow {
+      bottom: calc(-0.5rem + 1px) !important;
+    }
     .arrow::before{
       border-top-color: var(--ds-timeline-bg-color);
     }

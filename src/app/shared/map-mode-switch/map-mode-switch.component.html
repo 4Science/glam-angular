@@ -10,6 +10,7 @@
         (click)="toggleMapMode(viewModeEnum.GeospatialMap)"
         [class.active]="mapModeList.includes(viewModeEnum.GeospatialMap)"
         class="btn btn-outline-secondary"
+        ngbTooltip="{{ 'search.view-switch.show-geospatialMap' | translate }}"
         [attr.data-test]="'geospatial-view' | dsBrowserOnly">
         <span class="fas fa-map"></span><span class="sr-only">{{'search.view-switch.show-geospatialMap' | translate}}</span>
       </button>
@@ -25,6 +26,7 @@
         (click)="toggleMapMode(viewModeEnum.Timeline)"
         [class.active]="mapModeList.includes(viewModeEnum.Timeline)"
         class="btn btn-outline-secondary"
+        ngbTooltip="{{ 'search.view-switch.show-timeline' | translate }}"
         [attr.data-test]="'timeline-view' | dsBrowserOnly">
         <span class="fas fa-timeline"></span><span class="sr-only">{{'search.view-switch.show-timeline' | translate}}</span>
       </button>

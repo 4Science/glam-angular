@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {
+  NgbPopover, NgbPopoverModule,
   NgbTooltip,
   NgbTooltipModule,
 } from '@ng-bootstrap/ng-bootstrap';
@@ -64,7 +65,7 @@ interface TimelineItem {
   styleUrls: ['./object-timeline.component.scss'],
   templateUrl: './object-timeline.component.html',
   standalone: true,
-  imports: [CommonModule, BtnDisabledDirective, ThemedThumbnailComponent, TranslateModule, NgbTooltipModule, RouterModule, BcDateLabelPipe],
+  imports: [CommonModule, BtnDisabledDirective, ThemedThumbnailComponent, TranslateModule, NgbTooltipModule, RouterModule, BcDateLabelPipe, NgbPopoverModule],
 })
 
 export class ObjectTimelineComponent implements OnInit, AfterViewInit {
@@ -160,6 +161,9 @@ export class ObjectTimelineComponent implements OnInit, AfterViewInit {
   intervalShadowColors = this.calculateShadowColors(this.intervalColors, 0.12);
   dotShadowColors = this.calculateShadowColors(this.dotColors, 0.15);
 
+  /** Reference to the currently open popover */
+  private activePopover?: NgbPopover;
+
   ngOnInit(): void {
     this.items = this.mapItemsToTimeline();
     this.assignColorsToItems();
@@ -241,7 +245,6 @@ export class ObjectTimelineComponent implements OnInit, AfterViewInit {
     }
 
     const firstGroupIndex = groupIndexes[0];
-    const lastGroupIndex = groupIndexes[groupIndexes.length - 1];
 
     const startLabel = monthYearLabel(this.datasetStart);
     const endLabel = labelForNextMonth(this.datasetEnd);
@@ -260,16 +263,9 @@ export class ObjectTimelineComponent implements OnInit, AfterViewInit {
       const additionalGapIfHorizontal = this.direction === 'horizontal' ? 8 : 0;
 
       const startTop = Math.round(this.LANE_PADDING_PX - additionalGapIfHorizontal);
-      const endTop = Math.round(this.LANE_PADDING_PX + inner - additionalGapIfHorizontal);
 
-      if (firstGroupIndex === lastGroupIndex && index === firstGroupIndex) {
-        // Single group: show both labels in this group
+      if (index === firstGroupIndex) {
         ticks.push({ topPx: startTop, label: startLabel, major: true });
-        ticks.push({ topPx: endTop, label: endLabel, major: true });
-      } else if (index === firstGroupIndex) {
-        ticks.push({ topPx: startTop, label: startLabel, major: true });
-      } else if (index === lastGroupIndex) {
-        ticks.push({ topPx: endTop, label: endLabel, major: true });
       }
 
       return ticks;
@@ -417,6 +413,10 @@ export class ObjectTimelineComponent implements OnInit, AfterViewInit {
   }
 
   onScroll(): void {
+    if (this.activePopover) {
+      this.activePopover.close();
+      this.activePopover = undefined;
+    }
     this.updateNavState();
   }
 
@@ -507,7 +507,10 @@ export class ObjectTimelineComponent implements OnInit, AfterViewInit {
   }
 
   onWheel(_event: WheelEvent): void {
-    // Simple: let the browser handle scrolling; just update nav state soon
+    if (this.activePopover) {
+      this.activePopover.close();
+      this.activePopover = undefined;
+    }
     this.updateNavStateSoon();
   }
 
@@ -515,8 +518,9 @@ export class ObjectTimelineComponent implements OnInit, AfterViewInit {
     this.selectedId = this.selectedId === item.id ? null : item.id;
   }
 
-  selectItem(item: TimelineItem, tooltip: NgbTooltip): void {
+  selectItem(item: TimelineItem, tooltip: NgbPopover): void {
     this.selectedItem = item;
+    this.activePopover = tooltip;
     tooltip.toggle();
   }
 
@@ -709,7 +713,12 @@ export class ObjectTimelineComponent implements OnInit, AfterViewInit {
         endStr = undefined;
       }
 
-      let authors = dso.allMetadataValues(this.appConfig.searchResult.authorMetadata);
+      let authorsMetadata = this.appConfig.timelineViewer.authorMetadata;
+      if (!authorsMetadata || authorsMetadata.length === 0) {
+        authorsMetadata = this.appConfig.searchResult.authorMetadata;
+      }
+
+      let authors = dso.allMetadataValues(authorsMetadata);
       if (authors.length > this.MAX_AUTHORS) {
         authors = authors.slice(0, this.MAX_AUTHORS);
         authors.push('et al.');

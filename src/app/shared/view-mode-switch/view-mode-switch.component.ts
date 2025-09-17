@@ -24,6 +24,7 @@ import {
 } from '../empty.util';
 import { BrowserOnlyPipe } from '../utils/browser-only.pipe';
 import { currentPath } from '../utils/route.utils';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 /**
  * Component to switch between list and grid views.
@@ -33,7 +34,7 @@ import { currentPath } from '../utils/route.utils';
   styleUrls: ['./view-mode-switch.component.scss'],
   templateUrl: './view-mode-switch.component.html',
   standalone: true,
-  imports: [NgIf, RouterLink, RouterLinkActive, TranslateModule, BrowserOnlyPipe],
+  imports: [NgIf, RouterLink, RouterLinkActive, TranslateModule, BrowserOnlyPipe, NgbTooltipModule],
 })
 export class ViewModeSwitchComponent implements OnInit, OnDestroy {
 
