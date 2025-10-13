@@ -43,6 +43,7 @@ import { NotificationsService } from '../../../notifications/notifications.servi
 import { createSuccessfulRemoteDataObject$ } from '../../../remote-data.utils';
 import { SearchResult } from '../../../search/models/search-result.model';
 import { GridSectionComponent } from './grid-section.component';
+import { MathService } from '../../../../core/shared/math.service';
 
 describe('GridSectionComponent', () => {
   let component: GridSectionComponent;
@@ -108,6 +109,7 @@ describe('GridSectionComponent', () => {
         { provide: DSOChangeAnalyzer, useValue: {} },
         { provide: BitstreamFormatDataService, useValue: {} },
         { provide: NotificationsService, useValue: {} },
+        { provide: MathService, useValue: {} },
         {
           provide: ChangeDetectorRef, useValue: {
             detectChanges: () => fixture.detectChanges(),

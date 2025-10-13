@@ -34,6 +34,9 @@ import { ThemeService } from '../../../../theme-support/theme.service';
 import { TruncatableService } from '../../../../truncatable/truncatable.service';
 import { TruncatePipe } from '../../../../utils/truncate.pipe';
 import { ItemListElementComponent } from './item-list-element.component';
+import { MathService } from '../../../../../core/shared/math.service';
+import { FileService } from '../../../../../core/shared/file.service';
+import { FileServiceStub } from '../../../../testing/file-service.stub';
 
 const mockItem: Item = Object.assign(new Item(), {
   bundles: observableOf({}),
@@ -84,6 +87,7 @@ describe('ItemListElementComponent', () => {
   let activatedRoute: ActivatedRouteStub;
   let authService: AuthServiceStub;
   let authorizationService: AuthorizationDataServiceStub;
+  let fileService: FileServiceStub;
   let themeService: ThemeService;
   let truncatableService: TruncatableServiceStub;
 
@@ -91,6 +95,7 @@ describe('ItemListElementComponent', () => {
     activatedRoute = new ActivatedRouteStub();
     authService = new AuthServiceStub();
     authorizationService = new AuthorizationDataServiceStub();
+    fileService = new FileServiceStub();
     themeService = getMockThemeService();
     truncatableService = new TruncatableServiceStub();
 
@@ -105,6 +110,9 @@ describe('ItemListElementComponent', () => {
         { provide: ActivatedRoute, useValue: activatedRoute },
         { provide: AuthService, useValue: authService },
         { provide: AuthorizationDataService, useValue: authorizationService },
+        { provide: XSRFService, useValue: {} },
+        { provide: MathService, useValue: {} },
+        { provide: FileService, useValue: fileService },
         { provide: ThemeService, useValue: themeService },
         { provide: TruncatableService, useValue: truncatableService },
         { provide: XSRFService, useValue: {} },

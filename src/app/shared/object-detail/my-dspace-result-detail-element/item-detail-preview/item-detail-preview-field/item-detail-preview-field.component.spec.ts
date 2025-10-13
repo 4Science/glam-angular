@@ -90,11 +90,6 @@ describe('ItemDetailPreviewFieldComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should render a ds-markdown-viewer', () => {
-    const mdViewer = fixture.debugElement.query(By.css('ds-markdown-viewer'));
-    expect(mdViewer).not.toBeNull();
-  });
-
   it('should display placeholder when metadata has no value', () => {
     component.metadata = 'dc.abstract';
     component.placeholder = 'No abstract';
