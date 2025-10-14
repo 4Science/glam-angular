@@ -90,8 +90,8 @@ export function monthShortFromOffset(offset: number): string {
 export function yearStringFromOffset(offset: number): string {
   const s = formatBCDateFromOffset(offset) || '0001-01-01';
   const isBC = s.startsWith('-');
-  const year = isBC ? s.substring(1, 5) : s.substring(0, 4);
-  return (isBC ? '-' : '') + year;
+  const year = (isBC ? s.substring(1, 5) : s.substring(0, 4))?.replace(/^0+/, '');
+  return year + (isBC ? ' B.C.' : '');
 }
 
 export function monthYearLabel(offset: number): string {
