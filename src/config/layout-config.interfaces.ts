@@ -92,6 +92,12 @@ export interface LayoutConfig extends Config {
   search: SearchLayoutConfig;
   sections: SectionConfig;
   footer: FooterConfig;
+  carousel: CarouselConfig
+}
+
+
+export interface CarouselConfig {
+  captionMaxLines: number
 }
 
 export interface SuggestionConfig extends Config {

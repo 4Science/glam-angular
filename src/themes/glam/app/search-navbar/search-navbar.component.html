@@ -1,21 +1,27 @@
-<form role="search" class="input-group" [formGroup]="searchForm" (ngSubmit)="onSubmit(searchForm.value)" autocomplete="on">
-  <input #searchInput
-         name="query"
-         formControlName="query"
-         type="text"
-         [attr.aria-label]="('nav.search' | translate)"
-         placeholder="{{'nav.search' | translate}}"
-         class="form-control"
-         [attr.data-test]="'header-search-box' | dsBrowserOnly">
-  <div class="input-group-append">
-    <button
-      class="btn btn-outline-secondary"
-      type="button"
-      (click)="onSubmit(searchForm.value)"
-      [attr.aria-label]="('nav.search' | translate) + 'button'"
-      [attr.data-test]="'header-search-icon' | dsBrowserOnly">
-      <i class="fa fa-search fa-lg fa-fw"></i>
-    </button>
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <form role="search" class="input-group" [formGroup]="searchForm" (ngSubmit)="onSubmit(searchForm.value)" autocomplete="on">
+        <input #searchInput
+               name="query"
+               formControlName="query"
+               type="text"
+               [attr.aria-label]="('nav.search' | translate)"
+               placeholder="{{'nav.search' | translate}}"
+               class="form-control"
+               [attr.data-test]="'header-search-box' | dsBrowserOnly">
+        <div class="input-group-append">
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            (click)="onSubmit(searchForm.value)"
+            [attr.aria-label]="('nav.search' | translate) + 'button'"
+            [attr.data-test]="'header-search-icon' | dsBrowserOnly">
+            <i class="fa fa-search fa-lg fa-fw"></i>
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
-</form>
+</div>
 

@@ -127,12 +127,15 @@ export class HomePageComponent extends BaseComponent {
   componentRowClass(input: SectionComponent[]): string {
     const horizontalPaddingClass = 'default-horizontal-padding';
     const verticalPaddingClass = 'default-vertical-padding';
+    const carouselBgClass = 'carousel-bg';
 
     const classArray: string[] = [];
 
     if (!(input.length === 1 && input[0].componentType === 'carousel')) {
       classArray.push(horizontalPaddingClass);
       classArray.push(verticalPaddingClass);
+    } else {
+      classArray.push(carouselBgClass);
     }
 
     return classArray.join(' ');

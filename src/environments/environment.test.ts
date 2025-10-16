@@ -637,6 +637,9 @@ export const environment: BuildConfig = {
         datepicker: ['filterName1'],
       },
     },
+    carousel: {
+      captionMaxLines: 3,
+    },
   },
   security: {
     levels: [

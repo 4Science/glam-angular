@@ -4,63 +4,62 @@
               [showNavigationIndicators]="false">
   <ng-template ngbSlide *ngFor="let item of items; let i = index; let last = last">
     <ng-container *ngIf="(itemToImageHrefMap$ | async) as itemToImageHrefMap">
-      <div class="row no-gutters">
-        <!-- Flexbox requires height to be applied to both columns separately, and to the central nested column of the right column -->
-        <ng-container *ngIf="(isBrowser && itemToImageHrefMap.get(item.indexableObject.uuid)) as href; else placeholderImage">
-          <div class="col-lg-8 image-column"
-               *ngVar="item.indexableObject.metadata[description] as description"
-               role="img"
-               [attr.aria-label]="description ? description[0].value : ('no.description.available' | translate)"
-               [ngStyle]="carouselOptions.showBlurryBackdrop ? {'background-image': getBackgroundImage(href)} : {}">
-            <div class="image-wrapper d-flex align-items-center justify-content-center"
-                 [class.blurry-backdrop]="carouselOptions.showBlurryBackdrop">
-              <img [src]="href" [alt]="item.indexableObject.metadata[title][0].value"
-                   [class.w-100]="carouselOptions.fitWidth"
-                   [class.h-100]="carouselOptions.fitHeight">
-            </div>
-          </div>
-        </ng-container>
-        <ng-template #placeholderImage>
-          <div class="col-lg-8 image-column" [class.placeholder-image]="isBrowser">
-            <ngx-skeleton-loader *ngIf="!isBrowser" [theme]="{height: '100%', width: '100%'}"></ngx-skeleton-loader>
-          </div>
-        </ng-template>
-        <div class="col-lg-4 caption-column px-2">
-          <div class="d-flex flex-row align-items-stretch align-items-center">
-            <!-- left column -->
-            <div tabindex="0" [attr.aria-label]="'media-viewer.previous' | translate" role="button" *ngIf="items.length > 1" class="arrow-wrapper" (click)="carousel.prev()">
-              <i class="fa fa-arrow-left"></i>
-            </div>
-            <!-- central column -->
-            <div class="caption-wrapper flex-fill d-flex flex-column justify-content-center gapy-3 py-2">
-              <div class="d-flex flex-column justify-content-around">
-                <h2 class="h1 carousel-header ellipsis-y-3" [class]="carouselOptions.titleStyle" *ngIf="item.indexableObject.metadata[title]">
-                  {{item.indexableObject.metadata[title][0].value}}
-                </h2>
-                <div class="caption text-center" [class]="carouselOptions.captionStyle"
-                     *ngIf="item.indexableObject.metadata[description]; let descriptionObj">
-                  <div class="text-center" [ngClass]="(isXsOrSm$() | async) ? 'ellipsis-y-3' : 'ellipsis-y-10'">{{descriptionObj[0].value}}</div>
-                  <div class="caption-fade"></div>
-                </div>
-              </div>
-              <div class="d-flex flex-column justify-content-center gapy-4">
-                <div class="text-center" *ngIf="getItemLink(item.indexableObject); let currentLink;">
-                  <a *ngIf="isLinkInternal(currentLink)" [routerLink]="currentLink" class="btn btn-light">
-                    {{ 'explore.carousel.view-more' | translate }}
-                  </a>
-                  <a *ngIf="!isLinkInternal(currentLink)" [href]="currentLink" [target]="carouselOptions.targetBlank ? '_blank' : null" class="btn btn-light">
-                    {{ 'explore.carousel.view-more' | translate }}
-                  </a>
-                </div>
-                <button [attr.aria-label]="'carousel.play.pause' | translate" *ngIf="items.length > 1" type="button" class="btn btn-sm toggle-paused" (click)="togglePaused()">
-                  <i class="fas fa-play" *ngIf="paused"></i>
-                  <i class="fas fa-pause" *ngIf="!paused"></i>
-                </button>
+      <div class="container">
+        <div class="row no-gutters carousel-separator">
+          <!-- Flexbox requires height to be applied to both columns separately, and to the central nested column of the right column -->
+          <ng-container *ngIf="itemToImageHrefMap.get(item.indexableObject.uuid) as href; else placeholderImage">
+            <div class="col-lg-8 image-column"
+                 [ngStyle]="carouselOptions.showBlurryBackdrop ? {'background-image': getBackgroundImage(href)} : {}">
+              <div class="image-wrapper d-flex align-items-center justify-content-center"
+                   [class.blurry-backdrop]="carouselOptions.showBlurryBackdrop">
+                <img [src]="href" [alt]="item.indexableObject.metadata[title][0].value"
+                     [class.w-100]="carouselOptions.fitWidth"
+                     [class.h-100]="carouselOptions.fitHeight">
               </div>
             </div>
-            <!-- right column -->
-            <div [attr.aria-label]="'media-viewer.next' | translate"  tabindex="0" role="button" *ngIf="items.length > 1" class="arrow-wrapper" (click)="carousel.next()">
-              <i class="fa fa-arrow-right"></i>
+          </ng-container>
+          <ng-template #placeholderImage>
+            <div class="col-lg-8 image-column placeholder-image"></div>
+          </ng-template>
+          <div class="col-lg-4 caption-column px-3">
+            <div class="d-flex flex-row align-items-stretch align-items-center">
+              <div class="caption-wrapper flex-fill d-flex flex-column justify-content-center gapy-3 py-2">
+                <div class="d-flex flex-column justify-content-around">
+                  <h2 class="h1 carousel-header ellipsis-y-3" [class]="carouselOptions.titleStyle" *ngIf="item.indexableObject.metadata[title]">
+                    {{item.indexableObject.metadata[title][0].value}}
+                  </h2>
+                  <div class="caption text-center" [class]="carouselOptions.captionStyle"
+                       *ngIf="item.indexableObject.metadata[description]; let descriptionObj">
+                    <div #captionText class="text-center ellipsis-y-3">{{descriptionObj[0].value}}</div>
+                    <div
+                      class="caption-fade"
+                      [class.d-none]="(descriptionObj[0].value | dsCountLines: captionText:captionText.getBoundingClientRect().width:captionMaxLines) <= captionMaxLines"
+                    ></div>
+                  </div>
+                </div>
+                <div class="d-flex flex-column justify-content-center gapy-4">
+                  <div class="text-center" *ngIf="getItemLink(item.indexableObject); let currentLink;">
+                    <a *ngIf="isLinkInternal(currentLink)" [routerLink]="currentLink" class="btn btn-light">
+                      {{ 'explore.carousel.view-more' | translate }}
+                    </a>
+                    <a *ngIf="!isLinkInternal(currentLink)" [href]="currentLink" [target]="carouselOptions.targetBlank ? '_blank' : null" class="btn btn-light">
+                      {{ 'explore.carousel.view-more' | translate }}
+                    </a>
+                  </div>
+                  <div class="d-flex justify-content-center" *ngIf="items.length > 1">
+                    <div  class="arrow-wrapper" (click)="carousel.prev()">
+                      <i class="fa fa-arrow-left"></i>
+                    </div>
+                    <button type="button" class="btn btn-sm toggle-paused" (click)="togglePaused()">
+                      <i class="fas fa-play" *ngIf="paused"></i>
+                      <i class="fas fa-pause" *ngIf="!paused"></i>
+                    </button>
+                    <div class="arrow-wrapper" (click)="carousel.next()">
+                      <i class="fa fa-arrow-right"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
