@@ -111,7 +111,7 @@ export class CarouselSectionComponent implements OnInit {
       link: this.carouselSection.link,
       title: this.carouselSection.title,
       keepAspectRatio: this.carouselSection.keepAspectRatio ?? false,
-      carouselHeightPx: 300,
+      carouselHeightPx: this.carouselSection.carouselHeightPx ?? 300,
       aspectRatio: this.carouselSection.aspectRatio ?? 5,
       fitWidth: this.carouselSection.fitWidth ?? false,
       fitHeight: this.carouselSection.fitHeight ?? false,
