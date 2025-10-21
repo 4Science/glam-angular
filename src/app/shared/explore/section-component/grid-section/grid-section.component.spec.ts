@@ -31,6 +31,7 @@ import { DSOChangeAnalyzer } from '../../../../core/data/dso-change-analyzer.ser
 import { LocaleService } from '../../../../core/locale/locale.service';
 import { DSpaceObject } from '../../../../core/shared/dspace-object.model';
 import { HALEndpointService } from '../../../../core/shared/hal-endpoint.service';
+import { MathService } from '../../../../core/shared/math.service';
 import { SearchService } from '../../../../core/shared/search/search.service';
 import { Site } from '../../../../core/shared/site.model';
 import { UUIDService } from '../../../../core/shared/uuid.service';
@@ -43,7 +44,6 @@ import { NotificationsService } from '../../../notifications/notifications.servi
 import { createSuccessfulRemoteDataObject$ } from '../../../remote-data.utils';
 import { SearchResult } from '../../../search/models/search-result.model';
 import { GridSectionComponent } from './grid-section.component';
-import { MathService } from '../../../../core/shared/math.service';
 
 describe('GridSectionComponent', () => {
   let component: GridSectionComponent;
