@@ -59,6 +59,7 @@ import {
 } from '../../../../shared/empty.util';
 import { SearchResult } from '../../../../shared/search/models/search-result.model';
 import { followLink } from '../../../../shared/utils/follow-link-config.model';
+import { MarkdownViewerComponent } from '../../../markdown-viewer/markdown-viewer.component';
 import { PaginationComponentOptions } from '../../../pagination/pagination-component-options.model';
 import { PaginatedSearchOptions } from '../../../search/models/paginated-search-options.model';
 
@@ -77,6 +78,7 @@ import { PaginatedSearchOptions } from '../../../search/models/paginated-search-
     RouterLink,
     NgxSkeletonLoaderModule,
     NgTemplateOutlet,
+    MarkdownViewerComponent,
   ],
   standalone: true,
 })
