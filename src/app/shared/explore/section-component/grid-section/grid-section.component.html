@@ -1,17 +1,19 @@
 <div class="grid-container py-5">
   <div class="cris-section-element-background path-title">
     <div class="inner-container d-flex flex-column justify-content-center gap-3 h-100">
-      <div class="main-content-badge mb-3">{{ maincontentBadge | translate }}</div>
+      <div class="main-content-badge mb-3">
+        <ds-markdown-viewer [value]="maincontentBadge | translate"></ds-markdown-viewer>
+      </div>
       <h2>
         <div class="main-content-title-1">
-          {{ maincontentTitle | translate }}
+          <ds-markdown-viewer [value]="maincontentTitle | translate"></ds-markdown-viewer>
         </div>
         <div class="main-content-title-2">
-          {{ maincontentSubtitle | translate }}
+          <ds-markdown-viewer [value]="maincontentSubtitle | translate"></ds-markdown-viewer>
         </div>
       </h2>
       <p class="main-content-text text-muted">
-        {{ maincontentAbstract | translate }}
+        <ds-markdown-viewer [value]="maincontentAbstract | translate"></ds-markdown-viewer>
       </p>
       <div class="align-self-end">
         <button type="button" class="btn btn-dark" (click)="goToMainContentLink()">
