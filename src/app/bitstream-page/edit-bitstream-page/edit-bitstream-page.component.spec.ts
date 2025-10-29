@@ -770,6 +770,11 @@ describe('EditBitstreamPageComponent', () => {
               value: 'false',
             },
           ],
+          'bitstream.cover-image.y-position': [
+            {
+              value: 'top',
+            },
+          ],
         },
         format: createSuccessfulRemoteDataObject$(selectedFormat),
         _links: {
