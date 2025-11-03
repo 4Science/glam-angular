@@ -20,8 +20,10 @@ import { environment } from '../../../../../../environments/environment.test';
 import { AuthService } from '../../../../../core/auth/auth.service';
 import { DSONameService } from '../../../../../core/breadcrumbs/dso-name.service';
 import { AuthorizationDataService } from '../../../../../core/data/feature-authorization/authorization-data.service';
+import { FileService } from '../../../../../core/shared/file.service';
 import { Item } from '../../../../../core/shared/item.model';
 import { ITEM } from '../../../../../core/shared/item.resource-type';
+import { MathService } from '../../../../../core/shared/math.service';
 import { METRIC } from '../../../../../core/shared/metric.resource-type';
 import { XSRFService } from '../../../../../core/xsrf/xsrf.service';
 import { DSONameServiceMock } from '../../../../mocks/dso-name.service.mock';
@@ -29,6 +31,7 @@ import { getMockThemeService } from '../../../../mocks/theme-service.mock';
 import { ActivatedRouteStub } from '../../../../testing/active-router.stub';
 import { AuthServiceStub } from '../../../../testing/auth-service.stub';
 import { AuthorizationDataServiceStub } from '../../../../testing/authorization-service.stub';
+import { FileServiceStub } from '../../../../testing/file-service.stub';
 import { TruncatableServiceStub } from '../../../../testing/truncatable-service.stub';
 import { ThemeService } from '../../../../theme-support/theme.service';
 import { TruncatableService } from '../../../../truncatable/truncatable.service';
@@ -84,6 +87,7 @@ describe('ItemListElementComponent', () => {
   let activatedRoute: ActivatedRouteStub;
   let authService: AuthServiceStub;
   let authorizationService: AuthorizationDataServiceStub;
+  let fileService: FileServiceStub;
   let themeService: ThemeService;
   let truncatableService: TruncatableServiceStub;
 
@@ -91,6 +95,7 @@ describe('ItemListElementComponent', () => {
     activatedRoute = new ActivatedRouteStub();
     authService = new AuthServiceStub();
     authorizationService = new AuthorizationDataServiceStub();
+    fileService = new FileServiceStub();
     themeService = getMockThemeService();
     truncatableService = new TruncatableServiceStub();
 
@@ -105,6 +110,9 @@ describe('ItemListElementComponent', () => {
         { provide: ActivatedRoute, useValue: activatedRoute },
         { provide: AuthService, useValue: authService },
         { provide: AuthorizationDataService, useValue: authorizationService },
+        { provide: XSRFService, useValue: {} },
+        { provide: MathService, useValue: {} },
+        { provide: FileService, useValue: fileService },
         { provide: ThemeService, useValue: themeService },
         { provide: TruncatableService, useValue: truncatableService },
         { provide: XSRFService, useValue: {} },
