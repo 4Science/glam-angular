@@ -1910,6 +1910,27 @@
   // "bitstream.edit.bitstream": "Bitstream: ",
   "bitstream.edit.bitstream": "Bitstream: ",
 
+  // "bitstream.edit.form.coverImageYPosition.hint": "When the image is used as a cover image, this value indicates the vertical anchoring point for cropping.",
+  "bitstream.edit.form.coverImageYPosition.hint": "Quando l'immagine viene utilizzata come immagine di copertina, questo valore indica il punto di ancoraggio verticale per il ritaglio.",
+
+  // "bitstream.edit.form.coverImageYPosition.label": "Anchoring point for cover image cropping",
+  "bitstream.edit.form.coverImageYPosition.label": "Punto di ancoraggio per il ritaglio dell'immagine di copertina",
+
+  // "bitstream.edit.form.coverImageYPosition.top": "Top",
+  "bitstream.edit.form.coverImageYPosition.top": "In cima",
+
+  // "bitstream.edit.form.coverImageYPosition.top-center": "Midway between top and center",
+  "bitstream.edit.form.coverImageYPosition.top-center": "A metà strada tra la cima e il centro",
+
+  // "bitstream.edit.form.coverImageYPosition.center": "Center",
+  "bitstream.edit.form.coverImageYPosition.center": "Al centro",
+
+  // "bitstream.edit.form.coverImageYPosition.bottom-center": "Midway between center and bottom",
+  "bitstream.edit.form.coverImageYPosition.bottom-center": "A metà strada tra il centro e il fondo",
+
+  // "bitstream.edit.form.coverImageYPosition.bottom": "Bottom",
+  "bitstream.edit.form.coverImageYPosition.bottom": "In fondo",
+
   // "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\".",
   "bitstream.edit.form.description.hint": "Facoltativamente, fornire una breve descrizione del file, ad esempio \"<i>Articolo principale</i>\" o \"<i>Dati dell'esperimento </i>\".",
 

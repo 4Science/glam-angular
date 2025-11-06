@@ -66,10 +66,10 @@ export class BackgroundComponent extends BitstreamRenderingModelComponent implem
     ).subscribe((bitstreams: Bitstream[]) => {
       const element: HTMLElement = document.getElementsByClassName('bitstream-background-container')[0] as HTMLElement;
       if (element) {
-        element.style.backgroundImage = `url(${bitstreams[0]._links.content.href})`;
+        element.style.backgroundImage = `url(${bitstreams[0]?._links.content.href})`;
         element.style.backgroundSize = 'cover';
         element.style.backgroundRepeat = 'no-repeat';
-        element.style.backgroundPosition = 'center';
+        element.style.backgroundPositionY = bitstreams[0]?.firstMetadataValue('bitstream.cover-image.y-position') || 'center';
         element.style.minHeight = '350px';
       }
     });
