@@ -2849,6 +2849,30 @@
 
   "confirmation-modal.review-account-info.confirm": "Save",
 
+  "date.short-months.jan": "Jan",
+
+  "date.short-months.feb": "Feb",
+
+  "date.short-months.mar": "Mar",
+
+  "date.short-months.apr": "Apr",
+
+  "date.short-months.may": "May",
+
+  "date.short-months.jun": "Jun",
+
+  "date.short-months.jul": "Jul",
+
+  "date.short-months.aug": "Aug",
+
+  "date.short-months.sep": "Sep",
+
+  "date.short-months.oct": "Oct",
+
+  "date.short-months.nov": "Nov",
+
+  "date.short-months.dec": "Dec",
+
   "dataset.listelement.badge": "Dataset",
 
   "dspaceitem.listelement.badge": "Item",
@@ -6487,6 +6511,8 @@
 
   "search.filters.applied.charts.site.title": "Search Output",
 
+  "search.filters.applied.charts.timeline.title": "Timeline",
+
   "search.filters.applied.charts.RELATION.Person.researchoutputs.title": "Research Output",
 
   "search.filters.applied.charts.RELATION.Person.publications.title": "Publications",
@@ -7018,7 +7044,9 @@
 
   "search.view-switch.show-list": "Show as list",
 
-  "search.view-switch.show-geospatialMap": "Show as map",
+  "search.view-switch.show-geospatialMap": "Show map",
+
+  "search.view-switch.show-timeline": "Show timeline",
 
   "selectable-list-item-control.deselect": "Deselect item",
 
@@ -8613,7 +8641,7 @@
 
   "title": "DSpace-GLAM",
 
-
+  "timeline.card.date.range": "From {{start}} to {{end}}",
 
   "tree.description.srsc": "Research Subject Categories",
 

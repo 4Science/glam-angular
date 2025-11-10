@@ -8,5 +8,6 @@ export enum ViewMode {
   DetailedListElement = 'detailed',
   StandalonePage = 'standalone',
   Table = 'table',
-  GeospatialMap = 'geospatial-map'
+  GeospatialMap = 'geospatial-map',
+  Timeline = 'timeline'
 }

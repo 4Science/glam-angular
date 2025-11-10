@@ -9,9 +9,13 @@
         </button>
     </div>
     <div id="search-sidebar-content">
+      <div class="d-flex justify-content-between">
         <ds-view-mode-switch *ngIf="showViewModes" class="d-none d-md-block"
                              [viewModeList]="viewModeList"
                              (changeViewMode)="changeViewMode.emit($event)"></ds-view-mode-switch>
+        <ds-map-mode-switch *ngIf="showMapModes" class="d-none d-md-block"
+                            [viewModeList]="viewModeList"></ds-map-mode-switch>
+      </div>
         <div class="sidebar-content">
             <ds-search-switch-configuration *ngIf="configurationList"
                                             [configurationList]="configurationList"

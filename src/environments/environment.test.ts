@@ -860,4 +860,8 @@ export const environment: BuildConfig = {
       lng: 28.979530,
     },
   },
+
+  timelineViewer: {
+    enableSearchViewMode: false,
+  },
 };

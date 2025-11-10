@@ -125,3 +125,32 @@ ds-expandable-admin-sidebar-section {
     }
   }
 }
+
+.timeline-card-tooltip.popover {
+  max-width: unset !important;
+  width: auto !important;
+  &.show {
+    opacity: 1;
+  }
+  .popover-body {
+    max-width: initial !important;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: unset;
+    text-align: unset;
+  }
+
+  .arrow::before {
+    z-index: 5;
+  }
+
+  &.bs-popover-top {
+    .arrow {
+      bottom: calc(-0.5rem + 1px) !important;
+    }
+    .arrow::before{
+      border-top-color: var(--ds-timeline-bg-color);
+    }
+  }
+}

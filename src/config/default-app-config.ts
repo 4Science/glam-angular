@@ -54,6 +54,7 @@ import { SearchResultConfig } from './search-result-config.interface';
 import { ServerConfig } from './server-config.interface';
 import { SubmissionConfig } from './submission-config.interface';
 import { ThemeConfig } from './theme.config';
+import { TimelineConfig } from './timeline-config';
 import { UIServerConfig } from './ui-server-config.interface';
 
 export class DefaultAppConfig implements AppConfig {
@@ -631,8 +632,8 @@ export class DefaultAppConfig implements AppConfig {
 
   // Configuration that determines the metadata sorting of community and collection edition and creation when there are not a search query.
   comcolSelectionSort: DiscoverySortConfig = {
-    sortField:'dc.title',
-    sortDirection:'ASC',
+    sortField: 'dc.title',
+    sortDirection: 'ASC',
   };
 
   qualityAssuranceConfig: QualityAssuranceConfig = {
@@ -1012,7 +1013,7 @@ export class DefaultAppConfig implements AppConfig {
     enableAnnotationServer: false,
     downloadMetadataConfig: 'viewer.mirador.download',
     downloadRestConfig: 'viewer.mirador.download.default',
-    downloadSelectOptions: [ 'all', 'no', 'alternative', 'single-image'],
+    downloadSelectOptions: ['all', 'no', 'alternative', 'single-image'],
   };
 
   loader: LoaderConfig = {
@@ -1122,5 +1123,41 @@ export class DefaultAppConfig implements AppConfig {
       lat: 41.015137,
       lng: 28.979530,
     },
+  };
+
+  timelineViewer: TimelineConfig = {
+    enableSearchViewMode: true,
+    issuedDateMetadataField: 'dc.date.issued',
+    startDateMetadataField: 'dc.date.start',
+    endDateMetadataField: 'dc.date.end',
+    authorMetadata: ['dc.contributor.author', 'dc.contributor.editor', 'dc.contributor.contributor', 'dc.creator', 'glam.type.coar'],
+    intervalItemsColors: [
+      '#8C54FF',
+      '#7A47E8',
+      '#6B3BD1',
+      '#9A64FF',
+      '#5B60FF',
+      '#3C57D6',
+      '#3D7F99',
+      '#2E8C8C',
+      '#2C7A7A',
+      '#2F6E5E',
+      '#2B6C86',
+      '#5E4DCC',
+    ],
+    dotItemsColors: [
+      '#7A47E8',
+      '#8C54FF',
+      '#6B3BD1',
+      '#5E4DCC',
+      '#5B60FF',
+      '#3C57D6',
+      '#2B6C86',
+      '#3D7F99',
+      '#2E8C8C',
+      '#2C7A7A',
+      '#2F6E5E',
+      '#9A64FF',
+    ],
   };
 }

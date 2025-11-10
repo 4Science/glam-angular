@@ -55,6 +55,7 @@ import { ServerConfig } from './server-config.interface';
 import { SubmissionConfig } from './submission-config.interface';
 import { SuggestionConfig } from './suggestion-config.interfaces';
 import { ThemeConfig } from './theme.config';
+import { TimelineConfig } from './timeline-config';
 import { UIServerConfig } from './ui-server-config.interface';
 
 
@@ -111,6 +112,7 @@ interface AppConfig extends Config {
   location: LocationConfig;
   mainSiteUrl?: string;
   geospatialMapViewer: GeospatialMapConfig;
+  timelineViewer: TimelineConfig;
 }
 
 /**
