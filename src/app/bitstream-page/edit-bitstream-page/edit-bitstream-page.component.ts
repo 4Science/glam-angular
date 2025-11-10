@@ -333,6 +333,8 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
 
   hideModel: DynamicSelectModel<string>;
 
+  coverImageYPositionModel: DynamicSelectModel<string>;
+
   /**
    * All input models in a simple array for easier iterations
    */
@@ -409,6 +411,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
       },
     },
     hide: {
+      grid: {
+        host: 'col-12 d-inline-block',
+      },
+    },
+    coverImageYPosition: {
       grid: {
         host: 'col-12 d-inline-block',
       },
@@ -597,6 +604,25 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
         this.hideModel,
       ],
     }));
+
+    this.coverImageYPositionModel = new DynamicSelectModel({
+      id: 'coverImageYPosition',
+      name: 'coverImageYPosition',
+      options: [
+        { label: this.translate.instant(this.KEY_PREFIX + 'coverImageYPosition.top'), value: 'top' },
+        { label: this.translate.instant(this.KEY_PREFIX + 'coverImageYPosition.top-center'), value: '25%' },
+        { label: this.translate.instant(this.KEY_PREFIX + 'coverImageYPosition.center'), value: 'center' },
+        { label: this.translate.instant(this.KEY_PREFIX + 'coverImageYPosition.bottom-center'), value: '75%' },
+        { label: this.translate.instant(this.KEY_PREFIX + 'coverImageYPosition.bottom'), value: 'bottom' },
+      ],
+    });
+    this.inputModels.push(this.coverImageYPositionModel);
+    this.formModel.push(new DynamicFormGroupModel({
+      id: 'coverImageYPositionContainer',
+      group: [
+        this.coverImageYPositionModel,
+      ],
+    }));
   }
 
   /**
@@ -634,6 +660,9 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
       },
       hideContainer: {
         hide: bitstream.firstMetadataValue('bitstream.hide'),
+      },
+      coverImageYPositionContainer: {
+        coverImageYPosition: bitstream.firstMetadataValue('bitstream.cover-image.y-position'),
       },
       formatContainer: {
         selectedFormat: this.selectedFormat.shortDescription,
@@ -832,6 +861,11 @@ export class EditBitstreamPageComponent implements OnInit, OnDestroy {
       delete newMetadata['bitstream.hide'];
     } else {
       Metadata.setFirstValue(newMetadata, 'bitstream.hide', rawForm.hideContainer.hide);
+    }
+    if (isEmpty(rawForm.coverImageYPositionContainer.coverImageYPosition)) {
+      delete newMetadata['bitstream.cover-image.y-position'];
+    } else {
+      Metadata.setFirstValue(newMetadata, 'bitstream.cover-image.y-position', rawForm.coverImageYPositionContainer.coverImageYPosition);
     }
     if (this.isIIIF) {
       // It's helpful to remove these metadata elements entirely when the form value is empty.

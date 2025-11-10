@@ -933,6 +933,8 @@
 
   "admin.mag-import.breadcrumbs": "Import MAG",
 
+  "admin.marc-import.breadcrumbs": "Import MARC XML",
+
   "admin.metadata-import.title": "Import Metadata",
 
   "admin.batch-import.title": "Import Batch",
@@ -945,11 +947,19 @@
 
   "admin.mag-import.page.header": "Import MAG",
 
+  "admin.marc-import.page.header": "Import MARC XML",
+
   "admin.mag-import.page.help": "Select the Collection to import into. Then, drop or browse to a MAG zip file to import",
+
+  "admin.marc-import.page.help": "Select the Collection to import into. Then, drop or browse to a MARC xml file to import",
 
   "admin.mag-import.page.selected": "Selected Collection: ",
 
+  "admin.marc-import.page.selected": "Selected Collection: ",
+
   "admin.mag-import.page.remove": "Remove",
+
+  "admin.marc-import.page.remove": "Remove",
 
   "admin.mag-import.page.toggle.upload": "Upload",
 
@@ -959,7 +969,11 @@
 
   "admin.mag-import.page.dropMsg": "Drop a batch ZIP to import",
 
+  "admin.marc-import.page.dropMsg": "Drop a XML to import",
+
   "admin.mag-import.page.dropMsgReplace": "Drop to replace the batch ZIP to import",
+
+  "admin.marc-import.page.dropMsgReplace": "Drop to replace the MARC XML to import",
 
   "admin.mag-import.page.urlMsg": "Insert the batch ZIP url to import",
 
@@ -967,6 +981,9 @@
 
   "admin.mag-import.page.button.proceed": "Proceed",
 
+  "admin.marc-import.page.button.return": "Back",
+
+  "admin.marc-import.page.button.proceed": "Proceed",
 
   "admin.metadata-import.page.help": "You can drop or browse CSV files that contain batch metadata operations on files here",
 
@@ -1165,6 +1182,20 @@
   "bitstream.edit.return": "Back",
 
   "bitstream.edit.bitstream": "Bitstream: ",
+
+  "bitstream.edit.form.coverImageYPosition.hint": "When the image is used as a cover image, this value indicates the vertical anchoring point for cropping.",
+
+  "bitstream.edit.form.coverImageYPosition.label": "Anchoring point for cover image cropping",
+
+  "bitstream.edit.form.coverImageYPosition.top": "Top",
+
+  "bitstream.edit.form.coverImageYPosition.top-center": "Midway between top and center",
+
+  "bitstream.edit.form.coverImageYPosition.center": "Center",
+
+  "bitstream.edit.form.coverImageYPosition.bottom-center": "Midway between center and bottom",
+
+  "bitstream.edit.form.coverImageYPosition.bottom": "Bottom",
 
   "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\".",
 
@@ -2245,7 +2276,7 @@
 
   "context-menu.actions.audit-item.btn": "Audit",
 
-  "context-menu.actions.bulk-import.btn": "Import items into collection",
+  "context-menu.actions.bulk-import.btn": "Import into collection",
 
   "context-menu.actions.claim.btn": "Claim this profile",
 
@@ -4551,6 +4582,30 @@
 
   "item.preview.dspace.entity.type": "Entity Type:",
 
+  "item.preview.person.birthDate": "Birth date:",
+
+  "item.preview.glamperson.deathDate": "Death date:",
+
+  "item.preview.glamperson.birthYear": "Birth Year:",
+
+  "item.preview.glamperson.deathYear": "Deat Year:",
+
+  "item.preview.glamperson.gender": "Gender:",
+
+  "item.preview.glam.link.viaf": "Viaf link:",
+
+  "item.preview.person.identifier": "Viaf ID:",
+
+  "item.preview.person.nationality": "Nationality:",
+
+  "item.preview.glamperson.role": "Role:",
+
+  "item.preview.dc.subject.lcsh": "Occupation:",
+
+  "item.preview.glam.link.wikipedia": "Wikipedia:",
+
+  "item.preview.crisrp.name.variant": "Alternative Name:",
+
   "item.select.confirm": "Confirm selected",
 
   "item.select.empty": "No items to show",
@@ -4726,6 +4781,12 @@
   "item-export.modal.title": "Item Export Process Launcher",
 
   "item-export.process.title": "Bulk export item",
+
+  "item-deletion.process.title": "Deleting item",
+
+  "community-deletion.process.title": "Deleting community",
+
+  "collection-deletion.process.title": "Deleting collection",
 
   "itemtemplate.edit.metadata.add-button": "Add",
 
@@ -5138,6 +5199,8 @@
   "menu.section.import_batch": "Batch Import (ZIP)",
 
   "menu.section.import_mag": "MAG Import",
+
+  "menu.section.import_marc_xml": "MARC XML",
 
   "menu.section.import_metadata": "Metadata",
 
@@ -7558,6 +7621,8 @@
 
   "submission.import-external.source.rorOrgUnits": "Research Organization Registry (ROR)",
 
+  "submission.import-external.source.viaf": "Viaf",
+
   "submission.import-external.preview.title.Equipment": "Equipment Preview",
 
   "submission.import-external.preview.title.Event": "Event Preview",
@@ -8230,6 +8295,8 @@
 
   "submission.sections.upload.info": "Here you will find all the files currently in the item. You can update the file metadata and access conditions or <strong>upload additional files by dragging & dropping them anywhere on the page.</strong>",
 
+  "submission.sections.upload.load-more": "Load more files",
+
   "submission.sections.upload.no-entry": "No",
 
   "submission.sections.upload.no-file-uploaded": "No file uploaded yet.",
@@ -8249,6 +8316,8 @@
   "submission.sections.custom-url.label.previous-urls": "Previous Urls",
 
   "submission.sections.custom-url.alert.info": "Define here a custom URL which will be used to reach the item instead of using an internal randomly generated UUID identifier. ",
+
+  "submission.sections.custom-url.url.placeholder": "Custom URL",
 
   "submission.sections.accesses.form.discoverable-description": "When checked, this item will be discoverable in search/browse. When unchecked, the item will only be available via a direct link and will never appear in search/browse.",
 
@@ -10236,6 +10305,10 @@
   "form.other-information.selection.data-crispj_coinvestigator_affiliation": "Affiliation",
 
   "form.other-information.selection.alternative-names": "Select alternative name",
+
+  "form.other-information.handle": "Handle",
+
+  "form.other-information.author": "Authors",
 
   "meta.tag.missing.description": "No description available",
 
