@@ -4,8 +4,10 @@ import {
 } from '@angular/core';
 import {
   ComponentFixture,
+  fakeAsync,
   inject,
   TestBed,
+  tick,
   waitForAsync,
 } from '@angular/core/testing';
 import {
@@ -21,6 +23,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { AuthMethodType } from 'src/app/core/auth/models/auth.method-type';
 
+import { environment } from '../../../environments/environment';
 import { authReducer } from '../../core/auth/auth.reducer';
 import { AuthService } from '../../core/auth/auth.service';
 import { AuthorizationDataService } from '../../core/data/feature-authorization/authorization-data.service';
@@ -193,6 +196,32 @@ describe('LogInComponent', () => {
         { authMethodType: AuthMethodType.Shibboleth, position: 1 },
       ]);
     });
+
+    it('should show divider if backdoor is disabled', (done) => {
+      environment.auth.disableStandardLogin = true;
+      component.canForgot$ = of(true);
+      component.canRegister$ = of(true);
+      fixture.detectChanges();
+
+      component.canShowDivider$.subscribe((showDivider) => {
+        expect(showDivider).toBeTrue();
+        done();
+      });
+    });
+
+    it('should not show divider if backdoor is enabled (no emission)', fakeAsync(() => {
+      environment.auth.disableStandardLogin = false;
+      component.canForgot$ = of(true);
+      component.canRegister$ = of(true);
+      fixture.detectChanges();
+
+
+      let emitted = false;
+      component.canShowDivider$.subscribe(() => { emitted = true; });
+
+      tick();
+      expect(emitted).toBeFalse();
+    }));
   });
 
 });
