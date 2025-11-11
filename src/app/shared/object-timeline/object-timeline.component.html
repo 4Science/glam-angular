@@ -1,0 +1,386 @@
+@if (direction === 'horizontal') {
+  <div class="timeline-container horizontal">
+    <button type="button" class="nav left pr-0" (click)="onArrowLeft()" [class.disabled]="atTop" [dsBtnDisabled]="atTop"
+            aria-label="Previous">
+      <i class="fa fa-fast-backward" aria-hidden="true"></i>
+    </button>
+    <div class="timeline horizontal">
+      <!-- Empty state -->
+      @if (datasetInitialized && (!entries || entries.length === 0)) {
+        <div class="empty-state">No items to display.</div>
+      }
+      @if (datasetInitialized && entries?.length) {
+        <div class="rows horizontal d-flex justify-content-space-around position-relative" #rows (scroll)="onScroll()"
+             (wheel)="onWheel($event)" (mouseenter)="onMouseEnter()"
+             (mouseleave)="onMouseLeave()" (mousemove)="onMouseMove($event)">
+          <div class="h-separator flex-grow-1 flex-shrink-1" aria-hidden="true">
+            <div class="h-separator-line"></div>
+          </div>
+          <div class="h-track" #track>
+            @for (entry of entries; track trackEntry(colIndex, entry); let colIndex = $index; let lastEntry = $last) {
+              @if (entry === 'separator') {
+                <div class="h-separator" aria-hidden="true">
+                  <div class="h-separator-line"></div>
+                </div>
+              } @else if (entry === 'back-in-time') {
+                <div class="h-separator back-in-time" aria-hidden="true">
+                  <div class="h-separator-line back-in-time"></div>
+                </div>
+              } @else {
+                <div class="h-group" [style.width.px]="elementGroupsPxSize[colIndex]">
+                  <div class="h-scale" aria-hidden="true">
+                    @for (tick of rowScaleTicks[colIndex]; track tick.topPx) {
+                      <div class="h-scale-tick" [class.major]="tick.major" [style.left.px]="tick.topPx"></div>
+                      <div class="h-scale-label" [class.last]="lastEntry" [class.major]="tick.major"
+                           [style.left.px]="tick.topPx">{{ tick.label }}
+                      </div>
+                    }
+                  </div>
+                  <div class="h-lane top">
+                    <div class="h-items top-items">
+                      @for (it of leftItems(entry); track trackItem($index, it)) {
+                        <div class="h-item" [class.interval]="it.end" [class.point]="!it.end" (click)="select(it)"
+                             [class.selected]="isSelected(it)">
+                          <div class="anchor">
+                            @if (!it.end) {
+                              <div class="h-connector"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it) - 1"
+                                   [style.bottom]="0"
+                                   [style.height.%]="(($index + 1) * 20)"
+                                   [style.background]="it.connectorColorHex"
+                                   aria-hidden="true"></div>
+                              <div class="h-marker dot"
+                                   [ngbPopover]="timelineCard"
+                                   triggers="manual"
+                                   #t="ngbPopover"
+                                   placement="auto"
+                                   popoverClass="timeline-card-tooltip"
+                                   (click)="selectItem(it, t)"
+                                   container="body"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it)"
+                                   [style.top.%]="80 - $index * 20"
+                                   [style.background]="it.colorHex"
+                                   [style.box-shadow]="it.shadowCss"
+                                   aria-hidden="true">
+                                <div class="h-100 w-100 p-0 m-0"
+                                     [ngbTooltip]="selectedItem === it ? undefined : it.title"
+                                     container="body"></div>
+                              </div>
+                            }
+                            @if (it.end) {
+                              <div class="h-connector"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it)"
+                                   [style.bottom]="0"
+                                   [style.height.%]="(($index + 1) * 20)"
+                                   [style.background]="it.connectorColorHex"
+                                   aria-hidden="true"></div>
+                              <div class="h-connector"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it) + computeWidthPxAt(colIndex, it) - 1"
+                                   [style.bottom]="0"
+                                   [style.height.%]="(($index + 1) * 20)"
+                                   [style.background]="it.connectorColorHex"
+                                   aria-hidden="true"></div>
+                              <div class="h-marker bar"
+                                   [ngbPopover]="timelineCard"
+                                   triggers="manual"
+                                   #t="ngbPopover"
+                                   placement="auto"
+                                   popoverClass="timeline-card-tooltip"
+                                   (click)="selectItem(it, t)"
+                                   container="body"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it)"
+                                   [style.width.px]="computeWidthPxAt(colIndex, it)"
+                                   [style.top.%]="80 - $index * 20"
+                                   [style.background]="it.colorHex">
+                                <span class="label">{{ it.title }}</span>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="h-center-line"></div>
+                  <div class="h-lane bottom">
+                    <div class="h-items bottom-items">
+                      @for (it of rightItems(entry); track trackItem($index, it)) {
+                        <div class="h-item" [class.interval]="it.end" [class.point]="!it.end" (click)="select(it)"
+                             [class.selected]="isSelected(it)">
+                          <div class="anchor">
+                            @if (!it.end) {
+                              <div class="h-connector"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it) - 1"
+                                   [style.bottom.%]="80 - $index * 20"
+                                   [style.height.%]="($index + 1) * 20"
+                                   [style.background]="it.connectorColorHex"
+                                   aria-hidden="true"></div>
+                              <div class="h-marker dot"
+                                   [ngbPopover]="timelineCard"
+                                   triggers="manual"
+                                   #t="ngbPopover"
+                                   placement="auto"
+                                   popoverClass="timeline-card-tooltip"
+                                   (click)="selectItem(it, t)"
+                                   container="body"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it)"
+                                   [style.bottom.%]="80 - $index * 20"
+                                   [style.background]="it.colorHex"
+                                   [style.box-shadow]="it.shadowCss"
+                                   aria-hidden="true">
+                                <div class="h-100 w-100 p-0 m-0"
+                                     [ngbTooltip]="selectedItem === it ? undefined : it.title"
+                                     container="body"></div>
+                              </div>
+                            }
+                            @if (it.end) {
+                              <div class="h-connector"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it)"
+                                   [style.bottom.%]="80 - $index * 20"
+                                   [style.height.%]="($index + 1) * 20"
+                                   [style.background]="it.connectorColorHex"
+                                   aria-hidden="true"></div>
+                              <div class="h-connector"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it) + computeWidthPxAt(colIndex, it) - 1"
+                                   [style.bottom.%]="80 - $index * 20"
+                                   [style.height.%]="($index + 1) * 20"
+                                   [style.background]="it.connectorColorHex"
+                                   aria-hidden="true"></div>
+                              <div class="h-marker bar"
+                                   [ngbPopover]="timelineCard"
+                                   triggers="manual"
+                                   #t="ngbPopover"
+                                   placement="auto"
+                                   popoverClass="timeline-card-tooltip"
+                                   (click)="selectItem(it, t)"
+                                   container="body"
+                                   [style.left.px]="computeLeftPxAt(colIndex, it)"
+                                   [style.width.px]="computeWidthPxAt(colIndex, it)"
+                                   [style.bottom.%]="80 - $index * 20"
+                                   [style.background]="it.colorHex">
+                                <span class="label">{{ it.title }}</span>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  @if (cursorActive && cursorGroupIndex === colIndex) {
+                    <div class="h-cursor-line" [style.left.px]="cursorLocalX" aria-hidden="true"></div>
+                    <div class="h-cursor-label" [style.left.px]="cursorLocalX + 8">{{ cursorLabel }}</div>
+                  }
+                </div>
+              }
+            }
+          </div>
+          <div class="h-separator flex-grow-1 flex-shrink-1" aria-hidden="true">
+            <div class="h-separator-line"></div>
+          </div>
+        </div>
+      }
+    </div>
+    <button type="button" class="nav right pr-0" (click)="onArrowRight()" [class.disabled]="atBottom"
+            [dsBtnDisabled]="atBottom" aria-label="Next">
+      <i class="fa fa-fast-forward" aria-hidden="true"></i>
+    </button>
+  </div>
+}
+
+
+<ng-template #timelineCard>
+  <div class="card shadow flex-row">
+    <div class="thumbnail d-flex align-items-center justify-content-center p-2">
+      <ds-thumbnail [thumbnail]="selectedItem.thumbnail | async"></ds-thumbnail>
+    </div>
+
+    <div class="d-flex flex-column content">
+      <div class="card-body">
+        <div class="text-muted small mb-2">
+          @if (selectedItem.startDateString && selectedItem.endDateString) {
+            {{
+              'timeline.card.date.range' | translate:{
+                start: (selectedItem.startDateString | dsBCDateLabel),
+                end: (selectedItem.endDateString | dsBCDateLabel)
+              }
+            }}
+          } @else {
+            {{ selectedItem.startDateString | dsBCDateLabel }}
+          }
+        </div>
+        <h5 class="card-title mb-1 text-truncate mw-100">
+          @if (selectedItem?.url) {
+            <a [routerLink]="[selectedItem.url]" (click)="$event.stopPropagation()">{{ selectedItem.title }}</a>
+          } @else {
+            {{ selectedItem.title }}
+          }
+        </h5>
+        <p class="card-text text-muted small mb-0 clamp mw-100" *ngIf="selectedItem.authors">
+          {{ selectedItem.authors }}
+        </p>
+        <p class="card-text text-muted small mb-0 clamp mw-100" [innerHTML]="selectedItem.description"></p>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- TODO: Fix vertical view for timeline -->
+<!--@if (direction === 'vertical') {-->
+<!--  <div class="timeline-container vertical">-->
+<!--    <button type="button" class="nav up pr-0" (click)="onArrowUp()" [class.disabled]="atTop" [dsBtnDisabled]="atTop" aria-label="Previous">-->
+<!--      <i class="fa fa-chevrons-up" aria-hidden="true"></i>-->
+<!--    </button>-->
+
+<!--    <div class="timeline">-->
+<!--      &lt;!&ndash; Empty state &ndash;&gt;-->
+<!--      @if (datasetInitialized && (!entries || entries.length === 0)) {-->
+<!--        <div class="empty-state">No items to display.</div>-->
+<!--      }-->
+<!--      <div class="rows" #rows (scroll)="onScroll()" (wheel)="onWheel($event)">-->
+<!--        <div class="v-separator" aria-hidden="true">-->
+<!--          <div class="v-col v-left"></div>-->
+<!--          <div class="v-col v-center">-->
+<!--            <div class="v-separator-line"></div>-->
+<!--          </div>-->
+<!--          <div class="v-col v-right"></div>-->
+<!--        </div>-->
+<!--        @for (entry of entries; track trackEntry(rowIndex, entry); let rowIndex = $index) {-->
+<!--          @if (entry === 'separator') {-->
+<!--            <div class="v-separator" aria-hidden="true">-->
+<!--              <div class="v-col v-left"></div>-->
+<!--              <div class="v-col v-center">-->
+<!--                <div class="v-separator-line"></div>-->
+<!--              </div>-->
+<!--              <div class="v-col v-right"></div>-->
+<!--            </div>-->
+<!--          } @else if (entry === 'back-in-time') {-->
+<!--            <div class="v-separator back-in-time" aria-hidden="true">-->
+<!--              <div class="v-col v-left"></div>-->
+<!--              <div class="v-col v-center">-->
+<!--                <div class="v-separator-line back-in-time"></div>-->
+<!--              </div>-->
+<!--              <div class="v-col v-right"></div>-->
+<!--            </div>-->
+<!--          } @else {-->
+<!--            <div class="v-group" [style.height.px]="elementGroupsPxSize[rowIndex]">-->
+<!--              <div class="v-scale" aria-hidden="true">-->
+<!--                @for (tick of rowScaleTicks[rowIndex]; track tick.topPx) {-->
+<!--                  <div class="v-scale-tick" [class.major]="tick.major" [style.top.px]="tick.topPx"></div>-->
+<!--                  <div class="v-scale-label" [class.major]="tick.major" [style.top.px]="tick.topPx">{{ tick.label }}-->
+<!--                  </div>-->
+<!--                }-->
+<!--              </div>-->
+<!--              <div class="v-col v-left">-->
+<!--                <div class="v-lane">-->
+<!--                  <div class="v-items v-left-items">-->
+<!--                    @for (it of leftItems(entry); track trackItem($index, it)) {-->
+<!--                      <div class="v-item" [class.interval]="it.end" [class.point]="!it.end" (click)="select(it)"-->
+<!--                           [class.selected]="isSelected(it)">-->
+<!--                        <div class="v-anchor">-->
+<!--                          @if (!it.end) {-->
+<!--                            <div class="v-marker dot" [style.top.px]="computeTopPxAt(rowIndex, it)"-->
+<!--                                 [style.background]="it.colorHex" [style.box-shadow]="it.shadowCss"-->
+<!--                                 aria-hidden="true"></div>-->
+<!--                          }-->
+<!--                          @if (it.end) {-->
+<!--                            <div class="v-marker bar" [style.top.px]="computeTopPxAt(rowIndex, it)"-->
+<!--                                 [style.height.px]="computeHeightPxAt(rowIndex, it)" [style.background]="it.colorHex"-->
+<!--                                 aria-hidden="true"></div>-->
+<!--                          }-->
+<!--                          @if (isSelected(it)) {-->
+<!--                            <div class="v-card-wrap v-left" [style.top.px]="computeCardTopPxAt(rowIndex, it)">-->
+<!--                              <div class="card">-->
+<!--                                <ds-thumbnail [thumbnail]="it.thumbnail | async"></ds-thumbnail>-->
+<!--                                <div class="meta">-->
+<!--                                  <div class="title">-->
+<!--                                    @if (it.url) {-->
+<!--                                      <a [routerLink]="[it.url]" (click)="$event.stopPropagation()">{{ it.title }}</a>-->
+<!--                                    } @else {-->
+<!--                                      {{ it.title }}-->
+<!--                                    }-->
+<!--                                  </div>-->
+<!--                                  <div class="desc">{{ it.description }}</div>-->
+<!--                                  <div class="dates">-->
+<!--                                    <span class="start">{{ it.startDateString | dsBCDateLabel }}</span>-->
+<!--                                    @if (it.end) {-->
+<!--                                      <span class="sep">–</span> <span-->
+<!--                                        class="end">{{ it.endDateString | dsBCDateLabel }}</span>-->
+<!--                                    }-->
+<!--                                  </div>-->
+<!--                                </div>-->
+<!--                              </div>-->
+<!--                            </div>-->
+<!--                          }-->
+<!--                        </div>-->
+<!--                      </div>-->
+<!--                    }-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--              <div class="v-col v-center">-->
+<!--                <div class="v-center-line"></div>-->
+<!--              </div>-->
+<!--              <div class="v-col v-right">-->
+<!--                <div class="v-lane">-->
+<!--                  <div class="v-items v-right-items">-->
+<!--                    @for (it of rightItems(entry); track trackItem($index, it)) {-->
+<!--                      <div class="v-item" [class.interval]="it.end" [class.point]="!it.end" (click)="select(it)"-->
+<!--                           [class.selected]="isSelected(it)">-->
+<!--                        <div class="v-anchor">-->
+<!--                          @if (!it.end) {-->
+<!--                            <div class="v-marker dot" [style.top.px]="computeTopPxAt(rowIndex, it)"-->
+<!--                                 [style.background]="it.colorHex" [style.box-shadow]="it.shadowCss"-->
+<!--                                 aria-hidden="true"></div>-->
+<!--                          }-->
+<!--                          @if (it.end) {-->
+<!--                            <div class="v-marker bar" [style.top.px]="computeTopPxAt(rowIndex, it)"-->
+<!--                                 [style.height.px]="computeHeightPxAt(rowIndex, it)" [style.background]="it.colorHex"-->
+<!--                                 aria-hidden="true"></div>-->
+<!--                          }-->
+<!--                          @if (isSelected(it)) {-->
+<!--                            <div class="v-card-wrap v-right" [style.top.px]="computeCardTopPxAt(rowIndex, it)">-->
+<!--                              <div class="card">-->
+<!--                                <ds-thumbnail [thumbnail]="it.thumbnail | async"></ds-thumbnail>-->
+<!--                                <div class="meta">-->
+<!--                                  <div class="title">-->
+<!--                                    @if (it.url) {-->
+<!--                                      <a [routerLink]="[it.url]" (click)="$event.stopPropagation()">{{ it.title }}</a>-->
+<!--                                    } @else {-->
+<!--                                      {{ it.title }}-->
+<!--                                    }-->
+<!--                                  </div>-->
+<!--                                  <div class="desc">{{ it.description }}</div>-->
+<!--                                  <div class="dates">-->
+<!--                                    <span class="start">{{ it.startDateString | dsBCDateLabel }}</span>-->
+<!--                                    @if (it.end) {-->
+<!--                                      <span class="sep">–</span> <span-->
+<!--                                        class="end">{{ it.endDateString | dsBCDateLabel }}</span>-->
+<!--                                    }-->
+<!--                                  </div>-->
+<!--                                </div>-->
+<!--                              </div>-->
+<!--                            </div>-->
+<!--                          }-->
+<!--                        </div>-->
+<!--                      </div>-->
+<!--                    }-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          }-->
+<!--        }-->
+<!--        <div class="v-separator" aria-hidden="true">-->
+<!--          <div class="v-col v-left"></div>-->
+<!--          <div class="v-col v-center">-->
+<!--            <div class="v-separator-line"></div>-->
+<!--          </div>-->
+<!--          <div class="v-col v-right"></div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+
+<!--    <button type="button" class="nav down pr-0" (click)="onArrowDown()" [class.disabled]="atBottom" [dsBtnDisabled]="atBottom" aria-label="Next">-->
+<!--      <i class="fa fa-chevrons-down" aria-hidden="true"></i>-->
+<!--    </button>-->
+<!--  </div>-->
+<!--}-->
