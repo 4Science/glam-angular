@@ -307,6 +307,10 @@ export class DefaultAppConfig implements AppConfig {
             path: 'assets/images/zdb.logo.icon.svg',
           },
           {
+            source: 'viaf',
+            path: 'assets/images/viaf.logo.icon.svg',
+          },
+          {
             source: 'local',
             path: 'assets/images/local.logo.icon.svg',
           },

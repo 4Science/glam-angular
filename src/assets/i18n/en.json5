@@ -3403,6 +3403,32 @@
 
   "form.entry.source.local": "",
 
+  "form.entry.source.viaf": "",
+
+  "form.other-information.viaf_person_id": "Viaf ID",
+
+  "form.other-information.viaf_person_gender": "Gender",
+
+  "form.other-information.viaf_person_birthDate": "Birth date",
+
+  "form.other-information.viaf_person_birthYear": "Birth year",
+
+  "form.other-information.viaf_person_deathDate": "Death date",
+
+  "form.other-information.viaf_person_deathYear": "Death year",
+
+  "form.other-information.viaf_person_role": "Role",
+
+  "form.other-information.viaf_person_variantNames": "Alternative name",
+
+  "form.other-information.viaf_person_viafLink": "Viaf link",
+
+  "form.other-information.viaf_person_nationality": "Nationality",
+
+  "form.other-information.viaf_person_subject": "Occupation",
+
+  "form.other-information.viaf_person_wikipediaLink": "Wikipedia",
+
   "form.entry.source.orcid": "",
 
   "form.entry.source.ror": "",

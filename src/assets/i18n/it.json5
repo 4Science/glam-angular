@@ -5444,6 +5444,58 @@
   // TODO New key - Add a translation
   "form.entry.source.local": "",
 
+  // "form.entry.source.viaf": "",
+  // TODO New key - Add a translation
+  "form.entry.source.viaf": "",
+
+  // "form.other-information.viaf_person_id": "Viaf ID",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_id": "Viaf ID",
+
+  // "form.other-information.viaf_person_gender": "Gender",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_gender": "Genere",
+
+  // "form.other-information.viaf_person_birthDate": "Birth date",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_birthDate": "Data di nascita",
+
+  // "form.other-information.viaf_person_birthYear": "Birth year",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_birthYear": "Anno di nascita",
+
+  // "form.other-information.viaf_person_deathDate": "Death date",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_deathDate": "Data di morte",
+
+  // "form.other-information.viaf_person_deathYear": "Death year",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_deathYear": "Anno di morte",
+
+  // "form.other-information.viaf_person_role": "Role",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_role": "Ruolo",
+
+  // "form.other-information.viaf_person_variantNames": "Alternative name",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_variantNames": "Nome alternativo",
+
+  // "form.other-information.viaf_person_viafLink": "Viaf link",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_viafLink": "Viaf link",
+
+  // "form.other-information.viaf_person_nationality": "Nationality",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_nationality": "Nazionalità",
+
+  // "form.other-information.viaf_person_subject": "Occupation",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_subject": "Occupazione",
+
+  // "form.other-information.viaf_person_wikipediaLink ": "Wikipedia",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_wikipediaLink": "Wikipedia",
+
   // "form.entry.source.orcid": "",
   // TODO New key - Add a translation
   "form.entry.source.orcid": "",
