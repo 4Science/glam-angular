@@ -87,7 +87,7 @@ definitions:
           - yarn build:lint
           - npm run ng-high-memory -- lint --quiet
           - yarn run check-circ-deps
-          - yarn run test:headless
+          - yarn run test:headless:ci
         artifacts:
           - .next/**
           - .cache/**
