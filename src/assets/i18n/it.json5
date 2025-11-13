@@ -5484,13 +5484,13 @@
   // TODO New key - Add a translation
   "form.other-information.viaf_person_viafLink": "Viaf link",
 
-  // "form.other-information.viaf_person_nationality" : "Nationality",
+  // "form.other-information.viaf_person_nationality": "Nationality",
   // TODO New key - Add a translation
-  "form.other-information.viaf_person_nationality" : "Nazionalità",
+  "form.other-information.viaf_person_nationality": "Nazionalità",
 
-  // "form.other-information.viaf_person_subject" : "Occupation",
+  // "form.other-information.viaf_person_subject": "Occupation",
   // TODO New key - Add a translation
-  "form.other-information.viaf_person_subject" : "Occupazione",
+  "form.other-information.viaf_person_subject": "Occupazione",
 
   // "form.other-information.viaf_person_wikipediaLink ": "Wikipedia",
   // TODO New key - Add a translation
