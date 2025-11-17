@@ -9395,6 +9395,8 @@
 
   "submission.sections.submit.progressbar.describe.personal_annotation": "Personal Annotation",
 
+  "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+
   "map.coordinates-invalid": "Coordinates are not valid",
 
   "map.no-key-configured": "No Google Maps key found in the configuration",

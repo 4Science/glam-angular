@@ -15150,6 +15150,9 @@
   // "submission.sections.submit.progressbar.describe.personal_annotation": "Personal Annotation",
   "submission.sections.submit.progressbar.describe.personal_annotation": "Annotazione Personale",
 
+  // "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+  "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+
   // "map.coordinates-invalid": "Coordinates are not valid",
   "map.coordinates-invalid": "Le coordinate non sono valide",
 
