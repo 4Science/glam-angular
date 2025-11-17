@@ -13972,6 +13972,9 @@
   // TODO New key - Add a translation
   "submission.sections.submit.progressbar.describe.journal_issue": "Journal Issue Details",
 
+  // "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+  "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+
   // "map.coordinates-invalid": "Coordinates are not valid",
   // TODO New key - Add a translation
   "map.coordinates-invalid": "Coordinates are not valid",
