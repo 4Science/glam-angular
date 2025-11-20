@@ -5,6 +5,7 @@ import {
 
 import { CarouselOptions } from '../../shared/carousel/carousel-options.model';
 import { ThemedCarouselWithThumbnailsComponent } from '../../shared/carousel-with-thumbnails/themed-carousel-with-thumbnails.component';
+import { BrowserOnlyDirective } from '../../shared/utils/browser-only.directive';
 
 @Component({
   selector: 'ds-carousel-relations',
@@ -13,6 +14,7 @@ import { ThemedCarouselWithThumbnailsComponent } from '../../shared/carousel-wit
   standalone: true,
   imports: [
     ThemedCarouselWithThumbnailsComponent,
+    BrowserOnlyDirective,
   ],
 })
 export class CarouselRelationsComponent {
