@@ -63,7 +63,7 @@ export class BitstreamImagesService {
 
   getPrimaryBitstreamInNonOriginalBundleItemToImageMap(items: Item[], bundleName = 'BRANDED_PREVIEW', options: FindListOptions = {}): Observable<Map<string, string>> {
     return from(items).pipe(
-      mergeMap(item => this.findImageBitstreams(item, undefined, undefined, options).pipe(
+      mergeMap(item => this.findImageBitstreams(item, bundleName, undefined, options).pipe(
         mergeMap(originalBitstream => {
           const titleFilter: MetadataFilter = {
             metadataName: 'dc.title',
