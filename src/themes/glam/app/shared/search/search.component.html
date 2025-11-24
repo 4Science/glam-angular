@@ -97,7 +97,7 @@
 </ng-template>
 
 <ng-template #searchForm>
-  <div class="d-flex justify-content-between">
+  <div class="d-flex flex-wrap flex-xl-nowrap search-form-flex-wrapper">
     <div *ngIf="(isXsOrSm$ | async) === false && showFilterToggle && showSidebar">
       <button class="btn btn-outline-secondary mr-3"
               ngbTooltip="{{'search.sidebar.show.hide.filters.tooltip' | translate}}"
