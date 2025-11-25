@@ -1,0 +1,37 @@
+@if (viewModeList.length > 0) {
+  <div class="btn-group" data-toggle="buttons">
+    @if (isToShow(viewModeEnum.GeospatialMap)) {
+      <button
+        [attr.aria-current]="mapModeList.includes(viewModeEnum.GeospatialMap)"
+        [attr.aria-label]="'search.view-switch.show-geospatialMap' | translate"
+        routerLink="."
+        [queryParams]="{view: 'geospatialMap'}"
+        queryParamsHandling="merge"
+        (click)="toggleMapMode(viewModeEnum.GeospatialMap)"
+        [class.active]="mapModeList.includes(viewModeEnum.GeospatialMap)"
+        class="btn btn-outline-secondary"
+        ngbTooltip="{{ 'search.view-switch.show-geospatialMap' | translate }}"
+        container="body"
+        [attr.data-test]="'geospatial-view' | dsBrowserOnly">
+        <span class="fas fa-map"></span><span class="sr-only">{{'search.view-switch.show-geospatialMap' | translate}}</span>
+      </button>
+    }
+
+    @if (isToShow(viewModeEnum.Timeline)) {
+      <button
+        [attr.aria-current]="mapModeList.includes(viewModeEnum.Timeline)"
+        [attr.aria-label]="'search.view-switch.show-timeline' | translate"
+        routerLink="."
+        [queryParams]="{view: 'timeline'}"
+        queryParamsHandling="merge"
+        (click)="toggleMapMode(viewModeEnum.Timeline)"
+        [class.active]="mapModeList.includes(viewModeEnum.Timeline)"
+        class="btn btn-outline-secondary"
+        ngbTooltip="{{ 'search.view-switch.show-timeline' | translate }}"
+        container="body"
+        [attr.data-test]="'timeline-view' | dsBrowserOnly">
+        <span class="fas fa-timeline"></span><span class="sr-only">{{'search.view-switch.show-timeline' | translate}}</span>
+      </button>
+    }
+  </div>
+}

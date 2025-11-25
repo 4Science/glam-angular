@@ -1562,6 +1562,8 @@
   // "admin.mag-import.page.remove": "Remove",
   "admin.mag-import.page.remove": "Elimina",
 
+  "admin.marc-import.page.remove": "Elimina",
+
   // "admin.mag-import.page.toggle.upload": "Upload",
   "admin.mag-import.page.toggle.upload": "Upload",
 
@@ -1585,6 +1587,18 @@
 
   // "admin.mag-import.page.button.proceed": "Proceed",
   "admin.mag-import.page.button.proceed": "Procedi",
+
+  "admin.marc-import.page.help": "Seleziona la Collezione in cui importare la risorsa. Trascina o ricerca un file MARC xml da importare.",
+
+  "admin.marc-import.page.selected": "Collezione selezionata: ",
+
+  "admin.marc-import.page.dropMsg": "Allega il file MARC xml per l'Import",
+
+  "admin.marc-import.page.dropMsgReplace": "Rilascia un nuovo file MARC xml per sostituire il file corrente da importare",
+
+  "admin.marc-import.page.button.return": "Indietro",
+
+  "admin.marc-import.page.button.proceed": "Procedi",
 
 
   // "admin.metadata-import.page.help": "You can drop or browse CSV files that contain batch metadata operations on files here",
@@ -1895,6 +1909,27 @@
 
   // "bitstream.edit.bitstream": "Bitstream: ",
   "bitstream.edit.bitstream": "Bitstream: ",
+
+  // "bitstream.edit.form.coverImageYPosition.hint": "When the image is used as a cover image, this value indicates the vertical anchoring point for cropping.",
+  "bitstream.edit.form.coverImageYPosition.hint": "Quando l'immagine viene utilizzata come immagine di copertina, questo valore indica il punto di ancoraggio verticale per il ritaglio.",
+
+  // "bitstream.edit.form.coverImageYPosition.label": "Anchoring point for cover image cropping",
+  "bitstream.edit.form.coverImageYPosition.label": "Punto di ancoraggio per il ritaglio dell'immagine di copertina",
+
+  // "bitstream.edit.form.coverImageYPosition.top": "Top",
+  "bitstream.edit.form.coverImageYPosition.top": "In cima",
+
+  // "bitstream.edit.form.coverImageYPosition.top-center": "Midway between top and center",
+  "bitstream.edit.form.coverImageYPosition.top-center": "A metà strada tra la cima e il centro",
+
+  // "bitstream.edit.form.coverImageYPosition.center": "Center",
+  "bitstream.edit.form.coverImageYPosition.center": "Al centro",
+
+  // "bitstream.edit.form.coverImageYPosition.bottom-center": "Midway between center and bottom",
+  "bitstream.edit.form.coverImageYPosition.bottom-center": "A metà strada tra il centro e il fondo",
+
+  // "bitstream.edit.form.coverImageYPosition.bottom": "Bottom",
+  "bitstream.edit.form.coverImageYPosition.bottom": "In fondo",
 
   // "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\".",
   "bitstream.edit.form.description.hint": "Facoltativamente, fornire una breve descrizione del file, ad esempio \"<i>Articolo principale</i>\" o \"<i>Dati dell'esperimento </i>\".",
@@ -3549,8 +3584,8 @@
   // "context-menu.actions.audit-item.btn": "Audit",
   "context-menu.actions.audit-item.btn": "Revisione",
 
-  // "context-menu.actions.bulk-import.btn": "Import items into collection",
-  "context-menu.actions.bulk-import.btn": "Importa item nella collection",
+  // "context-menu.actions.bulk-import.btn": "Import into collection",
+  "context-menu.actions.bulk-import.btn": "Importa nella collection",
 
   // "context-menu.actions.claim.btn": "Claim this profile",
   "context-menu.actions.claim.btn": "Collega questo profilo",
@@ -4273,7 +4308,7 @@
   "dso-selector.no-results": "Nessun {{ type }} trovato",
 
   // "dso-selector.placeholder": "Search for a {{ type }}",
-  "dso-selector.placeholder": "Cerca un {{ type }}",
+  "dso-selector.placeholder": "Cerca {{ type }}",
 
   // "dso-selector.export-item.item.head": "Export",
   "dso-selector.export-item.item.head": "Export",
@@ -4473,6 +4508,44 @@
   // "confirmation-modal.review-account-info.confirm": "Save",
   // TODO New key - Add a translation
   "confirmation-modal.review-account-info.confirm": "Save",
+
+
+
+  // "date.short-months.jan": "Jan",
+  "date.short-months.jan": "Gen",
+
+  // "date.short-months.feb": "Feb",
+  "date.short-months.feb": "Feb",
+
+  // "date.short-months.mar": "Mar",
+  "date.short-months.mar": "Mar",
+
+  // "date.short-months.apr": "Apr",
+  "date.short-months.apr": "Apr",
+
+  // "date.short-months.may": "May",
+  "date.short-months.may": "Mag",
+
+  // "date.short-months.jun": "Jun",
+  "date.short-months.jun": "Giu",
+
+  // "date.short-months.jul": "Jul",
+  "date.short-months.jul": "Lug",
+
+  // "date.short-months.aug": "Aug",
+  "date.short-months.aug": "Ago",
+
+  // "date.short-months.sep": "Sep",
+  "date.short-months.sep": "Set",
+
+  // "date.short-months.oct": "Oct",
+  "date.short-months.oct": "Ott",
+
+  // "date.short-months.nov": "Nov",
+  "date.short-months.nov": "Nov",
+
+  // "date.short-months.dec": "Dec",
+  "date.short-months.dec": "Dic",
 
   // "dataset.listelement.badge": "Dataset",
   // TODO Source message changed - Revise the translation
@@ -5370,6 +5443,58 @@
   // "form.entry.source.local": "",
   // TODO New key - Add a translation
   "form.entry.source.local": "",
+
+  // "form.entry.source.viaf": "",
+  // TODO New key - Add a translation
+  "form.entry.source.viaf": "",
+
+  // "form.other-information.viaf_person_id": "Viaf ID",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_id": "Viaf ID",
+
+  // "form.other-information.viaf_person_gender": "Gender",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_gender": "Genere",
+
+  // "form.other-information.viaf_person_birthDate": "Birth date",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_birthDate": "Data di nascita",
+
+  // "form.other-information.viaf_person_birthYear": "Birth year",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_birthYear": "Anno di nascita",
+
+  // "form.other-information.viaf_person_deathDate": "Death date",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_deathDate": "Data di morte",
+
+  // "form.other-information.viaf_person_deathYear": "Death year",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_deathYear": "Anno di morte",
+
+  // "form.other-information.viaf_person_role": "Role",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_role": "Ruolo",
+
+  // "form.other-information.viaf_person_variantNames": "Alternative name",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_variantNames": "Nome alternativo",
+
+  // "form.other-information.viaf_person_viafLink": "Viaf link",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_viafLink": "Viaf link",
+
+  // "form.other-information.viaf_person_nationality": "Nationality",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_nationality": "Nazionalità",
+
+  // "form.other-information.viaf_person_subject": "Occupation",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_subject": "Occupazione",
+
+  // "form.other-information.viaf_person_wikipediaLink ": "Wikipedia",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_wikipediaLink": "Wikipedia",
 
   // "form.entry.source.orcid": "",
   // TODO New key - Add a translation
@@ -7600,6 +7725,15 @@
 
   // "item-export.process.title": "Bulk export item",
   "item-export.process.title": "Bulk export dell'item",
+
+  // "item-deletion.process.title": "Deleting item",
+  "item-deletion.process.title": "Cancellazione dell'item",
+
+  // "community-deletion.process.title": "Deleting community",
+  "community-deletion.process.title": "Cancellazione della community",
+
+  // "collection-deletion.process.title": "Deleting collection",
+  "collection-deletion.process.title": "Cancellazione della collection",
 
   // "itemtemplate.edit.metadata.add-button": "Add",
   "itemtemplate.edit.metadata.add-button": "Aggiungi",
@@ -10427,6 +10561,9 @@
   // "search.filters.applied.charts.site.title": "Search Output",
   "search.filters.applied.charts.site.title": "Risultati della ricerca",
 
+  // "search.filters.applied.charts.timeline.title": "Timeline",
+  "search.filters.applied.charts.timeline.title": "Linea temporale",
+
   // "search.filters.applied.charts.RELATION.Person.researchoutputs.title": "Research Output",
   "search.filters.applied.charts.RELATION.Person.researchoutputs.title": "Titoli",
 
@@ -11249,6 +11386,12 @@
 
   // "search.view-switch.show-list": "Show as list",
   "search.view-switch.show-list": "Visualizzazione a lista",
+
+  // "search.view-switch.show-geospatialMap": "Show map",
+  "search.view-switch.show-geospatialMap": "Mostra mappa",
+
+  // "search.view-switch.show-timeline": "Show timeline",
+  "search.view-switch.show-timeline": "Mostra linea temporale",
 
   // "social.component.title": "Social Share",
   // TODO New key - Add a translation
@@ -13260,6 +13403,9 @@
   // "submission.sections.upload.no-entry": "No",
   "submission.sections.upload.no-entry": "No",
 
+  // "submission.sections.upload.load-more": "Load more files",
+  "submission.sections.upload.load-more": "Carica altri file",
+
   // "submission.sections.upload.no-file-uploaded": "No file uploaded yet.",
   "submission.sections.upload.no-file-uploaded": "Nessun file ancora caricato.",
 
@@ -15003,6 +15149,9 @@
 
   // "submission.sections.submit.progressbar.describe.personal_annotation": "Personal Annotation",
   "submission.sections.submit.progressbar.describe.personal_annotation": "Annotazione Personale",
+
+  // "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+  "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
 
   // "map.coordinates-invalid": "Coordinates are not valid",
   "map.coordinates-invalid": "Le coordinate non sono valide",

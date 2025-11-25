@@ -23,8 +23,10 @@ import { LinkHeadService } from '../../../../core/services/link-head.service';
 import { Community } from '../../../../core/shared/community.model';
 import { ConfigurationProperty } from '../../../../core/shared/configuration-property.model';
 import { PageInfo } from '../../../../core/shared/page-info.model';
+import { SearchService } from '../../../../core/shared/search/search.service';
 import { SearchConfigurationService } from '../../../../core/shared/search/search-configuration.service';
 import { HostWindowService } from '../../../../shared/host-window.service';
+import { getMockSearchService } from '../../../../shared/mocks/search-service.mock';
 import { getMockThemeService } from '../../../../shared/mocks/theme-service.mock';
 import { SelectableListService } from '../../../../shared/object-list/selectable-list/selectable-list.service';
 import { createSuccessfulRemoteDataObject$ } from '../../../../shared/remote-data.utils';
@@ -170,6 +172,7 @@ describe('CommunityPageSubCommunityListComponent', () => {
         { provide: LinkHeadService, useValue: linkHeadService },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: SearchConfigurationService, useValue: new SearchConfigurationServiceStub() },
+        { provide: SearchService, useValue: getMockSearchService() },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
