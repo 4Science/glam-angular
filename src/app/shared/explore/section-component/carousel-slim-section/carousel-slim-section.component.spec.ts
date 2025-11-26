@@ -35,8 +35,11 @@ import { ItemSearchResult } from '../../../object-collection/shared/item-search-
 import { createSuccessfulRemoteDataObject$ } from '../../../remote-data.utils';
 import { NotificationsServiceStub } from '../../../testing/notifications-service.stub';
 import { CarouselSlimSectionComponent } from './carousel-slim-section.component';
+import { APP_DATA_SERVICES_MAP } from '../../../../../config/app-config.interface';
+import { ThemeService } from '../../../theme-support/theme.service';
+import { getMockThemeService } from '../../../mocks/theme-service.mock';
 
-describe('CarouselSectionComponent', () => {
+describe('CarouselSlimSectionComponent', () => {
   let component: CarouselSlimSectionComponent;
   let fixture: ComponentFixture<CarouselSlimSectionComponent>;
 
@@ -87,6 +90,8 @@ describe('CarouselSectionComponent', () => {
         { provide: HttpClient, useValue: {} },
         { provide: DSOChangeAnalyzer, useValue: {} },
         { provide: DefaultChangeAnalyzer, useValue: {} },
+        { provide: APP_DATA_SERVICES_MAP, useValue: {} },
+        { provide: ThemeService, useValue: getMockThemeService() },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     })
@@ -130,7 +135,7 @@ describe('CarouselSectionComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create CarouselSectionComponent', inject([CarouselSlimSectionComponent], (comp: CarouselSlimSectionComponent) => {
+  it('should create CarouselSlimSectionComponent', inject([CarouselSlimSectionComponent], (comp: CarouselSlimSectionComponent) => {
     expect(comp).toBeDefined();
   }));
 

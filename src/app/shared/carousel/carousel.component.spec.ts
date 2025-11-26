@@ -55,6 +55,11 @@ import { createPaginatedList } from '../testing/utils.test';
 import { FollowLinkConfig } from '../utils/follow-link-config.model';
 import { CarouselComponent } from './carousel.component';
 import { CarouselOptions } from './carousel-options.model';
+import { StoreMock } from '../testing/store.mock';
+import { CSSVariableService } from '../sass-helper/css-variable.service';
+import { CSSVariableServiceStub } from '../testing/css-variable-service.stub';
+import { HostWindowService } from '../host-window.service';
+import { HostWindowServiceStub } from '../testing/host-window-service.stub';
 
 describe('CarouselComponent', () => {
   let component: CarouselComponent;
@@ -208,6 +213,9 @@ describe('CarouselComponent', () => {
         { provide: BitstreamDataService, useValue: mockBitstreamDataService },
         { provide: NativeWindowService, useValue: new NativeWindowRef() },
         { provide: SearchManager, useValue: mockSearchManager },
+        { provide: Store, useValue: StoreMock },
+        { provide: CSSVariableService, useClass: CSSVariableServiceStub },
+        { provide: HostWindowService, useValue: new HostWindowServiceStub(800) },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
