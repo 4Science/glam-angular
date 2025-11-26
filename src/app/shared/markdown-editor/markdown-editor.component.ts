@@ -55,8 +55,10 @@ export class MarkdownEditorComponent {
     'toolbar': {
       container: [
         ['bold', 'italic', 'underline', 'strike'],
+        ['blockquote', 'code-block', 'link'],
         [{ 'header': 1 }, { 'header': 2 }],
         [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+        [{ 'script': 'sub' }, { 'script': 'super' }],
         [{ 'indent': '-1' }, { 'indent': '+1' }],
         [{ 'direction': 'rtl' }],
         [{ 'size': ['small', false, 'large', 'huge'] }],
@@ -79,7 +81,11 @@ export class MarkdownEditorComponent {
    */
   updateContent(content: ContentChange) {
     const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content.html);
-    const normalizedContent = sanitizedContent?.replace(/&#160;/g, ' ');
+    let normalizedContent = sanitizedContent?.replace(/&#160;/g, ' ');
+    // Remove outer <p>...</p> if present as quill wraps around p by default
+    if (normalizedContent) {
+      normalizedContent = normalizedContent.replace(/^<p>([\s\S]*)<\/p>$/i, '$1');
+    }
     this.editValueChange.emit(normalizedContent);
   }
 }

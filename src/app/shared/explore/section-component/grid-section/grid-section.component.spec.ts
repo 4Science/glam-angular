@@ -31,6 +31,7 @@ import { DSOChangeAnalyzer } from '../../../../core/data/dso-change-analyzer.ser
 import { LocaleService } from '../../../../core/locale/locale.service';
 import { DSpaceObject } from '../../../../core/shared/dspace-object.model';
 import { HALEndpointService } from '../../../../core/shared/hal-endpoint.service';
+import { MathService } from '../../../../core/shared/math.service';
 import { SearchService } from '../../../../core/shared/search/search.service';
 import { Site } from '../../../../core/shared/site.model';
 import { UUIDService } from '../../../../core/shared/uuid.service';
@@ -108,6 +109,7 @@ describe('GridSectionComponent', () => {
         { provide: DSOChangeAnalyzer, useValue: {} },
         { provide: BitstreamFormatDataService, useValue: {} },
         { provide: NotificationsService, useValue: {} },
+        { provide: MathService, useValue: {} },
         {
           provide: ChangeDetectorRef, useValue: {
             detectChanges: () => fixture.detectChanges(),

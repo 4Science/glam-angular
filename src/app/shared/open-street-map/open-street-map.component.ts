@@ -39,7 +39,6 @@ import {
   LocationPlace,
   LocationService,
 } from '../../core/services/location.service';
-import { isNotEmpty } from '../empty.util';
 
 
 @Component({
@@ -153,18 +152,30 @@ export class OpenStreetMapComponent implements OnInit {
       height: this.height || `${(+this.width || this.elementRef.nativeElement.parentElement.offsetWidth) / 2}px`,
     };
 
+    this.ensureBaseLayer();
+
     this.coordinates$ = this.place.asObservable().pipe(
-      filter(isNotEmpty),
+      filter(place =>
+        !!place &&
+        !!place.coordinates &&
+        place.coordinates.latitude != null &&
+        place.coordinates.longitude != null,
+      ),
       map(place => place.coordinates),
       tap(coordinates => this.setCenterAndPointer(coordinates)),
     );
 
     this.displayName$ = this.place.asObservable().pipe(
-      filter(isNotEmpty),
+      filter(place => !!place && !!place.displayName),
       map(place => place.displayName),
     );
 
     const position = this.coordinates;
+
+    if (!position) {
+      // No input -> keep empty base map
+      return;
+    }
 
     if (this.locationService.isDecimalCoordinateString(position)) {
       this.handleDecimalCoordinates(position);
@@ -218,12 +229,31 @@ export class OpenStreetMapComponent implements OnInit {
   }
 
   private setCenterAndPointer(coordinates: LocationDDCoordinates) {
+    if (!coordinates ||
+      coordinates.latitude == null ||
+      coordinates.longitude == null) {
+      return;
+    }
     this.leafletCenter = latLng(+coordinates.latitude, +coordinates.longitude);
     this.leafletLayers = [
       tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: 'Leaflet' }),
       marker([+coordinates.latitude, +coordinates.longitude], {
-        icon: icon({ iconUrl: 'assets/images/marker-icon.png', shadowUrl: 'assets/images/marker-shadow.png' }),
+        icon: icon({ iconUrl: 'assets/images/marker-icon.png', shadowUrl: 'assets/images/marker-shadow.png', iconAnchor: [12.5, 41] }),
       }),
     ];
   }
+
+  private ensureBaseLayer(): void {
+    if (!this.leafletLayers || this.leafletLayers.length === 0) {
+      this.leafletLayers = [
+        tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: 'Leaflet',
+        }),
+      ];
+      this.leafletCenter = latLng(20, 0);
+      this.leafletZoom = 2;
+    }
+  }
+
 }
