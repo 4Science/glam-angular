@@ -39,6 +39,10 @@
                                       [sectionId]="sectionId"
                                       [carouselSection]="$any(sectionComponent)"></ds-carousel-section>
 
+          <ds-carousel-slim-section *ngSwitchCase="'carousel-slim'"
+                                      [sectionId]="sectionId"
+                                      [carouselSection]="$any(sectionComponent)"></ds-carousel-slim-section>
+
           <ds-counters-section *ngSwitchCase="'counters'"
                                       [sectionId]="sectionId"
                                       [countersSection]="$any(sectionComponent)"></ds-counters-section>

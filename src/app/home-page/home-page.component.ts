@@ -62,6 +62,9 @@ import { ThemedTopSectionComponent } from '../shared/explore/section-component/t
 import { ThemedTwitterSectionComponent } from '../shared/explore/section-component/twitter-section/themed-twitter-section.component';
 import { HomeCoarComponent } from './home-coar/home-coar.component';
 import { ThemedHomeNewsComponent } from './home-news/themed-home-news.component';
+import {
+  ThemedCarouselSlimSectionComponent
+} from '../shared/explore/section-component/carousel-slim-section/themed-carousel-slim-section.component';
 
 @Component({
   selector: 'ds-base-home-page',
@@ -83,10 +86,13 @@ import { ThemedHomeNewsComponent } from './home-news/themed-home-news.component'
     ThemedCountersSectionComponent,
     SuggestionsPopupComponent,
     AsyncPipe,
-    ThemedCarouselSectionComponent,
+    ThemedCarouselSlimSectionComponent,
     ThemedGridSectionComponent,
     ThemedTwitterSectionComponent,
     ThemedAdvancedTopSectionComponent,
+    ThemedCarouselSlimSectionComponent,
+    ThemedCarouselSlimSectionComponent,
+    ThemedCarouselSectionComponent,
   ],
 })
 export class HomePageComponent implements OnInit, OnDestroy {

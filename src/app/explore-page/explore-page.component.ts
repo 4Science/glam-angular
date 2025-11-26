@@ -28,6 +28,9 @@ import { ThemedSearchSectionComponent } from '../shared/explore/section-componen
 import { ThemedTextSectionComponent } from '../shared/explore/section-component/text-section/themed-text-section.component';
 import { ThemedTopSectionComponent } from '../shared/explore/section-component/top-section/themed-top-section.component';
 import { ThemedTwitterSectionComponent } from '../shared/explore/section-component/twitter-section/themed-twitter-section.component';
+import {
+  ThemedCarouselSlimSectionComponent
+} from '../shared/explore/section-component/carousel-slim-section/themed-carousel-slim-section.component';
 
 /**
  * Component representing the explore section.
@@ -51,6 +54,7 @@ import { ThemedTwitterSectionComponent } from '../shared/explore/section-compone
     ThemedCarouselSectionComponent,
     ThemedGridSectionComponent,
     ThemedTwitterSectionComponent,
+    ThemedCarouselSlimSectionComponent,
   ],
 })
 export class ExplorePageComponent implements OnInit {

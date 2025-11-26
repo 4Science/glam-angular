@@ -21,6 +21,9 @@ import { ThemedSearchSectionComponent } from '../../../../app/shared/explore/sec
 import { ThemedTextSectionComponent } from '../../../../app/shared/explore/section-component/text-section/themed-text-section.component';
 import { ThemedTopSectionComponent } from '../../../../app/shared/explore/section-component/top-section/themed-top-section.component';
 import { ThemedTwitterSectionComponent } from '../../../../app/shared/explore/section-component/twitter-section/themed-twitter-section.component';
+import {
+  ThemedCarouselSlimSectionComponent
+} from '../../../../app/shared/explore/section-component/carousel-slim-section/themed-carousel-slim-section.component';
 
 @Component({
   selector: 'ds-themed-home-page',
@@ -45,6 +48,7 @@ import { ThemedTwitterSectionComponent } from '../../../../app/shared/explore/se
     SuggestionsPopupComponent,
     AsyncPipe,
     ThemedCarouselSectionComponent,
+    ThemedCarouselSlimSectionComponent,
     ThemedGridSectionComponent,
     ThemedTwitterSectionComponent,
     ThemedAdvancedTopSectionComponent,
