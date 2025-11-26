@@ -12,8 +12,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SortDirection } from '../../../../core/cache/models/sort-options.model';
 import { CarouselSection } from '../../../../core/layout/models/section.model';
 import { CarouselOptions } from '../../../carousel/carousel-options.model';
-import { ThemedLoadingComponent } from '../../../loading/themed-loading.component';
 import { ThemedCarouselSlimComponent } from '../../../carousel-slim/themed-carousel-slim.component';
+import { ThemedLoadingComponent } from '../../../loading/themed-loading.component';
 
 /**
  * Component representing the Carousel component section.

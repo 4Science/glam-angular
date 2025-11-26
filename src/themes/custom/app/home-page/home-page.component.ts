@@ -14,6 +14,7 @@ import { SuggestionsPopupComponent } from '../../../../app/notifications/suggest
 import { ThemedAdvancedTopSectionComponent } from '../../../../app/shared/explore/section-component/advanced-top-section/themed-advanced-top-section.component';
 import { ThemedBrowseSectionComponent } from '../../../../app/shared/explore/section-component/browse-section/themed-browse-section.component';
 import { ThemedCarouselSectionComponent } from '../../../../app/shared/explore/section-component/carousel-section/themed-carousel-section.component';
+import { ThemedCarouselSlimSectionComponent } from '../../../../app/shared/explore/section-component/carousel-slim-section/themed-carousel-slim-section.component';
 import { ThemedCountersSectionComponent } from '../../../../app/shared/explore/section-component/counters-section/themed-counters-section.component';
 import { ThemedFacetSectionComponent } from '../../../../app/shared/explore/section-component/facet-section/themed-facet-section.component';
 import { ThemedGridSectionComponent } from '../../../../app/shared/explore/section-component/grid-section/themed-grid-section.component';
@@ -21,9 +22,6 @@ import { ThemedSearchSectionComponent } from '../../../../app/shared/explore/sec
 import { ThemedTextSectionComponent } from '../../../../app/shared/explore/section-component/text-section/themed-text-section.component';
 import { ThemedTopSectionComponent } from '../../../../app/shared/explore/section-component/top-section/themed-top-section.component';
 import { ThemedTwitterSectionComponent } from '../../../../app/shared/explore/section-component/twitter-section/themed-twitter-section.component';
-import {
-  ThemedCarouselSlimSectionComponent
-} from '../../../../app/shared/explore/section-component/carousel-slim-section/themed-carousel-slim-section.component';
 
 @Component({
   selector: 'ds-themed-home-page',

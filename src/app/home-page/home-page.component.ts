@@ -23,6 +23,7 @@ import {
   map,
   switchMap,
   take,
+  tap,
 } from 'rxjs/operators';
 import {
   APP_CONFIG,
@@ -53,6 +54,7 @@ import {
 import { ThemedAdvancedTopSectionComponent } from '../shared/explore/section-component/advanced-top-section/themed-advanced-top-section.component';
 import { ThemedBrowseSectionComponent } from '../shared/explore/section-component/browse-section/themed-browse-section.component';
 import { ThemedCarouselSectionComponent } from '../shared/explore/section-component/carousel-section/themed-carousel-section.component';
+import { ThemedCarouselSlimSectionComponent } from '../shared/explore/section-component/carousel-slim-section/themed-carousel-slim-section.component';
 import { ThemedCountersSectionComponent } from '../shared/explore/section-component/counters-section/themed-counters-section.component';
 import { ThemedFacetSectionComponent } from '../shared/explore/section-component/facet-section/themed-facet-section.component';
 import { ThemedGridSectionComponent } from '../shared/explore/section-component/grid-section/themed-grid-section.component';
@@ -62,9 +64,6 @@ import { ThemedTopSectionComponent } from '../shared/explore/section-component/t
 import { ThemedTwitterSectionComponent } from '../shared/explore/section-component/twitter-section/themed-twitter-section.component';
 import { HomeCoarComponent } from './home-coar/home-coar.component';
 import { ThemedHomeNewsComponent } from './home-news/themed-home-news.component';
-import {
-  ThemedCarouselSlimSectionComponent
-} from '../shared/explore/section-component/carousel-slim-section/themed-carousel-slim-section.component';
 
 @Component({
   selector: 'ds-base-home-page',
@@ -121,6 +120,8 @@ export class HomePageComponent implements OnInit, OnDestroy {
    */
   inboxLinks: LinkDefinition[] = [];
 
+  containerOrContainerFluid = [];
+
   constructor(
     @Inject(APP_CONFIG) protected appConfig: AppConfig,
     @Inject(PLATFORM_ID) private platformId: string,
@@ -161,6 +162,16 @@ export class HomePageComponent implements OnInit, OnDestroy {
     this.sectionComponents = this.sectionDataService.findById('site').pipe(
       getFirstSucceededRemoteDataPayload(),
       map((section) => section.componentRows),
+      tap(sectionComponents => {
+        this.containerOrContainerFluid = [];
+        sectionComponents?.forEach((row, i) => {
+          if (row.some(sectionComponent => sectionComponent.componentType === 'carousel')) {
+            this.containerOrContainerFluid[i] = 'container-fluid';
+          } else {
+            this.containerOrContainerFluid[i] = 'container';
+          }
+        });
+      }),
     );
 
     this.siteService.find().pipe(take(1)).subscribe(

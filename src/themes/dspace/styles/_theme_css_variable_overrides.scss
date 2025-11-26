@@ -25,5 +25,12 @@
 
   --ds-item-page-img-field-default-inline-height: 24px;
   --ds-item-page-img-field-ror-inline-height: var(--ds-item-page-img-field-default-inline-height);
+
+  --ds-carousel-caption-color: #{$ds-carousel-caption-color};
+  --ds-carousel-caption-background: #{$ds-carousel-caption-background};
+  --ds-carousel-controls-color: #{$ds-carousel-controls-color};
+  --ds-carousel-height: #{$ds-carousel-height};
+  --ds-carousel-mobile-image-height: #{$ds-carousel-mobile-image-height};
+  --ds-carousel-mobile-caption-height: #{$ds-carousel-mobile-caption-height};
 }
 

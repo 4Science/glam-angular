@@ -71,7 +71,7 @@ describe('CarouselSlimComponent', () => {
     },
   });
 
-  const CarouselSlimOptions: CarouselSlimOptions = {
+  const carouselSlimOptions: CarouselSlimOptions = {
     title: 'dc.title',
     link: '',
     description: 'dc.description',
@@ -218,7 +218,7 @@ describe('CarouselSlimComponent', () => {
     fixture = TestBed.createComponent(CarouselSlimComponent);
     component = fixture.componentInstance;
     mockBitstreamDataService.showableByItem.and.returnValue(createSuccessfulRemoteDataObject$(createPaginatedList([mockBitstream1])));
-    component.carouselOptions = CarouselSlimOptions;
+    component.carouselOptions = carouselSlimOptions;
 
     fixture.detectChanges();
   });
@@ -245,7 +245,7 @@ describe('CarouselSlimComponent', () => {
       fixture = TestBed.createComponent(CarouselSlimComponent);
       component = fixture.componentInstance;
       mockBitstreamDataService.showableByItem.and.returnValue(createSuccessfulRemoteDataObject$(createPaginatedList([mockBitstream2])));
-      component.carouselOptions = CarouselSlimOptions;
+      component.carouselOptions = carouselSlimOptions;
 
       fixture.detectChanges();
     });

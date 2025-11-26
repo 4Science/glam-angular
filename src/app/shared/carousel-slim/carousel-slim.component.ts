@@ -55,6 +55,7 @@ import { BitstreamFormat } from '../../core/shared/bitstream-format.model';
 import { Item } from '../../core/shared/item.model';
 import { getFirstCompletedRemoteData } from '../../core/shared/operators';
 import { BtnDisabledDirective } from '../btn-disabled.directive';
+import { CarouselOptions } from '../carousel/carousel-options.model';
 import {
   hasValue,
   isNotEmpty,
@@ -64,7 +65,6 @@ import { PaginationComponentOptions } from '../pagination/pagination-component-o
 import { PaginatedSearchOptions } from '../search/models/paginated-search-options.model';
 import { SearchObjects } from '../search/models/search-objects.model';
 import { followLink } from '../utils/follow-link-config.model';
-import { CarouselOptions } from '../carousel/carousel-options.model';
 
 /**
  * Component representing the Carousel component section.
