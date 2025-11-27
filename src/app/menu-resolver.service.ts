@@ -857,7 +857,7 @@ export class MenuResolverService  {
         id: 'import_marc_xml',
         parentID: 'import',
         active: false,
-        visible: true,
+        visible: environment.layout.navbar.showImportMarcXMLMenu,
         model: {
           type: MenuItemType.LINK,
           text: 'menu.section.import_marc_xml',
@@ -869,7 +869,7 @@ export class MenuResolverService  {
         id: 'import_mag',
         parentID: 'import',
         active: false,
-        visible: true,
+        visible: environment.layout.navbar.showImportMagMenu,
         model: {
           type: MenuItemType.LINK,
           text: 'menu.section.import_mag',
