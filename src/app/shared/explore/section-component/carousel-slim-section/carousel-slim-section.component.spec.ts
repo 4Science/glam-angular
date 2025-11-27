@@ -20,6 +20,7 @@ import {
   TranslateModule,
 } from '@ngx-translate/core';
 
+import { APP_DATA_SERVICES_MAP } from '../../../../../config/app-config.interface';
 import { RemoteDataBuildService } from '../../../../core/cache/builders/remote-data-build.service';
 import { ObjectCacheService } from '../../../../core/cache/object-cache.service';
 import { DefaultChangeAnalyzer } from '../../../../core/data/default-change-analyzer.service';
@@ -29,15 +30,14 @@ import { SearchService } from '../../../../core/shared/search/search.service';
 import { UUIDService } from '../../../../core/shared/uuid.service';
 import { ThemedCarouselComponent } from '../../../carousel/themed-carousel.component';
 import { ThemedLoadingComponent } from '../../../loading/themed-loading.component';
+import { getMockThemeService } from '../../../mocks/theme-service.mock';
 import { TranslateLoaderMock } from '../../../mocks/translate-loader.mock';
 import { NotificationsService } from '../../../notifications/notifications.service';
 import { ItemSearchResult } from '../../../object-collection/shared/item-search-result.model';
 import { createSuccessfulRemoteDataObject$ } from '../../../remote-data.utils';
 import { NotificationsServiceStub } from '../../../testing/notifications-service.stub';
-import { CarouselSlimSectionComponent } from './carousel-slim-section.component';
-import { APP_DATA_SERVICES_MAP } from '../../../../../config/app-config.interface';
 import { ThemeService } from '../../../theme-support/theme.service';
-import { getMockThemeService } from '../../../mocks/theme-service.mock';
+import { CarouselSlimSectionComponent } from './carousel-slim-section.component';
 
 describe('CarouselSlimSectionComponent', () => {
   let component: CarouselSlimSectionComponent;
