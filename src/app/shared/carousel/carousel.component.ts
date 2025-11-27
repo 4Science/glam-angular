@@ -182,29 +182,31 @@ export class CarouselComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.title = this.carouselOptions.title;
-    this.link = this.carouselOptions.link;
-    this.description = this.carouselOptions.description;
-    this.bundle = this.carouselOptions.bundle ?? 'ORIGINAL';
-    this.paginationOptionId = 'carousel-search-' + this.carouselOptions.discoveryConfiguration;
+    if (this.isBrowser) {
+      this.title = this.carouselOptions.title;
+      this.link = this.carouselOptions.link;
+      this.description = this.carouselOptions.description;
+      this.bundle = this.carouselOptions.bundle ?? 'ORIGINAL';
+      this.paginationOptionId = 'carousel-search-' + this.carouselOptions.discoveryConfiguration;
 
-    this.retrieveItems().pipe(
-      mergeMap((searchResult: SearchObjects<Item>) => {
-        if (isNotEmpty(searchResult)) {
-          const items = searchResult.page;
-          this.carouselItems$.next(items);
-          this.isLoading$.next(true);
+      this.retrieveItems().pipe(
+        mergeMap((searchResult: SearchObjects<Item>) => {
+          if (isNotEmpty(searchResult)) {
+            const items = searchResult.page;
+            this.carouselItems$.next(items);
+            this.isLoading$.next(true);
 
-          return this.findAllBitstreamImages(items.filter((_, i) => i <= this.pageSize - 1));
-        } else {
-          return null;
-        }
-      }),
-      take(1),
-    ).subscribe((res) => {
-      this.itemToImageHrefMap$.next(res);
-      this.isLoading$.next(false);
-    });
+            return this.findAllBitstreamImages(items.filter((_, i) => i <= this.pageSize - 1));
+          } else {
+            return null;
+          }
+        }),
+        take(1),
+      ).subscribe((res) => {
+        this.itemToImageHrefMap$.next(res);
+        this.isLoading$.next(false);
+      });
+    }
   }
 
   /**
