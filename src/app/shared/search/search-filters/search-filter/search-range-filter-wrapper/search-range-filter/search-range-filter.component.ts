@@ -192,8 +192,8 @@ export class SearchRangeFilterComponent extends SearchFacetFilterComponent imple
     return this.route.queryParamMap
       .pipe(
         map(paramMaps => [
-          paramMaps.get(this.filterConfig.paramName + RANGE_FILTER_MIN_SUFFIX),
-          paramMaps.get(this.filterConfig.paramName + RANGE_FILTER_MAX_SUFFIX),
+          paramMaps.get(this.filterConfig.paramName + RANGE_FILTER_MIN_SUFFIX) ?? `${this.min}`,
+          paramMaps.get(this.filterConfig.paramName + RANGE_FILTER_MAX_SUFFIX) ?? `${this.max}`,
         ]),
       );
   }

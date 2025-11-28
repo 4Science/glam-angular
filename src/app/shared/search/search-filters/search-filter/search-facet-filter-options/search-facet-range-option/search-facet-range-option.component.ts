@@ -131,9 +131,9 @@ export class SearchFacetRangeOptionComponent implements OnInit, OnDestroy {
     );
     const parts = this.filterValue.value.match(regex);
     const min =
-      parts.length > 1 ? Number(parts[1].trim()) : this.filterValue.value;
+      parts?.length > 1 ? Number(parts[1].trim()) : this.filterValue.value;
     const max =
-      parts.length > 3 ? Number(parts[3].trim()) : this.filterValue.value;
+      parts?.length > 3 ? Number(parts[3].trim()) : this.filterValue.value;
     const page = this.paginationService.getPageParam(
       this.searchConfigService.paginationID,
     );
