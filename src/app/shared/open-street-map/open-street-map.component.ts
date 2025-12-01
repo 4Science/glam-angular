@@ -199,10 +199,15 @@ export class OpenStreetMapComponent implements OnInit {
   }
 
   private handleSexagesimalCoordinates(position: string) {
-    this.locationService.findPlaceAndDecimalCoordinates(position).subscribe({
-      next: place => this.place.next(place),
-      error: (err: unknown) => this.handleError(err, this.locationService.parseCoordinates(position)), // Specify type for err
-    });
+    const coordinates = this.locationService.sexagesimalToDecimal(position);
+    if (coordinates && this.locationService.isValidDecimalCoordinatePair(+coordinates.latitude, +coordinates.longitude)) {
+      this.locationService.searchByCoordinates(coordinates).subscribe({
+        next: displayName => this.place.next({ coordinates, displayName }),
+        error: (err: unknown) => this.handleError(err, coordinates),
+      });
+    } else {
+      this.invalidLocationErrorCode.next(LocationErrorCodes.INVALID_COORDINATES);
+    }
   }
 
   private handlePlaceOrAddress(position: string) {
