@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { LayoutField } from '../../../../../../../core/layout/models/box.model';
 import { Item } from '../../../../../../../core/shared/item.model';
 import { ItemPageCcLicenseFieldComponent } from '../../../../../../../item-page/simple/field-components/specific-field/cc-license/item-page-cc-license-field.component';
+import { LoadMoreService } from '../../../../../../services/load-more.service';
 import { MetadataGroupComponent } from '../metadataGroup/metadata-group.component';
 
 @Component({
@@ -28,8 +29,9 @@ export class CcLicenseSmallComponent extends MetadataGroupComponent implements  
   @Inject('renderingSubTypeProvider') public renderingSubTypeProvider: string,
   @Inject('tabNameProvider') public tabNameProvider: string,
   protected translateService: TranslateService,
+  protected loadMoreService: LoadMoreService,
   ) {
-    super(fieldProvider, itemProvider, renderingSubTypeProvider, tabNameProvider, translateService);
+    super(fieldProvider, itemProvider, renderingSubTypeProvider, tabNameProvider, translateService, loadMoreService);
   }
   ngOnInit(): void {
     super.ngOnInit();

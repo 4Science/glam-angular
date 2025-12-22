@@ -256,4 +256,7 @@ export class OpenStreetMapComponent implements OnInit {
     }
   }
 
+  protected onMapReady(leafletMap: L.Map) {
+    setTimeout(() => leafletMap.invalidateSize());
+  }
 }
