@@ -105,6 +105,7 @@ definitions:
           - node-2024-02-x
           - cypress-2024-02-x
         script:
+          - apt-get update && apt-get install -y curl
           - export HASH_COMMIT=${BITBUCKET_COMMIT:0:8}
           - echo "Running tests for commit $HASH_COMMIT"
           - export DSPACE_REST_HOST=${E2E_RUNNER_HOST}
@@ -120,6 +121,27 @@ definitions:
           - export CYPRESS_CACHE_FOLDER=~/.cache/Cypress
           - export CHROME_FLAGS="--no-sandbox --disable-dev-shm-usage --disable-gpu"
           - export NODE_OPTIONS="--max-old-space-size=4096"
+          - |
+            MAX_RETRIES=10
+            RETRY_COUNT=0
+            SUCCESS=false
+            while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
+              echo "Pinging REST endpoint... (Attempt $((RETRY_COUNT+1)))"
+              STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://$DSPACE_REST_HOST$DSPACE_REST_NAMESPACE")
+              if [ "$STATUS_CODE" -lt 400 ]; then
+                echo "REST endpoint is up! Status code: $STATUS_CODE"
+                SUCCESS=true
+                break
+              else
+                echo "REST endpoint not ready (Status code: $STATUS_CODE). Retrying in 60 seconds..."
+                RETRY_COUNT=$((RETRY_COUNT+1))
+                sleep 60
+              fi
+            done
+            if [ "$SUCCESS" = "false" ]; then
+              echo "REST endpoint did not become available after $MAX_RETRIES attempts. Failing the build."
+              exit 1
+            fi
           - npx cypress install
           - yarn serve:ssr &
           - echo "Waiting for server to start..."
@@ -277,6 +299,18 @@ definitions:
           - export CLOUDFRONT_DISTRIBUTION_ID=$(aws cloudfront list-distributions --query "DistributionList.Items[?Comment=='test--${CLOUDFRONT_NAME}'].Id" --output text)
           - aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --paths "/*" || echo "CloudFront distribution $CLOUDFRONT_DISTRIBUTION_ID not found — skipping invalidation."
 
+    - step: &check-branch-name-allowed
+        name: Check allowed branch name
+        image: alpine:latest
+        script:
+          - |
+            if [[ "$BITBUCKET_BRANCH" = "ux-plus-cris" ]] || [[ "$BITBUCKET_BRANCH" == ux-plus-cris-20*_02_x ]] || [[ "$BITBUCKET_BRANCH" == prod/* ]] || [[ "$BITBUCKET_BRANCH" == test/* ]]; then
+              echo "Branch $BITBUCKET_BRANCH is allowed."
+            else
+              echo "This pipeline can only run on ux-plus-cris, ux-plus-cris-20*_02_x, prod/**, or test/**"
+              exit 1
+            fi
+
 pipelines:
   custom:
     e2e-on-custom-backend:
@@ -290,6 +324,12 @@ pipelines:
       - step: *build-and-push
       - step: *deploy-on-dev
       - step: *find-and-invalidate-cloudfront-dev
+    deploy-on-staging:
+      - step: *check-branch-name-allowed
+      - step: *angular-build
+      - step: *build-and-push
+      - step: *deploy-on-staging
+      - step: *find-and-invalidate-cloudfront-staging
     turn-on-dev:
       - step: *turn-on-dev
     turn-on-staging:
@@ -297,7 +337,8 @@ pipelines:
     turn-on-test:
       - step: *turn-on-test
   branches:
-    'ux-plus-cris-2024_02_x':
+    'ux-plus-cris-20*_02_x':
+      - step: *check-branch-name-allowed
       - step: *preliminary-operation
       - step: *angular-build
       - parallel: *parallel-run-tests
@@ -307,6 +348,7 @@ pipelines:
       - step: *deploy-on-staging
       - step: *find-and-invalidate-cloudfront-staging
     'prod/**':
+      - step: *check-branch-name-allowed
       - step: *preliminary-operation
       - step: *angular-build
       - parallel: *parallel-run-tests
@@ -316,6 +358,7 @@ pipelines:
       - step: *deploy-on-staging
       - step: *find-and-invalidate-cloudfront-staging
     'test/**':
+      - step: *check-branch-name-allowed
       - step: *preliminary-operation
       - step: *angular-build
       - parallel: *parallel-run-tests
