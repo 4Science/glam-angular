@@ -22,6 +22,7 @@ import { ItemDataService } from '../../core/data/item-data.service';
 import { HALEndpointService } from '../../core/shared/hal-endpoint.service';
 import { SearchService } from '../../core/shared/search/search.service';
 import { UUIDService } from '../../core/shared/uuid.service';
+import { ThemedCarouselWithThumbnailsComponent } from '../../shared/carousel-with-thumbnails/themed-carousel-with-thumbnails.component';
 import { HostWindowService } from '../../shared/host-window.service';
 import { getMockObjectCacheService } from '../../shared/mocks/object-cache.service.mock';
 import { RouterMock } from '../../shared/mocks/router.mock';
@@ -59,6 +60,10 @@ describe('CarouselRelationsComponent', () => {
         { provide: APP_DATA_SERVICES_MAP, useValue: {} },
         provideMockStore({ core: { auth: { loading: false } } } as any),
       ],
+    }).overrideComponent(CarouselRelationsComponent, {
+      remove: {
+        imports: [ThemedCarouselWithThumbnailsComponent],
+      },
     })
       .compileComponents();
   }));
