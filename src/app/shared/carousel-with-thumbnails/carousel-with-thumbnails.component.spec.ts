@@ -8,12 +8,13 @@ import {
 import {
   TranslateLoader,
   TranslateModule,
+  TranslateService,
 } from '@ngx-translate/core';
-import { MockComponent } from 'ng-mocks';
 import { of } from 'rxjs';
 
 import { APP_CONFIG } from '../../../config/app-config.interface';
 import { environment } from '../../../environments/environment';
+import { BitstreamDataService } from '../../core/data/bitstream-data.service';
 import { Item } from '../../core/shared/item.model';
 import {
   MetadataMap,
@@ -22,6 +23,7 @@ import {
 import { CarouselOptions } from '../carousel/carousel-options.model';
 import { HostWindowService } from '../host-window.service';
 import { RouterMock } from '../mocks/router.mock';
+import { getMockTranslateService } from '../mocks/translate.service.mock';
 import { TranslateLoaderMock } from '../mocks/translate-loader.mock';
 import { ThumbnailSliderComponent } from '../slider/thumbnail-slider/thumbnail-slider.component';
 import { CarouselWithThumbnailsComponent } from './carousel-with-thumbnails.component';
@@ -52,11 +54,11 @@ describe('CarouselWithThumbnailsComponent', () => {
           },
         }),
         CarouselWithThumbnailsComponent,
-        MockComponent(ThumbnailSliderComponent),
       ],
-      declarations: [CarouselWithThumbnailsComponent],
       providers: [
         { provide: HostWindowService, useValue: hostWindowServicve },
+        { provide: BitstreamDataService, useValue: {} },
+        { provide: TranslateService, useValue: getMockTranslateService() },
         {
           provide: APP_CONFIG,
           useValue: environment,
@@ -65,7 +67,13 @@ describe('CarouselWithThumbnailsComponent', () => {
       schemas: [
         NO_ERRORS_SCHEMA,
       ],
-    }).compileComponents();
+    })
+      .overrideComponent(CarouselWithThumbnailsComponent, {
+        remove: {
+          imports: [ThumbnailSliderComponent],
+        },
+      })
+      .compileComponents();
   }));
 
   beforeEach(() => {
