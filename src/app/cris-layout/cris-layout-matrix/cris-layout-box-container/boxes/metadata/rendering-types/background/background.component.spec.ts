@@ -5,12 +5,15 @@ import {
 } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateService } from '@ngx-translate/core';
+import { of } from 'rxjs';
 
 import { RemoteDataBuildService } from '../../../../../../../core/cache/builders/remote-data-build.service';
 import { ObjectCacheService } from '../../../../../../../core/cache/object-cache.service';
 import { BitstreamFormatDataService } from '../../../../../../../core/data/bitstream-format-data.service';
 import { DSOChangeAnalyzer } from '../../../../../../../core/data/dso-change-analyzer.service';
+import { PaginatedList } from '../../../../../../../core/data/paginated-list.model';
 import { LayoutField } from '../../../../../../../core/layout/models/box.model';
+import { Bitstream } from '../../../../../../../core/shared/bitstream.model';
 import { HALEndpointService } from '../../../../../../../core/shared/hal-endpoint.service';
 import { Item } from '../../../../../../../core/shared/item.model';
 import { UUIDService } from '../../../../../../../core/shared/uuid.service';
@@ -98,4 +101,33 @@ describe('BackgroundComponent ', () => {
   it('should be created', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should set background image and styles when bitstreams are retrieved', () => {
+    const mockBitstream = {
+      _links: { content: { href: 'http://example.com/image.jpg' } },
+      firstMetadataValue: jasmine.createSpy('firstMetadataValue').and.returnValue('top'),
+    } as any;
+
+    spyOn(component, 'getBitstreamsByItem').and.returnValue(of({ page: [mockBitstream] } as PaginatedList<Bitstream>));
+    const element = document.createElement('div');
+    element.className = 'bitstream-background-container';
+    document.body.appendChild(element);
+
+    component.retrieveBitstreams();
+
+    expect(element.style.backgroundImage).toBe('url("http://example.com/image.jpg")');
+    expect(element.style.backgroundSize).toBe('cover');
+    expect(element.style.backgroundRepeat).toBe('no-repeat');
+    expect(element.style.backgroundPositionY).toBe('0%');
+    expect(element.style.minHeight).toBe('350px');
+
+    document.body.removeChild(element);
+  });
+
+  it('should handle missing bitstream-background-container element gracefully', () => {
+    spyOn(component, 'getBitstreamsByItem').and.returnValue(of({ page: [] } as PaginatedList<Bitstream>));
+
+    expect(() => component.retrieveBitstreams()).not.toThrow();
+  });
+
 });

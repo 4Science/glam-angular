@@ -610,6 +610,8 @@ export const environment: BuildConfig = {
     navbar: {
       // If true, show the "Community and Collections" link in the navbar; otherwise, show it in the admin sidebar
       showCommunityCollection: true,
+      showImportMarcXMLMenu: true,
+      showImportMagMenu: false,
     },
     footer: {
       involvedInstitutions: [
@@ -862,5 +864,9 @@ export const environment: BuildConfig = {
       lat: 41.015137,
       lng: 28.979530,
     },
+  },
+
+  timelineViewer: {
+    enableSearchViewMode: false,
   },
 };

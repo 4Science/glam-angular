@@ -18,6 +18,7 @@ import miradorShareDialogPlugin from 'mirador-share-plugin/es/MiradorShareDialog
 import miradorSharePlugin from 'mirador-share-plugin/es/miradorSharePlugin';
 import miradorDownloadPlugin from 'mirador-dl-plugin/es/miradorDownloadPlugin';
 import miradorDownloadDialog from 'mirador-dl-plugin/es/MiradorDownloadDialog';
+import imageCropperPlugin from 'mirador-imagecropper/es';
 import locationPlugin from './locationPlugin';
 import miradorAnnotationPlugins from 'mirador-annotations/es/index';
 import miradorImageToolsPlugin from 'mirador-image-tools/es/plugins/miradorImageToolsPlugin';
@@ -250,6 +251,7 @@ let miradorPlugins = [
   locationPlugin,
   ...miradorImageToolsPlugin,
   ...miradorAnnotationPlugins,
+  ...imageCropperPlugin
 ];
 
 (() => {

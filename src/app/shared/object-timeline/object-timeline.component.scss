@@ -1,0 +1,720 @@
+.timeline-container {
+  height: 480px;
+  overflow: hidden; /* inner .rows will scroll */
+  position: relative; /* anchor absolute nav buttons */
+  padding: .5rem 0;
+  background-color: #f8f9fa;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: .25rem;
+}
+
+.timeline {
+  height: 100%;
+  position: relative; /* allow empty-state absolute centering */
+}
+
+/* Empty dataset message */
+.empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 0.95rem;
+  user-select: none;
+  pointer-events: none; /* do not block nav/scroll */
+}
+
+.rows {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden
+}
+
+.anchor {
+  position: relative;
+  height: 100%;
+  width: 0;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  max-width: 520px;
+  padding: .5rem .75rem;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .08);
+  border-radius: .375rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
+}
+
+.card .thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.card .meta .title {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.card .meta .desc {
+  font-size: .875rem;
+  color: rgba(0, 0, 0, .68);
+}
+
+button.nav {
+  position: absolute;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+  z-index: 10;
+  cursor: pointer;
+
+  &.disabled {
+    opacity: .45;
+    cursor: default;
+  }
+}
+
+.anchor {
+  position: relative;
+  height: 100%;
+  width: 0;
+}
+
+button.nav.up {
+  top: .5rem;
+}
+
+button.nav.down {
+  top: 2.75rem;
+}
+
+button.nav:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.card {
+  width: 520px;
+  background-color: var(--ds-timeline-bg-color);
+  position: relative;
+  z-index: 4;
+
+  ds-thumbnail {
+    max-width: var(--ds-thumbnail-max-width);
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  p {
+    text-wrap: auto;
+
+    &.clamp {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+}
+
+/* Horizontal variant */
+.timeline-container.horizontal {
+  height: 380px; /* can be shorter since width scrolls */
+  padding: .75rem 0 0;
+}
+
+.timeline.horizontal {
+  width: 100%;
+  height: 100%;
+}
+
+.rows.horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 100%;
+  white-space: nowrap;
+}
+
+.h-track {
+  display: inline-flex;
+  height: 100%;
+  position: relative; /* to anchor cursor overlay */
+}
+
+.h-group, .h-separator {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  box-sizing: border-box; /* include borders when width is set */
+}
+
+.h-group {
+  min-width: 160px;
+  flex: 0 0 auto; /* do not grow/shrink; width is explicit via [style.width.px] */
+}
+
+.h-separator {
+  min-width: 48px;
+  width: 48px; /* fixed width to match H_SEPARATOR_WIDTH_PX */
+  flex: 0 0 48px; /* fixed flex-basis to exact separator width */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.h-separator-line {
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(to right, gray 0, gray 4px, transparent 4px, transparent 8px);
+}
+
+.h-scale {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.h-scale-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed rgba(0, 0, 0, .08);
+}
+
+.h-scale-tick.major {
+  border-left-style: solid;
+  border-left-color: rgba(0, 0, 0, .12);
+}
+
+.h-scale-label {
+  position: absolute;
+  top: 50%; /* anchor at center line vertically */
+  left: 50%;
+  transform: translateX(-.5rem) translateY(-50%);
+  background-color: #f8f9fa;
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+  z-index: 1;
+
+  &.last {
+    transform: translateX(calc(-100% + .5rem)) translateY(-50%);
+  }
+}
+
+.h-scale-label.major {
+  font-weight: 600;
+  color: rgba(0, 0, 0, .7);
+}
+
+.h-scale-label.clamp-right {
+  transform: translateX(calc(-100% - 8px)) translateY(-50%);
+}
+
+.h-center-line {
+  width: 100%;
+  height: 2px;
+  background: gray;
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0 0;
+}
+
+.h-lane.top, .h-lane.bottom {
+  flex: 1 1 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.h-items {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.h-item {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  cursor: pointer;
+}
+
+/* We anchor horizontal items using left pixel offsets. Bars extend width; dots are centered */
+.h-marker.dot {
+  position: absolute;
+  left: 0; /* overridden */
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  background: #2c7be5;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(44, 123, 229, 0.15);
+  z-index: 2;
+}
+
+.h-marker.bar {
+  position: absolute;
+  left: 0; /* overridden */
+  height: 22px;
+  margin-top: -11px; /* center on line when using top anchor */
+  background: #8c54ff;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 3px rgba(140, 84, 255, 0.12);
+  z-index: 2;
+}
+
+/* Center bottom-anchored bars around the anchor line */
+.h-lane.bottom {
+  .h-marker.bar {
+    margin-bottom: -11px;
+  }
+
+  .h-marker.dot {
+    transform: translate(-50%, 50%);
+  }
+}
+
+/* Back-in-time separator: show repeated "<" symbols instead of dashes (horizontal) */
+.h-separator-line.back-in-time {
+  background: none;
+  position: relative;
+}
+
+.h-separator-line.back-in-time::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 16px; /* visible area for glyphs */
+  transform: translateY(-50%);
+  /* Tiled SVG with a single less-than glyph centered in each tile */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='16' viewBox='0 0 18 16'><text x='9' y='12' text-anchor='middle' fill='gray' font-family='monospace' font-size='14' font-weight='700'>&lt;</text></svg>");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 18px 16px; /* tighter spacing with same glyph size */
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Also apply back-in-time glyphs when only the container has the class (horizontal) */
+.h-separator.back-in-time .h-separator-line {
+  background: none;
+  position: relative;
+}
+
+.h-separator.back-in-time .h-separator-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 16px; /* visible area for glyphs */
+  transform: translateY(-50%);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='16' viewBox='0 0 18 16'><text x='9' y='12' text-anchor='middle' fill='gray' font-family='monospace' font-size='14' font-weight='700'>&lt;</text></svg>");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 18px 16px; /* tighter spacing with same glyph size */
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Title inside horizontal bars */
+.h-marker.bar .label {
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  text-align: center;
+}
+
+.h-lane.top .h-marker {
+  top: 80%;
+}
+
+.h-lane.bottom .h-marker {
+  bottom: 80%;
+}
+
+.h-card-wrap {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.h-card-wrap.top {
+  bottom: calc(50% + 12px);
+}
+
+.h-card-wrap.bottom {
+  top: calc(50% + 12px);
+}
+
+.h-card-wrap.top .card::before,
+.h-card-wrap.top .card::after,
+.h-card-wrap.bottom .card::before,
+.h-card-wrap.bottom .card::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+}
+
+/* Arrow up for bottom lane cards (pointing down) */
+.h-card-wrap.top .card::before {
+  bottom: -10px;
+  border-top: 10px solid rgba(0, 0, 0, .12);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+}
+
+.h-card-wrap.top .card::after {
+  bottom: -8px;
+  border-top: 9px solid #fff;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+}
+
+/* Arrow down for top lane cards (pointing up) */
+.h-card-wrap.bottom .card::before {
+  top: -10px;
+  border-bottom: 10px solid rgba(0, 0, 0, .12);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+}
+
+.h-card-wrap.bottom .card::after {
+  top: -8px;
+  border-bottom: 9px solid #fff;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+}
+
+/* Reposition nav buttons horizontally */
+.timeline-container.horizontal button.nav.left {
+  left: .5rem;
+  top: .5rem;
+  right: auto;
+}
+
+.timeline-container.horizontal button.nav.right {
+  right: .5rem;
+  top: .5rem;
+}
+
+/* Hide vertical nav buttons in horizontal variant if accidentally rendered */
+.timeline-container.horizontal button.nav.up,
+.timeline-container.horizontal button.nav.down {
+  display: none;
+}
+
+
+/* Vertical variant (v- prefixed) */
+.timeline-container.vertical { /* same as base container */
+}
+
+.v-group {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  align-items: stretch;
+  position: relative;
+}
+
+.v-separator {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  height: 48px;
+}
+
+.v-col.v-left {
+  padding-right: 30px;
+}
+
+.v-col.v-right {
+  padding-left: 30px;
+}
+
+.v-scale {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.v-scale-tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed rgba(0, 0, 0, .08);
+}
+
+.v-scale-tick.major {
+  border-top-style: solid;
+  border-top-color: rgba(0, 0, 0, .12);
+}
+
+.v-scale-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  font-size: 11px;
+  color: rgba(0, 0, 0, .55);
+  background: rgba(255, 255, 255, .9);
+  padding: 0 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.v-scale-label.major {
+  font-weight: 600;
+  color: rgba(0, 0, 0, .7);
+}
+
+.v-center-line {
+  width: 2px;
+  height: 100%;
+  background: gray;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.v-separator-line {
+  width: 2px;
+  height: 100%;
+  background: repeating-linear-gradient(to bottom, gray 0px, gray 4px, transparent 4px, transparent 8px);
+}
+
+.v-items {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.v-left-items {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.v-right-items {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.v-item {
+  position: relative;
+  cursor: pointer;
+}
+
+.v-anchor {
+  position: relative;
+  height: 100%;
+  width: 0;
+}
+
+/* Apply back-in-time style when the container has the class (vertical) */
+.v-separator.back-in-time .v-separator-line {
+  background: none;
+  position: relative;
+}
+
+.v-separator.back-in-time .v-separator-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px; /* area to render glyph centered over 2px line */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='20' viewBox='0 0 16 20'><text x='8' y='14' text-anchor='middle' fill='gray' font-family='monospace' font-size='14' font-weight='700'>&lt;</text></svg>");
+  background-repeat: repeat-y;
+  background-position: center;
+  background-size: 16px 20px; /* tighter spacing with same glyph size */
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Back-in-time separator: show stacked "<" symbols instead of dashes (vertical) */
+.v-separator-line.back-in-time {
+  background: none;
+  position: relative;
+}
+
+.v-separator-line.back-in-time::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px; /* area to render glyph centered over 2px line */
+  /* Tiled SVG with a single less-than glyph centered in each tile */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='20' viewBox='0 0 16 20'><text x='8' y='14' text-anchor='middle' fill='gray' font-family='monospace' font-size='14' font-weight='700'>&lt;</text></svg>");
+  background-repeat: repeat-y;
+  background-position: center;
+  background-size: 16px 20px; /* tighter spacing with same glyph size */
+  opacity: 1;
+  pointer-events: none;
+}
+
+.v-lane {
+  height: 100%;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.v-marker.dot {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44, 123, 229, 0.15);
+  margin-top: -5px;
+  z-index: 2;
+}
+
+.v-marker.bar {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  background: #8c54ff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 3px rgba(140, 84, 255, 0.12);
+  z-index: 2;
+}
+
+.v-left-items .v-marker.dot, .v-left-items .v-marker.bar {
+  right: 0;
+}
+
+.v-right-items .v-marker.dot, .v-right-items .v-marker.bar {
+  left: 0;
+}
+
+.v-card-wrap {
+  position: absolute;
+  transform: translateY(-50%);
+  z-index: 3;
+  min-width: 260px;
+}
+
+.v-card-wrap.v-left {
+  right: 12px;
+}
+
+.v-card-wrap.v-right {
+  left: 12px;
+}
+
+.v-item.selected .v-marker.dot, .v-item.selected .v-marker.bar {
+  filter: brightness(1.05) saturate(1.1);
+}
+
+/* Arrow pointers for vertical v- variant */
+.v-card-wrap.v-left .card::before, .v-card-wrap.v-left .card::after, .v-card-wrap.v-right .card::before, .v-card-wrap.v-right .card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+}
+
+.v-card-wrap.v-left .card::before {
+  right: -10px;
+  border-left: 10px solid rgba(0, 0, 0, .12);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+
+.v-card-wrap.v-left .card::after {
+  right: -8px;
+  border-left: 9px solid #fff;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+
+.v-card-wrap.v-right .card::before {
+  left: -10px;
+  border-right: 10px solid rgba(0, 0, 0, .12);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+
+.v-card-wrap.v-right .card::after {
+  left: -8px;
+  border-right: 9px solid #fff;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+
+/* Hover cursor overlay in horizontal timeline */
+.h-cursor-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid rgba(44, 123, 229, 0.6);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.h-cursor-label {
+  position: absolute;
+  top: 8px;
+  transform: translateX(0); /* placed slightly to the right via left + 8px */
+  background: rgba(255, 255, 255, 0.95);
+  color: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.h-connector {
+  position: absolute;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.28);
+  z-index: 1; /* below markers (z=2), above baseline (z=0) */
+  cursor: default;
+}

@@ -115,7 +115,9 @@ export function localeDate(date: string, locale?: string): string {
   const month = parts.length > 1 ? parts[1] - 1 : 0; // Default to January if no month
   const day = parts.length > 2 ? parts[2] : 1; // Default to the first day if no day
 
-  const dateObj = new Date(year, month, day);
+  // Avoid 0-99 -> 1900+year coercion by creating a base UTC date and then setting the full year
+  const dateObj = new Date(Date.UTC(0, month, day));
+  dateObj.setUTCFullYear(year);
 
   const options: Intl.DateTimeFormatOptions = {
     year: 'numeric',

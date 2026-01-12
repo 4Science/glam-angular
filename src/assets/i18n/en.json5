@@ -1183,6 +1183,20 @@
 
   "bitstream.edit.bitstream": "Bitstream: ",
 
+  "bitstream.edit.form.coverImageYPosition.hint": "When the image is used as a cover image, this value indicates the vertical anchoring point for cropping.",
+
+  "bitstream.edit.form.coverImageYPosition.label": "Anchoring point for cover image cropping",
+
+  "bitstream.edit.form.coverImageYPosition.top": "Top",
+
+  "bitstream.edit.form.coverImageYPosition.top-center": "Midway between top and center",
+
+  "bitstream.edit.form.coverImageYPosition.center": "Center",
+
+  "bitstream.edit.form.coverImageYPosition.bottom-center": "Midway between center and bottom",
+
+  "bitstream.edit.form.coverImageYPosition.bottom": "Bottom",
+
   "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\".",
 
   "bitstream.edit.form.description.label": "Description",
@@ -2835,6 +2849,30 @@
 
   "confirmation-modal.review-account-info.confirm": "Save",
 
+  "date.short-months.jan": "Jan",
+
+  "date.short-months.feb": "Feb",
+
+  "date.short-months.mar": "Mar",
+
+  "date.short-months.apr": "Apr",
+
+  "date.short-months.may": "May",
+
+  "date.short-months.jun": "Jun",
+
+  "date.short-months.jul": "Jul",
+
+  "date.short-months.aug": "Aug",
+
+  "date.short-months.sep": "Sep",
+
+  "date.short-months.oct": "Oct",
+
+  "date.short-months.nov": "Nov",
+
+  "date.short-months.dec": "Dec",
+
   "dataset.listelement.badge": "Dataset",
 
   "dspaceitem.listelement.badge": "Item",
@@ -3364,6 +3402,32 @@
   "form.other-information.ror_orgunit_countryName": "ROR country",
 
   "form.entry.source.local": "",
+
+  "form.entry.source.viaf": "",
+
+  "form.other-information.viaf_person_id": "Viaf ID",
+
+  "form.other-information.viaf_person_gender": "Gender",
+
+  "form.other-information.viaf_person_birthDate": "Birth date",
+
+  "form.other-information.viaf_person_birthYear": "Birth year",
+
+  "form.other-information.viaf_person_deathDate": "Death date",
+
+  "form.other-information.viaf_person_deathYear": "Death year",
+
+  "form.other-information.viaf_person_role": "Role",
+
+  "form.other-information.viaf_person_variantNames": "Alternative name",
+
+  "form.other-information.viaf_person_viafLink": "Viaf link",
+
+  "form.other-information.viaf_person_nationality": "Nationality",
+
+  "form.other-information.viaf_person_subject": "Occupation",
+
+  "form.other-information.viaf_person_wikipediaLink": "Wikipedia",
 
   "form.entry.source.orcid": "",
 
@@ -6473,6 +6537,8 @@
 
   "search.filters.applied.charts.site.title": "Search Output",
 
+  "search.filters.applied.charts.timeline.title": "Timeline",
+
   "search.filters.applied.charts.RELATION.Person.researchoutputs.title": "Research Output",
 
   "search.filters.applied.charts.RELATION.Person.publications.title": "Publications",
@@ -7004,7 +7070,9 @@
 
   "search.view-switch.show-list": "Show as list",
 
-  "search.view-switch.show-geospatialMap": "Show as map",
+  "search.view-switch.show-geospatialMap": "Show map",
+
+  "search.view-switch.show-timeline": "Show timeline",
 
   "selectable-list-item-control.deselect": "Deselect item",
 
@@ -8599,7 +8667,7 @@
 
   "title": "DSpace-GLAM",
 
-
+  "timeline.card.date.range": "From {{start}} to {{end}}",
 
   "tree.description.srsc": "Research Subject Categories",
 
@@ -9326,6 +9394,8 @@
   "submission.sections.submit.progressbar.describe.web_annotation": "Web Annotation",
 
   "submission.sections.submit.progressbar.describe.personal_annotation": "Personal Annotation",
+
+  "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
 
   "map.coordinates-invalid": "Coordinates are not valid",
 

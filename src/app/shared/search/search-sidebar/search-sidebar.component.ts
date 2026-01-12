@@ -26,6 +26,7 @@ import { RemoteData } from '../../../core/data/remote-data';
 import { SearchConfigurationService } from '../../../core/shared/search/search-configuration.service';
 import { FilterConfig } from '../../../core/shared/search/search-filters/search-config.model';
 import { ViewMode } from '../../../core/shared/view-mode.model';
+import { MapModeSwitchComponent } from '../../map-mode-switch/map-mode-switch.component';
 import { ViewModeSwitchComponent } from '../../view-mode-switch/view-mode-switch.component';
 import { AdvancedSearchComponent } from '../advanced-search/advanced-search.component';
 import { PaginatedSearchOptions } from '../models/paginated-search-options.model';
@@ -46,7 +47,7 @@ import { SearchSwitchConfigurationComponent } from '../search-switch-configurati
   styleUrls: ['./search-sidebar.component.scss'],
   templateUrl: './search-sidebar.component.html',
   standalone: true,
-  imports: [NgIf, ViewModeSwitchComponent, SearchSwitchConfigurationComponent, ThemedSearchFiltersComponent, ThemedSearchSettingsComponent, TranslateModule, AdvancedSearchComponent, AsyncPipe],
+  imports: [NgIf, ViewModeSwitchComponent, SearchSwitchConfigurationComponent, ThemedSearchFiltersComponent, ThemedSearchSettingsComponent, TranslateModule, AdvancedSearchComponent, AsyncPipe, MapModeSwitchComponent],
 })
 
 /**
@@ -93,6 +94,11 @@ export class SearchSidebarComponent implements OnInit {
    * Whether to show the view mode switch
    */
   @Input() showViewModes = true;
+
+  /**
+   * Whether to show the map mode switch
+   */
+  @Input() showMapModes = true;
 
   /**
    * True when the search component should show results on the current page

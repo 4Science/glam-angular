@@ -4,8 +4,10 @@ import {
 } from '@angular/core';
 import {
   ComponentFixture,
+  fakeAsync,
   inject,
   TestBed,
+  tick,
   waitForAsync,
 } from '@angular/core/testing';
 import {
@@ -13,15 +15,16 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
-import { StoreModule } from '@ngrx/store';
+import {
+  ActivatedRoute,
+  provideRouter,
+} from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { AuthMethodType } from 'src/app/core/auth/models/auth.method-type';
 
-import { authReducer } from '../../core/auth/auth.reducer';
+import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/auth/auth.service';
 import { AuthorizationDataService } from '../../core/data/feature-authorization/authorization-data.service';
 import { HardRedirectService } from '../../core/services/hard-redirect.service';
@@ -71,13 +74,6 @@ describe('LogInComponent', () => {
       imports: [
         FormsModule,
         ReactiveFormsModule,
-        StoreModule.forRoot(authReducer, {
-          runtimeChecks: {
-            strictStateImmutability: false,
-            strictActionImmutability: false,
-          },
-        }),
-        RouterTestingModule,
         TranslateModule.forRoot(),
         TestComponent,
       ],
@@ -88,8 +84,9 @@ describe('LogInComponent', () => {
         { provide: ActivatedRoute, useValue: new ActivatedRouteStub() },
         { provide: HardRedirectService, useValue: hardRedirectService },
         { provide: AuthorizationDataService, useValue: authorizationService },
-        provideMockStore({ initialState }),
+        provideMockStore(Object.assign({}, { initialState })),
         { provide: ThemeService, useValue: getMockThemeService() },
+        provideRouter([]),
         LogInComponent,
       ],
       schemas: [
@@ -123,8 +120,94 @@ describe('LogInComponent', () => {
     }));
   });
 
-  describe('', () => {
+  describe('when disableStandardLogin is true', () => {
     beforeEach(() => {
+      environment.auth.disableStandardLogin = true;
+      fixture = TestBed.createComponent(LogInComponent);
+      component = fixture.componentInstance;
+
+      fixture.detectChanges();
+    });
+
+    afterEach(() => {
+      fixture.destroy();
+      component = null;
+    });
+
+    it('should render a log-in container component for each auth method available', () => {
+      const loginContainers = fixture.debugElement.queryAll(By.css('ds-log-in-container'));
+      expect(loginContainers.length).toBe(2);
+
+    });
+
+    it('returns only password method when backdoor is enabled', () => {
+      const authMethods = [
+        { authMethodType: AuthMethodType.Password, position: 1 },
+        { authMethodType: AuthMethodType.Ip, position: 2 },
+        { authMethodType: AuthMethodType.Shibboleth, position: 3 },
+      ];
+      const isBackdoor = true;
+      component.excludedAuthMethod = undefined;
+      const result = component.filterAndSortAuthMethods(authMethods, isBackdoor);
+      expect(result).toEqual([{ authMethodType: AuthMethodType.Password, position: 1 }]);
+    });
+
+    it('does not exclude password method when standard login is disabled', () => {
+      const authMethods = [
+        { authMethodType: AuthMethodType.Password, position: 1 },
+        { authMethodType: AuthMethodType.Shibboleth, position: 2 },
+      ];
+      component.excludedAuthMethod = undefined;
+      const result = component.filterAndSortAuthMethods(authMethods, false, true);
+      expect(result).toEqual([
+        { authMethodType: AuthMethodType.Password, position: 1 },
+        { authMethodType: AuthMethodType.Shibboleth, position: 2 },
+      ]);
+    });
+
+    it('excludes methods based on excludedAuthMethod input', () => {
+      const authMethods = [
+        { authMethodType: AuthMethodType.Password, position: 1 },
+        { authMethodType: AuthMethodType.Ip, position: 2 },
+        { authMethodType: AuthMethodType.Shibboleth, position: 3 },
+      ];
+      const isBackdoor = false;
+      component.excludedAuthMethod = AuthMethodType.Ip;
+      const result = component.filterAndSortAuthMethods(authMethods, isBackdoor);
+      expect(result).toEqual([
+        { authMethodType: AuthMethodType.Shibboleth, position: 3 },
+      ]);
+    });
+
+    it('sorts methods by position', () => {
+      const authMethods = [
+        { authMethodType: AuthMethodType.Password, position: 2 },
+        { authMethodType: AuthMethodType.Shibboleth, position: 1 },
+      ];
+      const isBackdoor = false;
+      component.excludedAuthMethod = undefined;
+      const result = component.filterAndSortAuthMethods(authMethods, isBackdoor);
+      expect(result).toEqual([
+        { authMethodType: AuthMethodType.Shibboleth, position: 1 },
+      ]);
+    });
+
+    it('should show divider if backdoor is disabled', (done) => {
+      component.canForgot$ = of(true);
+      component.canRegister$ = of(true);
+      fixture.detectChanges();
+
+      component.canShowDivider$.subscribe((showDivider) => {
+        expect(showDivider).toBeTrue();
+        done();
+      });
+    });
+
+  });
+
+  describe('when disableStandardLogin is false', () => {
+    beforeEach(() => {
+      environment.auth.disableStandardLogin = false;
       fixture = TestBed.createComponent(LogInComponent);
       component = fixture.componentInstance;
 
@@ -193,6 +276,19 @@ describe('LogInComponent', () => {
         { authMethodType: AuthMethodType.Shibboleth, position: 1 },
       ]);
     });
+
+    it('should not show divider if backdoor is enabled (no emission)', fakeAsync(() => {
+      component.canForgot$ = of(true);
+      component.canRegister$ = of(true);
+      fixture.detectChanges();
+
+
+      let emitted = false;
+      component.canShowDivider$.subscribe(() => { emitted = true; });
+
+      tick();
+      expect(emitted).toBeFalse();
+    }));
   });
 
 });
@@ -202,9 +298,10 @@ describe('LogInComponent', () => {
   selector: 'ds-test-cmp',
   template: ``,
   standalone: true,
-  imports: [FormsModule,
+  imports: [
+    FormsModule,
     ReactiveFormsModule,
-    RouterTestingModule],
+  ],
 })
 class TestComponent {
 

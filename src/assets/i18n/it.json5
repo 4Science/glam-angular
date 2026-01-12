@@ -1910,6 +1910,27 @@
   // "bitstream.edit.bitstream": "Bitstream: ",
   "bitstream.edit.bitstream": "Bitstream: ",
 
+  // "bitstream.edit.form.coverImageYPosition.hint": "When the image is used as a cover image, this value indicates the vertical anchoring point for cropping.",
+  "bitstream.edit.form.coverImageYPosition.hint": "Quando l'immagine viene utilizzata come immagine di copertina, questo valore indica il punto di ancoraggio verticale per il ritaglio.",
+
+  // "bitstream.edit.form.coverImageYPosition.label": "Anchoring point for cover image cropping",
+  "bitstream.edit.form.coverImageYPosition.label": "Punto di ancoraggio per il ritaglio dell'immagine di copertina",
+
+  // "bitstream.edit.form.coverImageYPosition.top": "Top",
+  "bitstream.edit.form.coverImageYPosition.top": "In cima",
+
+  // "bitstream.edit.form.coverImageYPosition.top-center": "Midway between top and center",
+  "bitstream.edit.form.coverImageYPosition.top-center": "A metà strada tra la cima e il centro",
+
+  // "bitstream.edit.form.coverImageYPosition.center": "Center",
+  "bitstream.edit.form.coverImageYPosition.center": "Al centro",
+
+  // "bitstream.edit.form.coverImageYPosition.bottom-center": "Midway between center and bottom",
+  "bitstream.edit.form.coverImageYPosition.bottom-center": "A metà strada tra il centro e il fondo",
+
+  // "bitstream.edit.form.coverImageYPosition.bottom": "Bottom",
+  "bitstream.edit.form.coverImageYPosition.bottom": "In fondo",
+
   // "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\".",
   "bitstream.edit.form.description.hint": "Facoltativamente, fornire una breve descrizione del file, ad esempio \"<i>Articolo principale</i>\" o \"<i>Dati dell'esperimento </i>\".",
 
@@ -4488,6 +4509,44 @@
   // TODO New key - Add a translation
   "confirmation-modal.review-account-info.confirm": "Save",
 
+
+
+  // "date.short-months.jan": "Jan",
+  "date.short-months.jan": "Gen",
+
+  // "date.short-months.feb": "Feb",
+  "date.short-months.feb": "Feb",
+
+  // "date.short-months.mar": "Mar",
+  "date.short-months.mar": "Mar",
+
+  // "date.short-months.apr": "Apr",
+  "date.short-months.apr": "Apr",
+
+  // "date.short-months.may": "May",
+  "date.short-months.may": "Mag",
+
+  // "date.short-months.jun": "Jun",
+  "date.short-months.jun": "Giu",
+
+  // "date.short-months.jul": "Jul",
+  "date.short-months.jul": "Lug",
+
+  // "date.short-months.aug": "Aug",
+  "date.short-months.aug": "Ago",
+
+  // "date.short-months.sep": "Sep",
+  "date.short-months.sep": "Set",
+
+  // "date.short-months.oct": "Oct",
+  "date.short-months.oct": "Ott",
+
+  // "date.short-months.nov": "Nov",
+  "date.short-months.nov": "Nov",
+
+  // "date.short-months.dec": "Dec",
+  "date.short-months.dec": "Dic",
+
   // "dataset.listelement.badge": "Dataset",
   // TODO Source message changed - Revise the translation
   "dataset.listelement.badge": "Dataset",
@@ -5384,6 +5443,58 @@
   // "form.entry.source.local": "",
   // TODO New key - Add a translation
   "form.entry.source.local": "",
+
+  // "form.entry.source.viaf": "",
+  // TODO New key - Add a translation
+  "form.entry.source.viaf": "",
+
+  // "form.other-information.viaf_person_id": "Viaf ID",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_id": "Viaf ID",
+
+  // "form.other-information.viaf_person_gender": "Gender",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_gender": "Genere",
+
+  // "form.other-information.viaf_person_birthDate": "Birth date",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_birthDate": "Data di nascita",
+
+  // "form.other-information.viaf_person_birthYear": "Birth year",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_birthYear": "Anno di nascita",
+
+  // "form.other-information.viaf_person_deathDate": "Death date",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_deathDate": "Data di morte",
+
+  // "form.other-information.viaf_person_deathYear": "Death year",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_deathYear": "Anno di morte",
+
+  // "form.other-information.viaf_person_role": "Role",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_role": "Ruolo",
+
+  // "form.other-information.viaf_person_variantNames": "Alternative name",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_variantNames": "Nome alternativo",
+
+  // "form.other-information.viaf_person_viafLink": "Viaf link",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_viafLink": "Viaf link",
+
+  // "form.other-information.viaf_person_nationality": "Nationality",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_nationality": "Nazionalità",
+
+  // "form.other-information.viaf_person_subject": "Occupation",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_subject": "Occupazione",
+
+  // "form.other-information.viaf_person_wikipediaLink ": "Wikipedia",
+  // TODO New key - Add a translation
+  "form.other-information.viaf_person_wikipediaLink": "Wikipedia",
 
   // "form.entry.source.orcid": "",
   // TODO New key - Add a translation
@@ -10450,6 +10561,9 @@
   // "search.filters.applied.charts.site.title": "Search Output",
   "search.filters.applied.charts.site.title": "Risultati della ricerca",
 
+  // "search.filters.applied.charts.timeline.title": "Timeline",
+  "search.filters.applied.charts.timeline.title": "Linea temporale",
+
   // "search.filters.applied.charts.RELATION.Person.researchoutputs.title": "Research Output",
   "search.filters.applied.charts.RELATION.Person.researchoutputs.title": "Titoli",
 
@@ -11272,6 +11386,12 @@
 
   // "search.view-switch.show-list": "Show as list",
   "search.view-switch.show-list": "Visualizzazione a lista",
+
+  // "search.view-switch.show-geospatialMap": "Show map",
+  "search.view-switch.show-geospatialMap": "Mostra mappa",
+
+  // "search.view-switch.show-timeline": "Show timeline",
+  "search.view-switch.show-timeline": "Mostra linea temporale",
 
   // "social.component.title": "Social Share",
   // TODO New key - Add a translation
@@ -15029,6 +15149,9 @@
 
   // "submission.sections.submit.progressbar.describe.personal_annotation": "Personal Annotation",
   "submission.sections.submit.progressbar.describe.personal_annotation": "Annotazione Personale",
+
+  // "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+  "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
 
   // "map.coordinates-invalid": "Coordinates are not valid",
   "map.coordinates-invalid": "Le coordinate non sono valide",

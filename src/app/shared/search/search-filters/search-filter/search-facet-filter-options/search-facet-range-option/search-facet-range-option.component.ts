@@ -83,13 +83,13 @@ export class SearchFacetRangeOptionComponent implements OnInit, OnDestroy {
    */
   searchLink: string;
 
-  constructor(protected searchService: SearchService,
-              protected filterService: SearchFilterService,
-              protected searchConfigService: SearchConfigurationService,
-              protected router: Router,
-              protected paginationService: PaginationService,
-  ) {
-  }
+  constructor(
+    protected searchService: SearchService,
+    protected filterService: SearchFilterService,
+    protected searchConfigService: SearchConfigurationService,
+    protected router: Router,
+    protected paginationService: PaginationService,
+  ) {}
 
   /**
    * Initializes all observable instance variables and starts listening to them
@@ -106,7 +106,10 @@ export class SearchFacetRangeOptionComponent implements OnInit, OnDestroy {
    * Checks if a value for this filter is currently active
    */
   private isChecked(): Observable<boolean> {
-    return this.filterService.isFilterActiveWithValue(this.filterConfig.paramName, this.filterValue.value);
+    return this.filterService.isFilterActiveWithValue(
+      this.filterConfig.paramName,
+      this.filterValue.value,
+    );
   }
 
   /**
@@ -123,13 +126,21 @@ export class SearchFacetRangeOptionComponent implements OnInit, OnDestroy {
    * Calculates the parameters that should change if a given values for this range filter would be changed
    */
   private updateChangeParams(): void {
-    const parts = this.filterValue.value.split(rangeDelimiter);
-    const min = parts.length > 1 ? Number(parts[0].trim()) : this.filterValue.value;
-    const max = parts.length > 1 ? Number(parts[1].trim()) : this.filterValue.value;
-    const page = this.paginationService.getPageParam(this.searchConfigService.paginationID);
+    const regex = new RegExp(
+      `^(-?[0-9]{1,4})(\\D?${rangeDelimiter}\\D?)(-?[0-9]{1,4})$`,
+    );
+    const parts = this.filterValue.value.match(regex);
+    const min =
+      parts?.length > 1 ? Number(parts[1].trim()) : this.filterValue.value;
+    const max =
+      parts?.length > 3 ? Number(parts[3].trim()) : this.filterValue.value;
+    const page = this.paginationService.getPageParam(
+      this.searchConfigService.paginationID,
+    );
     this.changeQueryParams = {
       [this.filterConfig.paramName + RANGE_FILTER_MIN_SUFFIX]: [min],
-      [this.filterConfig.paramName + RANGE_FILTER_MAX_SUFFIX]: max === new Date().getUTCFullYear() ? null : [max],
+      [this.filterConfig.paramName + RANGE_FILTER_MAX_SUFFIX]:
+        max === new Date().getUTCFullYear() ? null : [max],
       [page]: 1,
     };
   }

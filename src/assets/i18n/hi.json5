@@ -5012,6 +5012,10 @@
   // TODO New key - Add a translation
   "form.entry.source.local": "",
 
+  // "form.entry.source.viaf": "",
+  // TODO New key - Add a translation
+  "form.entry.source.viaf": "",
+
   // "form.entry.source.orcid": "",
   // TODO New key - Add a translation
   "form.entry.source.orcid": "",

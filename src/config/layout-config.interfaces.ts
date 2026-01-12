@@ -38,6 +38,8 @@ export interface CrisLayoutTypeConfig {
 
 export interface NavbarConfig extends Config {
   showCommunityCollection: boolean;
+  showImportMarcXMLMenu: boolean;
+  showImportMagMenu: boolean;
 }
 
 export interface InvolvedInstitution {

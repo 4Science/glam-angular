@@ -32,9 +32,11 @@ import { BrowseEntry } from '../../core/shared/browse-entry.model';
 import { ConfigurationProperty } from '../../core/shared/configuration-property.model';
 import { ITEM } from '../../core/shared/item.resource-type';
 import { PageInfo } from '../../core/shared/page-info.model';
+import { SearchService } from '../../core/shared/search/search.service';
 import { SearchConfigurationService } from '../../core/shared/search/search-configuration.service';
 import { ViewMode } from '../../core/shared/view-mode.model';
 import { HostWindowService } from '../host-window.service';
+import { getMockSearchService } from '../mocks/search-service.mock';
 import { getMockThemeService } from '../mocks/theme-service.mock';
 import { TranslateLoaderMock } from '../mocks/translate-loader.mock';
 import {
@@ -115,6 +117,7 @@ describe('BrowseByComponent', () => {
       ],
       providers: [
         { provide: SearchConfigurationService, useValue: new SearchConfigurationServiceStub() },
+        { provide: SearchService, useValue: getMockSearchService() },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: LinkHeadService, useValue: linkHeadService },
         { provide: GroupDataService, useValue: groupDataService },
