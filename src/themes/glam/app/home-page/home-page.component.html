@@ -3,7 +3,15 @@
        class="cris-section-row" [class]="componentRowClass(sectionComponentRow)"
        [class.cris-section-light-row]="isLightRow(rowIndex)"
        [class.cris-section-dark-row]="isDarkRow(rowIndex)">
-    <div class="container-fluid">
+    <!-- Sections out of bootstrap container -->
+    <div *ngFor="let sectionComponent of sectionComponentRow" [class]="componentClass(sectionComponent)"
+         [ngSwitch]="sectionComponent.componentType">
+      <ds-carousel-section *ngSwitchCase="'carousel'"
+                                  [sectionId]="sectionId"
+                                  [carouselSection]="$any(sectionComponent)"></ds-carousel-section>
+    </div>
+    <!-- Sections in bootstrap container -->
+    <div class="container">
       <div class="row">
         <div *ngFor="let sectionComponent of sectionComponentRow" [class]="componentClass(sectionComponent)"
              [ngSwitch]="sectionComponent.componentType">
@@ -35,9 +43,6 @@
 
           <!-- UX-Plus sections-->
 
-          <ds-carousel-section *ngSwitchCase="'carousel'"
-                                      [sectionId]="sectionId"
-                                      [carouselSection]="$any(sectionComponent)"></ds-carousel-section>
 
           <ds-slider-section *ngSwitchCase="'slider'"
                                       [sectionId]="sectionId"

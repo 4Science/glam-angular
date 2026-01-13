@@ -30,7 +30,9 @@ import {
 import { BtnDisabledDirective } from '../../../../../app/shared/btn-disabled.directive';
 import { CarouselComponent as BaseComponent } from '../../../../../app/shared/carousel/carousel.component';
 import { HostWindowService } from '../../../../../app/shared/host-window.service';
+import { CountLinesPipe } from '../../../../../app/shared/utils/count-lines.pipe';
 import { VarDirective } from '../../../../../app/shared/utils/var.directive';
+import { environment } from '../../../../../environments/environment';
 
 /**
  * Component representing the Carousel component section.
@@ -54,6 +56,7 @@ import { VarDirective } from '../../../../../app/shared/utils/var.directive';
     BtnDisabledDirective,
     NgxSkeletonLoaderModule,
     VarDirective,
+    CountLinesPipe,
   ],
 })
 export class CarouselComponent extends BaseComponent implements OnInit {
@@ -64,6 +67,8 @@ export class CarouselComponent extends BaseComponent implements OnInit {
   carouselInterval = 6000;
 
   carouselHeight: string;
+
+  captionMaxLines: number = environment.layout.carousel.captionMaxLines;
 
   constructor(
     protected bitstreamDataService: BitstreamDataService,
@@ -86,11 +91,11 @@ export class CarouselComponent extends BaseComponent implements OnInit {
     if (this.carouselOptions.keepAspectRatio) {
       const defaultAspectRatio = 2 / 3;
       const aspectRatio = isNaN(this.carouselOptions.aspectRatio) ? defaultAspectRatio : this.carouselOptions.aspectRatio;
-      this._document.documentElement.style.setProperty('--ds-carousel-height', `calc(100vw * ${aspectRatio})`);
+      this._document.documentElement.style.setProperty('--ds-glam-carousel-height', `calc(100vw * ${aspectRatio})`);
     } else {
       const defaultHeightPx = 680;
       const height = this.carouselOptions.carouselHeightPx ?? defaultHeightPx;
-      this._document.documentElement.style.setProperty('--ds-carousel-height', `${height}px`);
+      this._document.documentElement.style.setProperty('--ds-glam-carousel-height', `${height}px`);
     }
 
     this.carouselHeight = this.carouselOptions.keepAspectRatio ?

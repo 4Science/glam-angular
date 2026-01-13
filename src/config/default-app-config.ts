@@ -869,6 +869,9 @@ export class DefaultAppConfig implements AppConfig {
         datepicker: [],
       },
     },
+    carousel: {
+      captionMaxLines: 3,
+    },
   };
 
   security: MetadataSecurityConfig = {

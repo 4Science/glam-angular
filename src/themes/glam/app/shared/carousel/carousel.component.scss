@@ -57,10 +57,7 @@
       background-color: var(--ds-glam-carousel-caption-background);
 
       .carousel-header {
-        margin-left: $title-horizontal-margin;
-        margin-right: $title-horizontal-margin;
-        white-space: pre-wrap;
-        font-size: 40px;
+        font-size: 36px !important;
         font-weight: 700;
         word-break: break-all;
       }
