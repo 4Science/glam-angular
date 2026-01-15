@@ -22,8 +22,8 @@ describe('MarkdownEditorComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [MarkdownEditorComponent],
       imports: [
+        MarkdownEditorComponent,
         RouterTestingModule.withRoutes([]),
       ],
       providers: [
