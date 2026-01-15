@@ -120,5 +120,34 @@ describe('BitstreamImagesService', () => {
     });
   });
 
+  it('should escape parenthesis in bitstream titles when creating metadata filter', (done) => {
+    const items = [{ uuid: 'item1' } as Item];
+
+    const originalBitstream = {
+      name: 'image(title)',
+      _links: { content: { href: 'escaped.jpg' } },
+      format: of(createSuccessfulRemoteDataObject({ mimetype: 'image/png' })),
+    } as Bitstream;
+    bitstreamDataService.findPrimaryBitstreamByItemAndName.and.returnValue(of(null));
+    bitstreamDataService.showableByItem.and.returnValue(of(createSuccessfulRemoteDataObject(createPaginatedList([originalBitstream]))));
+
+    service.getPrimaryBitstreamInNonOriginalBundleItemToImageMap(items).subscribe(() => {
+      const expectedFilter: MetadataFilter = {
+        metadataName: 'dc.title',
+        metadataValue: '(image\\(title\\).*)',
+      };
+      expect(bitstreamDataService.showableByItem).toHaveBeenCalledWith(
+        'item1',
+        'BRANDED_PREVIEW',
+        [expectedFilter],
+        {},
+        true,
+        true,
+        followLink('format'),
+      );
+      done();
+    });
+  });
+
 
 });

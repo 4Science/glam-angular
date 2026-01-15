@@ -66,22 +66,19 @@ export class BitstreamImagesService {
     bundleName = 'BRANDED_PREVIEW',
     options: FindListOptions = {},
   ): Observable<Map<string, string>> {
-    const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return from(items).pipe(
       mergeMap(item =>
         this.bitstreamDataService.findPrimaryBitstreamByItemAndName(item, 'ORIGINAL', true, true).pipe(
           switchMap(primaryBitstream => {
             // If primary bitstream exists, use it
             if (primaryBitstream) {
-              const escapedPrimaryTitle = escapeRegex(primaryBitstream.name);
-              return this.getImageBitstreamByTitleAndBundleName(item, escapedPrimaryTitle, bundleName, options);
+              return this.getImageBitstreamByTitleAndBundleName(item, primaryBitstream.name, bundleName, options);
             }
 
             // Otherwise, fall back to first image bitstream in bundle with matching title
             return this.findImageBitstreams(item, 'ORIGINAL', undefined, options).pipe(
               mergeMap(originalBitstream => {
-                const escapedOriginalTitle = escapeRegex(originalBitstream.name);
-                return this.getImageBitstreamByTitleAndBundleName(item, escapedOriginalTitle, bundleName, options);
+                return this.getImageBitstreamByTitleAndBundleName(item, originalBitstream.name, bundleName, options);
               }),
             );
           }),
@@ -103,9 +100,10 @@ export class BitstreamImagesService {
    * @param options
    */
   getImageBitstreamByTitleAndBundleName(item: Item, title: string, bundleName = 'BRANDED_PREVIEW', options: FindListOptions = {}): Observable<{ itemUUID: string; imageHref: string; }> {
+    const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const titleFilter: MetadataFilter = {
       metadataName: 'dc.title',
-      metadataValue: `(${title}.*)`,
+      metadataValue: `(${escapeRegex(title)}.*)`,
     };
     return this.findImageBitstreams(item, bundleName, [titleFilter], options).pipe(
       take(1),
