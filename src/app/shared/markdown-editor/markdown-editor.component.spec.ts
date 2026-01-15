@@ -1,4 +1,8 @@
-import {ChangeDetectorRef, NO_ERRORS_SCHEMA, PLATFORM_ID} from '@angular/core';
+import {
+  ChangeDetectorRef,
+  NO_ERRORS_SCHEMA,
+  PLATFORM_ID,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -25,9 +29,9 @@ describe('MarkdownEditorComponent', () => {
       providers: [
         DomSanitizer,
         ChangeDetectorRef,
-        {provide: PLATFORM_ID, useValue: 'browser'},
+        { provide: PLATFORM_ID, useValue: 'browser' },
       ],
-      schemas: [NO_ERRORS_SCHEMA]
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));
 

@@ -14,13 +14,15 @@ import {
   SecurityContext,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
 import {
-  ContentChange,
+  DomSanitizer,
+  SafeHtml,
+} from '@angular/platform-browser';
+import unescape from 'lodash/unescape';
+import {
   QuillEditorComponent,
   QuillModules,
 } from 'ngx-quill';
-import unescape from 'lodash/unescape';
 
 @Component({
   selector: 'ds-markdown-editor',
@@ -70,9 +72,9 @@ export class MarkdownEditorComponent implements AfterViewInit {
         ['bold', 'italic', 'underline', 'strike'],
         ['blockquote', 'code-block', 'link'],
         [{ 'header': 1 }, { 'header': 2 }],
-        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-        [{ 'script': 'sub'}, { 'script': 'super' }],
-        [{ 'indent': '-1'}, { 'indent': '+1' }],
+        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+        [{ 'script': 'sub' }, { 'script': 'super' }],
+        [{ 'indent': '-1' }, { 'indent': '+1' }],
         [{ 'direction': 'rtl' }],
         [{ 'size': ['small', false, 'large', 'huge'] }],
         [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
@@ -83,13 +85,13 @@ export class MarkdownEditorComponent implements AfterViewInit {
         ['preview'],
       ],
       handlers: {
-        preview: () => this.togglePreview()
+        preview: () => this.togglePreview(),
       },
     },
     clipboard: {
       matchVisual: false,
     },
-    syntax: false
+    syntax: false,
   };
 
   modulesLoaded = false;
@@ -97,7 +99,7 @@ export class MarkdownEditorComponent implements AfterViewInit {
   constructor(
     private sanitizer: DomSanitizer,
     private cdr: ChangeDetectorRef,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(PLATFORM_ID) private platformId: object,
   ) {}
 
   async ngAfterViewInit() {
