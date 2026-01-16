@@ -1,4 +1,8 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  NO_ERRORS_SCHEMA,
+  PLATFORM_ID,
+} from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -19,10 +23,14 @@ describe('MarkdownEditorComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        RouterTestingModule.withRoutes([]),
         MarkdownEditorComponent,
+        RouterTestingModule.withRoutes([]),
       ],
-      providers: [DomSanitizer],
+      providers: [
+        DomSanitizer,
+        ChangeDetectorRef,
+        { provide: PLATFORM_ID, useValue: 'browser' },
+      ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   }));

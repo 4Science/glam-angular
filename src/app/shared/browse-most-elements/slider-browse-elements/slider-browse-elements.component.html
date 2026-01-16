@@ -37,9 +37,7 @@
             </div>
             <ng-container *ngIf="description">
               <div class="h-75">
-                <p class="ellipsis-y-4">
-                  {{ description }}
-                </p>
+                <p class="ellipsis-y-4" [innerHTML]="description"></p>
               </div>
             </ng-container>
           </ng-container>

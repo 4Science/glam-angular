@@ -1,18 +1,12 @@
 <div class="grid-container py-5">
   <div class="cris-section-element-background path-title">
     <div class="inner-container d-flex flex-column justify-content-center gap-3 h-100">
-      <div class="main-content-badge mb-3">{{ maincontentBadge | translate }}</div>
+      <div class="main-content-badge mb-3" [innerHTML]="maincontentBadge | translate"></div>
       <h2>
-        <div class="main-content-title-1">
-          {{ maincontentTitle | translate }}
-        </div>
-        <div class="main-content-title-2">
-          {{ maincontentSubtitle | translate }}
-        </div>
+        <div class="main-content-title-1" [innerHTML]="maincontentTitle | translate"></div>
+        <div class="main-content-title-2" [innerHTML]="maincontentSubtitle | translate"></div>
       </h2>
-      <p class="main-content-text text-muted">
-        {{ maincontentAbstract | translate }}
-      </p>
+      <p class="main-content-text text-muted" [innerHTML]="maincontentAbstract | translate"></p>
       <div class="align-self-end">
         <button type="button" class="btn btn-dark" (click)="goToMainContentLink()">
           {{ 'explore.grid-section.seeAll' | translate }}

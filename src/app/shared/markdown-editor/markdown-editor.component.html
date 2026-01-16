@@ -1,1 +1,4 @@
-<quill-editor *ngIf="modulesLoaded" class="markdown-editor" [(ngModel)]="editValue" [modules]="modules" (onContentChanged)="updateContent($event)" [required]="required"></quill-editor>
+<quill-editor
+  *ngIf="modulesLoaded" class="markdown-editor" [ngModel]="editValue" [modules]="modules"
+  [required]="required" (onContentChanged)="updateContent($event.html)"></quill-editor>
+<div *ngIf="showPreview" class="preview" [innerHTML]="trustedHtml"></div>
