@@ -267,7 +267,7 @@ export class BitstreamDataService extends IdentifiableDataService<Bitstream> imp
     return this.bundleService.findByItemAndName(item, bundleName, useCachedVersionIfAvailable, reRequestOnStale, options, followLink('primaryBitstream')).pipe(
       getFirstCompletedRemoteData(),
       switchMap((rd: RemoteData<Bundle>) => {
-        if (!rd.hasSucceeded) {
+        if (!rd.hasSucceeded || !hasValue(rd.payload)) {
           return EMPTY;
         }
         return rd.payload.primaryBitstream.pipe(
