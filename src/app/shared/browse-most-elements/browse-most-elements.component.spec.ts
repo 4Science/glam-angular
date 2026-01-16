@@ -10,15 +10,20 @@ import {
 import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
+import { ViewMode } from 'src/app/core/shared/view-mode.model';
 
 import { APP_CONFIG } from '../../../config/app-config.interface';
 import { SearchManager } from '../../core/browse/search-manager';
 import { buildPaginatedList } from '../../core/data/paginated-list.model';
-import { TopSectionTemplateType } from '../../core/layout/models/section.model';
+import {
+  LayoutModeEnum,
+  TopSectionTemplateType,
+} from '../../core/layout/models/section.model';
 import { Item } from '../../core/shared/item.model';
 import { PageInfo } from '../../core/shared/page-info.model';
 import { ItemSearchResult } from '../object-collection/shared/item-search-result.model';
 import { createSuccessfulRemoteDataObject } from '../remote-data.utils';
+import { PaginatedSearchOptions } from '../search/models/paginated-search-options.model';
 import { RouterStub } from '../testing/router.stub';
 import { BrowseMostElementsComponent } from './browse-most-elements.component';
 import { ThemedDefaultBrowseElementsComponent } from './default-browse-elements/themed-default-browse-elements.component';
@@ -26,7 +31,6 @@ import { ThemedDefaultBrowseElementsComponent } from './default-browse-elements/
 describe('BrowseMostElementsComponent', () => {
   let component: BrowseMostElementsComponent;
   let fixture: ComponentFixture<BrowseMostElementsComponent>;
-
 
   const mockResultObject: ItemSearchResult = new ItemSearchResult();
   mockResultObject.hitHighlights = {};
@@ -79,8 +83,8 @@ describe('BrowseMostElementsComponent', () => {
       providers: [
         { provide: APP_CONFIG, useValue: mockConfig },
         { provide: SearchManager, useValue: mockSearchService },
-        { provide: ChangeDetectorRef, useValue: {} },
         { provide: Router, useValue: new RouterStub() },
+        ChangeDetectorRef,
       ],
     }).overrideComponent(BrowseMostElementsComponent, { remove: { imports: [ThemedDefaultBrowseElementsComponent] } })
       .compileComponents();
@@ -132,4 +136,45 @@ describe('BrowseMostElementsComponent', () => {
       expect(defaultElement).toBeTruthy();
     });
   });
+
+  describe('ngOnChanges', () => {
+    const mockPaginatedSearchOptions: PaginatedSearchOptions = {
+      configuration: 'test-configuration',
+    } as PaginatedSearchOptions;
+
+    beforeEach(() => {
+      component.paginatedSearchOptions = mockPaginatedSearchOptions;
+    });
+
+    it('should set query params and call detectChanges', () => {
+      const cdrSpy = spyOn(
+        (component as any).changeDetectorRef,
+        'detectChanges',
+      );
+
+      component.topSection = {
+        defaultLayoutMode: LayoutModeEnum.LIST,
+      } as any;
+
+      component.ngOnChanges();
+
+      expect(component.searchQueryParams).toEqual({
+        configuration: 'test-configuration',
+        view: ViewMode.ListElement,
+      });
+
+      expect(cdrSpy).toHaveBeenCalled();
+    });
+
+    it('should set GridElement view when defaultLayoutMode is not LIST', () => {
+      component.topSection = {
+        defaultLayoutMode: LayoutModeEnum.CARD,
+      } as any;
+
+      component.ngOnChanges();
+
+      expect(component.searchQueryParams?.view).toBe(ViewMode.GridElement);
+    });
+  });
+
 });
