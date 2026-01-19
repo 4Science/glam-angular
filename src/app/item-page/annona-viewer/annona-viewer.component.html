@@ -1,0 +1,4 @@
+@if (iframeViewerUrl$ | async) {
+  <iframe title="Annona Viewer" allowtransparency="true" [src]="(iframeViewerUrl$ | async) | dsSafeUrl" id="annona-viewer"></iframe>
+}
+

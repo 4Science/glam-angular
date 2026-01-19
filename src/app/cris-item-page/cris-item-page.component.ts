@@ -22,6 +22,7 @@ import { CrisLayoutComponent } from '../cris-layout/cris-layout.component';
 import { ThemedItemAlertsComponent } from '../item-page/alerts/themed-item-alerts.component';
 import { fadeInOut } from '../shared/animations/fade';
 import { ThemedLoadingComponent } from '../shared/loading/themed-loading.component';
+import { AnnonaViewerComponent } from "../item-page/annona-viewer/annona-viewer.component";
 
 /**
  * This component is the entry point for the page that renders items.
@@ -40,6 +41,7 @@ import { ThemedLoadingComponent } from '../shared/loading/themed-loading.compone
     AsyncPipe,
     TranslateModule,
     RouterOutlet,
+    AnnonaViewerComponent,
   ],
 })
 export class CrisItemPageComponent implements OnInit {
