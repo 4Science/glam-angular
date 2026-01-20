@@ -16,7 +16,6 @@ import miradorShareDialogPlugin from 'mirador-share-plugin/es/MiradorShareDialog
 import miradorSharePlugin from 'mirador-share-plugin/es/miradorSharePlugin';
 import miradorDownloadPlugin from 'mirador-dl-plugin/es/miradorDownloadPlugin';
 import miradorDownloadDialog from 'mirador-dl-plugin/es/MiradorDownloadDialog';
-import imageCropperPlugin from 'mirador-imagecropper/es';
 import locationPlugin from './locationPlugin';
 
 const MANIFEST_URL_PART = /\/manifest$/;
@@ -188,7 +187,6 @@ let miradorPlugins = [
   miradorSharePlugin,
   miradorDownloadDialog,
   locationPlugin,
-  ...imageCropperPlugin
 ];
 
 (() => {
