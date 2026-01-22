@@ -275,7 +275,13 @@ definitions:
           - export AWS_DEFAULT_REGION=$AWS_REGION
           - export CLOUDFRONT_NAME=$(echo "$BITBUCKET_BRANCH" | awk -F'/' '{if(NF==1)val=$1;else if(NF==2)val=$2;else if(NF==3)val=$2;else val=$3;gsub(/_/, "-", val);print tolower(val)}')
           - export CLOUDFRONT_DISTRIBUTION_ID=$(aws cloudfront list-distributions --query "DistributionList.Items[?Comment=='dev--${CLOUDFRONT_NAME}'].Id" --output text)
-          - aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --paths "/*" || echo "CloudFront distribution $CLOUDFRONT_DISTRIBUTION_ID not found — skipping invalidation."
+          - |
+            if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
+              aws cloudfront create-invalidation --distribution-id PIPPO --paths "/*"
+            else
+              echo "CloudFront distribution not found — skipping invalidation."
+              exit 1
+            fi
 
     - step: &find-and-invalidate-cloudfront-staging
         name: Invalidate CloudFront Staging Cache
@@ -286,7 +292,13 @@ definitions:
           - export AWS_DEFAULT_REGION=$AWS_REGION
           - export CLOUDFRONT_NAME=$(echo "$BITBUCKET_BRANCH" | awk -F'/' '{if(NF==1)val=$1;else if(NF==2)val=$2;else if(NF==3)val=$2;else val=$3;gsub(/_/, "-", val);print tolower(val)}')
           - export CLOUDFRONT_DISTRIBUTION_ID=$(aws cloudfront list-distributions --query "DistributionList.Items[?Comment=='staging--${CLOUDFRONT_NAME}'].Id" --output text)
-          - aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --paths "/*" || echo "CloudFront distribution $CLOUDFRONT_DISTRIBUTION_ID not found — skipping invalidation."
+          - |
+            if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
+              aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --paths "/*"
+            else
+              echo "CloudFront distribution not found — skipping invalidation."
+              exit 1
+            fi
 
     - step: &find-and-invalidate-cloudfront-test
         name: Invalidate CloudFront Test Cache
@@ -337,22 +349,12 @@ pipelines:
     turn-on-test:
       - step: *turn-on-test
   branches:
-    'ux-plus-cris':
+    "ux-plus-cris":
       - step: *check-branch-name-allowed
       - step: *preliminary-operation
       - step: *angular-build
       - parallel: *parallel-run-tests
-    'ux-plus-cris-20*_02_x':
-      - step: *check-branch-name-allowed
-      - step: *preliminary-operation
-      - step: *angular-build
-      - parallel: *parallel-run-tests
-      - step: *build-and-push
-      - step: *deploy-on-dev
-      - step: *find-and-invalidate-cloudfront-dev
-      - step: *deploy-on-staging
-      - step: *find-and-invalidate-cloudfront-staging
-    'prod/**':
+    "ux-plus-cris-20*_02_x":
       - step: *check-branch-name-allowed
       - step: *preliminary-operation
       - step: *angular-build
@@ -362,7 +364,17 @@ pipelines:
       - step: *find-and-invalidate-cloudfront-dev
       - step: *deploy-on-staging
       - step: *find-and-invalidate-cloudfront-staging
-    'test/**':
+    "prod/**":
+      - step: *check-branch-name-allowed
+      - step: *preliminary-operation
+      - step: *angular-build
+      - parallel: *parallel-run-tests
+      - step: *build-and-push
+      - step: *deploy-on-dev
+      - step: *find-and-invalidate-cloudfront-dev
+      - step: *deploy-on-staging
+      - step: *find-and-invalidate-cloudfront-staging
+    "test/**":
       - step: *check-branch-name-allowed
       - step: *preliminary-operation
       - step: *angular-build
@@ -372,7 +384,7 @@ pipelines:
       - step: *find-and-invalidate-cloudfront-test
 
   pull-requests:
-    '**':
+    "**":
       - step: *preliminary-operation
       - step: *angular-build
       - parallel: *parallel-run-tests
