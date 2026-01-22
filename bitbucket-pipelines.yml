@@ -277,9 +277,12 @@ definitions:
           - export CLOUDFRONT_DISTRIBUTION_ID=$(aws cloudfront list-distributions --query "DistributionList.Items[?Comment=='dev--${CLOUDFRONT_NAME}'].Id" --output text)
           - |
             if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
-              aws cloudfront create-invalidation --distribution-id PIPPO --paths "/*"
+              if ! aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --paths "/*"; then
+                echo "CloudFront invalidation failed for distribution ID: $CLOUDFRONT_DISTRIBUTION_ID"
+                exit 1
+              fi
             else
-              echo "CloudFront distribution not found — skipping invalidation."
+              echo "CloudFront distribution not found for $CLOUDFRONT_NAME — skipping invalidation."
               exit 1
             fi
 
@@ -294,9 +297,12 @@ definitions:
           - export CLOUDFRONT_DISTRIBUTION_ID=$(aws cloudfront list-distributions --query "DistributionList.Items[?Comment=='staging--${CLOUDFRONT_NAME}'].Id" --output text)
           - |
             if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
-              aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --paths "/*"
+              if ! aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --paths "/*"; then
+                echo "CloudFront invalidation failed for distribution ID: $CLOUDFRONT_DISTRIBUTION_ID"
+                exit 1
+              fi
             else
-              echo "CloudFront distribution not found — skipping invalidation."
+              echo "CloudFront distribution not found for $CLOUDFRONT_NAME — skipping invalidation."
               exit 1
             fi
 
