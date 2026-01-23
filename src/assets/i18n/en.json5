@@ -4942,6 +4942,8 @@
 
   "iiifviewer.fullscreen.notice": "Use full screen for better viewing.",
 
+  "iiifviewer.not-available.notice": "The Annona viewer is not currently available. Please try again later.",
+
   "iiifviewer.page.back": "Back to item's page",
 
   "iiif.listelement.badge": "Image Media",

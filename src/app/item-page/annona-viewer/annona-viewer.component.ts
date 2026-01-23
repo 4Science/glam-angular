@@ -9,7 +9,7 @@ import {
   Input, OnInit,
   PLATFORM_ID,
 } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
 
 import {
@@ -49,17 +49,15 @@ export class AnnonaViewerComponent implements OnInit {
 
 
   constructor(
-    private sanitizer: DomSanitizer,
-    @Inject(APP_CONFIG) private appConfig: AppConfig,
     @Inject(PLATFORM_ID) private platformId: any,
-    @Inject(NativeWindowService) protected _window: NativeWindowRef,
   ) {
 
   }
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)){
-      this.iframeViewerUrl$ = of(`${environment.ui.nameSpace}${environment.ui.nameSpace.length > 1 ? '/' : ''}` + `iiif/annona/index.html`)
+      // TODO: implement logic to pass manifest URL to Annona viewer via search params of the iframe URL
+      this.iframeViewerUrl$ = of( `${environment.ui.nameSpace}${environment.ui.nameSpace.length > 1 ? '/' : ''}iiif/annona/index.html`)
     }
   }
 }

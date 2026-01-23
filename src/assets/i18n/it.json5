@@ -7935,6 +7935,9 @@
   // "iiifviewer.fullscreen.notice": "Use full screen for better viewing.",
   "iiifviewer.fullscreen.notice": "Usa lo schermo intero per una migliore visualizzazione.",
 
+  // "iiifviewer.not-available.notice": "The Annona viewer is not currently available. Please try again later.",
+  "iiifviewer.not-available.notice": "Il visualizzatore Annona non è attualmente disponibile. Riprova più tardi.",
+
   // "iiifviewer.page.back": "Back to item's page",
   "iiifviewer.page.back": "Torna alla pagina dell'item",
 

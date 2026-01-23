@@ -1,4 +1,7 @@
 @if (iframeViewerUrl$ | async) {
+  <p class="full-text-op">{{'iiifviewer.fullscreen.notice' | translate}}</p>
   <iframe title="Annona Viewer" allowtransparency="true" [src]="(iframeViewerUrl$ | async) | dsSafeUrl" id="annona-viewer"></iframe>
+} @else {
+  <p class="full-text-op">{{'iiifviewer.not-available.notice' | translate}}</p>
 }
 

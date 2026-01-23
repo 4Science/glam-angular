@@ -6,7 +6,7 @@ const fileSync = require('fs');
 module.exports = {
   mode: 'production',
   entry: {
-    annona: fileSync.existsSync('./src/annona-viewer/config.local.js')? './src/annona-viewer/config.local.js' :
+    annonaConfig: fileSync.existsSync('./src/annona-viewer/config.local.js')? './src/annona-viewer/config.local.js' :
       './src/annona-viewer/config.default.js'
   },
   output: {
