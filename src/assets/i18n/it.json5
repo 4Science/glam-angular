@@ -14878,6 +14878,8 @@
   "webannotation.page.titleprefix": "Annotazione: ",
   // "personalannotation.page.titleprefix": "Personal Annotation: ",
   "personalannotation.page.titleprefix": "Annotazione Personale: ",
+  // "manuscript.page.titleprefix": "Manuscript: ",
+  "manuscript.page.titleprefix": "Manoscritto: ",
 
 
   // "aggregation.listelement.badge": "Aggregation",

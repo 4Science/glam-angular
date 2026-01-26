@@ -9235,6 +9235,7 @@
   "musicallibrettos.page.titleprefix": "Musical Librettos: ",
   "webannotation.page.titleprefix": "Web Annotation: ",
   "personalannotation.page.titleprefix": "Personal Annotation: ",
+  "manuscript.page.titleprefix": "Manuscript: ",
 
   "aggregation.listelement.badge": "Aggregation",
   "news.listelement.badge": "News",
