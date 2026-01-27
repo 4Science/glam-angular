@@ -9243,6 +9243,7 @@
   "musicallibrettos.page.titleprefix": "Musical Librettos: ",
   "webannotation.page.titleprefix": "Web Annotation: ",
   "personalannotation.page.titleprefix": "Personal Annotation: ",
+  "manuscript.page.titleprefix": "Manuscript: ",
 
   "aggregation.listelement.badge": "Aggregation",
   "news.listelement.badge": "News",
@@ -9254,6 +9255,7 @@
   "musicallibrettos.listelement.badge": "Musical Librettos",
   "webannotation.listelement.badge": "Web Annotation",
   "personalannotation.listelement.badge": "Personal Annotation",
+  "manuscript.listelement.badge": "Manuscript",
 
   "picture.listelement.badge": "Picture",
   "menu.section.explore_sectionfonds": "Fonds",
@@ -9405,7 +9407,11 @@
 
   "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
 
-  "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+  "submission.sections.submit.progressbar.describe.manuscript": "Manuscript basic information",
+
+  "submission.sections.submit.progressbar.describe.manuscript_relation": "Manuscript relation",
+
+  "submission.sections.submit.progressbar.describe.manuscript_description": "Manuscript description",
 
   "map.coordinates-invalid": "Coordinates are not valid",
 

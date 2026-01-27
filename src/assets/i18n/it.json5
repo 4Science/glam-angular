@@ -14893,6 +14893,8 @@
   "webannotation.page.titleprefix": "Annotazione: ",
   // "personalannotation.page.titleprefix": "Personal Annotation: ",
   "personalannotation.page.titleprefix": "Annotazione Personale: ",
+  // "manuscript.page.titleprefix": "Manuscript: ",
+  "manuscript.page.titleprefix": "Manoscritto: ",
 
 
   // "aggregation.listelement.badge": "Aggregation",
@@ -14911,6 +14913,8 @@
   "scientificmaterial.listelement.badge": "Materiale scientifico",
   // "musicallibrettos.listelement.badge": "Musical Librettos",
   "musicallibrettos.listelement.badge": "Libretti musicali",
+
+  "manuscript.listelement.badge": "Manoscritto",
 
   // "picture.listelement.badge": "Picture",
   "picture.listelement.badge": "Fotografia",
