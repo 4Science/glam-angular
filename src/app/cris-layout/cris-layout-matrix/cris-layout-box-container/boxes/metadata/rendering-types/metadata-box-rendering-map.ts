@@ -5,6 +5,8 @@ import { AdvancedAttachmentComponent } from './advanced-attachment/advanced-atta
 import { AttachmentComponent } from './attachment/attachment.component';
 import { BackgroundComponent } from './background/background.component';
 import { BrowseComponent } from './browse/browse.component';
+import { CcLicenseLargeComponent } from './cc-license-large/cc-license-large.component';
+import { CcLicenseSmallComponent } from './cc-license-small/cc-license-small.component';
 import { CrisrefComponent } from './crisref/crisref.component';
 import { DateComponent } from './date/date.component';
 import { FieldRenderingType } from './field-rendering-type';
@@ -79,6 +81,14 @@ export const layoutBoxesMap = new Map<FieldRenderingType, MetadataBoxFieldRender
     componentRef: LonghtmlComponent,
     structured: false,
   } as MetadataBoxFieldRenderOptions],
+  [FieldRenderingType.CCLICENSEFULL, {
+    componentRef: CcLicenseLargeComponent,
+    structured: false,
+  } as MetadataBoxFieldRenderOptions],
+  [FieldRenderingType.CCLICENSE, {
+    componentRef: CcLicenseSmallComponent,
+    structured: false,
+  } as MetadataBoxFieldRenderOptions],
   [FieldRenderingType.GMAP, {
     componentRef: GmapComponent,
     structured: false,
@@ -114,7 +124,7 @@ export const layoutBoxesMap = new Map<FieldRenderingType, MetadataBoxFieldRender
   } as MetadataBoxFieldRenderOptions],
   [FieldRenderingType.TAGSEARCH, {
     componentRef: TagSearchComponent,
-    structured: false,
+    structured: true,
   } as MetadataBoxFieldRenderOptions],
   [FieldRenderingType.LONGMARKDOWN, {
     componentRef: LongmarkdownComponent,

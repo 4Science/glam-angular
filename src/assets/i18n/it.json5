@@ -2716,7 +2716,7 @@
   "browse.startsWith.type_date.label": "Oppure digita una data (anno-mese) e clicca sul pulsante Sfoglia",
 
   // "browse.startsWith.type_text": "Filter results by typing the first few letters",
-  "browse.startsWith.type_text": "Per filtrare i risultati inizia a digitare le prime lettere",
+  "browse.startsWith.type_text": "Filtra i risultati digitando le prime lettere e facendo clic su Sfoglia",
 
   // "browse.startsWith.input": "Filter",
   // TODO New key - Add a translation
@@ -7383,6 +7383,10 @@
   // "item.preview.organization.address.addressCountry": "Country",
   "item.preview.organization.address.addressCountry": "Paese",
 
+  // "item.preview.organization.address.addressLocality": "City",
+  // TODO New key - Add a translation
+  "item.preview.organization.address.addressLocality": "City",
+
   // "item.preview.organization.foundingDate": "Founding Date",
   "item.preview.organization.foundingDate": "Data di fondazione",
 
@@ -9943,6 +9947,10 @@
   // TODO New key - Add a translation
   "suggestion.source.openaire": "OpenAIRE Graph",
 
+  //  "suggestion.source.orcidWorks": "ORCID Integration",
+  // TODO New key - Add a translation
+  "suggestion.source.orcidWorks": "ORCID Integration",
+
   // "suggestion.from.source": "from the ",
   // TODO New key - Add a translation
   "suggestion.from.source": "from the ",
@@ -9958,6 +9966,10 @@
   // "suggestion.type.openaire": "OpenAIRE",
   // TODO New key - Add a translation
   "suggestion.type.openaire": "OpenAIRE",
+
+  // "suggestion.type.orcidWorks": "Publication",
+  // TODO New key - Add a translation
+  "suggestion.type.orcidWorks": "Publication",
 
   // "register-email.title": "New user registration",
   "register-email.title": "Registrazione nuovo utente",
@@ -10496,6 +10508,9 @@
 
   // "search.filters.applied.f.organization": "Organisation",
   "search.filters.applied.f.organization": "Struttura",
+
+  // "search.filters.applied.f.knowslanguage": "Language",
+  "search.filters.applied.f.knowslanguage": "Lingua",
 
   //"search.filters.applied.f.corporate": "Organizational unit",
   "search.filters.applied.f.corporate": "Organizzazione",
@@ -15149,6 +15164,9 @@
 
   // "submission.sections.submit.progressbar.describe.personal_annotation": "Personal Annotation",
   "submission.sections.submit.progressbar.describe.personal_annotation": "Annotazione Personale",
+
+  // "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+  "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
 
   // "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
   "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",

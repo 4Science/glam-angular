@@ -53,4 +53,31 @@ describe('LocationService', () => {
       expect(service.isValidDecimalCoordinatePair(0, NaN)).toBeFalse();
     });
   });
+
+  describe('sexagesimalToDecimal', () => {
+    it('should convert valid DMS coordinates to decimal (N, W)', () => {
+      const dms = "40° 26' 46\" N, 79° 58' 56\" W";
+      const result = service.sexagesimalToDecimal(dms);
+      expect(result.latitude).toBeCloseTo(40.446111, 6);
+      expect(result.longitude).toBeCloseTo(-79.982222, 6);
+    });
+    it('should convert valid DMS coordinates to decimal (S, E)', () => {
+      const dms = "33° 51' 31\" S, 151° 12' 51\" E";
+      const result = service.sexagesimalToDecimal(dms);
+      expect(result.latitude).toBeCloseTo(-33.858611, 6);
+      expect(result.longitude).toBeCloseTo(151.214167, 6);
+    });
+    it('should return null for invalid DMS string', () => {
+      expect(service.sexagesimalToDecimal('invalid string')).toBeNull();
+      expect(service.sexagesimalToDecimal('')).toBeNull();
+      expect(service.sexagesimalToDecimal('40° 26\' 46\" N')).toBeNull(); // missing longitude
+    });
+    it('should handle missing direction gracefully', () => {
+      // Should return positive values if no direction is present
+      const dms = "40° 26' 46\", 79° 58' 56\"";
+      const result = service.sexagesimalToDecimal(dms);
+      expect(result.latitude).toBeCloseTo(40.446111, 6);
+      expect(result.longitude).toBeCloseTo(79.982222, 6);
+    });
+  });
 });

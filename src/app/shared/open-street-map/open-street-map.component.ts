@@ -35,7 +35,6 @@ import {
   LocationPlace,
   LocationService,
 } from '../../core/services/location.service';
-import { isNotEmpty } from '../empty.util';
 
 @Component({
   selector: 'ds-open-street-map',
@@ -134,18 +133,30 @@ export class OpenStreetMapComponent implements OnInit, OnDestroy {
     }
     this.leaflet = require('leaflet');
 
-    this.subscriptions.push(this.place.asObservable().pipe(
-      filter(isNotEmpty),
+    this.ensureBaseLayer();
+
+    this.coordinates$ = this.place.asObservable().pipe(
+      filter(place =>
+        !!place &&
+        !!place.coordinates &&
+        place.coordinates.latitude != null &&
+        place.coordinates.longitude != null,
+      ),
       map(place => place.coordinates),
       tap(coordinates => this.setCenterAndPointer(coordinates)),
-    ).subscribe());
+    );
 
     this.displayName$ = this.place.asObservable().pipe(
-      filter(isNotEmpty),
+      filter(place => !!place && !!place.displayName),
       map(place => place.displayName),
     );
 
     const position = this.coordinates;
+
+    if (!position) {
+      // No input -> keep empty base map
+      return;
+    }
 
     if (this.locationService.isDecimalCoordinateString(position)) {
       this.handleDecimalCoordinates(position);
@@ -177,11 +188,15 @@ export class OpenStreetMapComponent implements OnInit, OnDestroy {
   }
 
   private handleSexagesimalCoordinates(position: string) {
-    const sub = this.locationService.findPlaceAndDecimalCoordinates(position).subscribe({
-      next: place => this.place.next(place),
-      error: (err: unknown) => this.handleError(err, this.locationService.parseCoordinates(position)), // Specify type for err
-    });
-    this.subscriptions.push(sub);
+    const coordinates = this.locationService.sexagesimalToDecimal(position);
+    if (coordinates && this.locationService.isValidDecimalCoordinatePair(+coordinates.latitude, +coordinates.longitude)) {
+      this.locationService.searchByCoordinates(coordinates).subscribe({
+        next: displayName => this.place.next({ coordinates, displayName }),
+        error: (err: unknown) => this.handleError(err, coordinates),
+      });
+    } else {
+      this.invalidLocationErrorCode.next(LocationErrorCodes.INVALID_COORDINATES);
+    }
   }
 
   private handlePlaceOrAddress(position: string) {
@@ -213,6 +228,12 @@ export class OpenStreetMapComponent implements OnInit, OnDestroy {
       height: this.height || `${(+this.width || this.elementRef.nativeElement.parentElement.offsetWidth) / 2}px`,
     };
 
+    if (!coordinates ||
+      coordinates.latitude == null ||
+      coordinates.longitude == null) {
+      return;
+    }
+
     if (!this.map) {
       this.map = this.leaflet.map(this.mapContainer.nativeElement, {
         center: [coordinates.latitude, coordinates.longitude],
@@ -230,14 +251,18 @@ export class OpenStreetMapComponent implements OnInit, OnDestroy {
         this.map.removeLayer(this.marker);
       }
     }
+
     this.marker = this.leaflet.marker([coordinates.latitude, coordinates.longitude], {
       icon: this.leaflet.icon({
         iconUrl: 'assets/images/marker-icon.png',
         shadowUrl: 'assets/images/marker-shadow.png',
+        iconAnchor: [12.5, 41]
       }),
     }).addTo(this.map);
+
     setTimeout(() => {
       this.map.invalidateSize();
     });
   }
+
 }
