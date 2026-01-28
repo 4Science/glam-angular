@@ -184,10 +184,10 @@ export class CarouselComponent implements OnInit {
   constructor(
     protected bitstreamDataService: BitstreamDataService,
     protected searchManager: SearchManager,
-    private hostWindowService: HostWindowService,
+    protected hostWindowService: HostWindowService,
     protected internalLinkService: InternalLinkService,
     @Inject(NativeWindowService) protected _window: NativeWindowRef,
-    @Inject(DOCUMENT) private _document: Document,
+    @Inject(DOCUMENT) protected _document: Document,
   ) {
   }
 

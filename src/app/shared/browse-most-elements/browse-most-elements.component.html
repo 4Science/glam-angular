@@ -43,7 +43,7 @@
 </div>
 <div *ngIf="topSection?.showAllResults && ((discoveryConfigurationsTotalElementsMap === null || discoveryConfigurationsTotalElementsMap.size === 0) || discoveryConfigurationsTotalElementsMap.get(paginatedSearchOptions.configuration) > 0)" class="d-flex justify-content-center">
   <a routerLink="/search" [queryParams]="searchQueryParams" class="text-decoration-none">
-    <button type="button" class="btn btn-link" (click)="showAllResults()">
+    <button type="button" class="btn btn-link">
       {{ "home.top-section.view-results" | translate }}
     </button>
   </a>

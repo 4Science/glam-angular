@@ -1,23 +1,29 @@
 import {
   AsyncPipe,
-  isPlatformBrowser,
   NgIf,
   NgStyle,
 } from '@angular/common';
 import {
   Component,
   ElementRef,
-  Inject,
   Input,
   OnDestroy,
   OnInit,
-  PLATFORM_ID,
-  ViewChild,
 } from '@angular/core';
+import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import {
   TranslateModule,
   TranslateService,
 } from '@ngx-translate/core';
+import {
+  icon,
+  LatLng,
+  latLng,
+  Layer,
+  MapOptions,
+  marker,
+  tileLayer,
+} from 'leaflet';
 import {
   BehaviorSubject,
   Observable,
@@ -36,6 +42,7 @@ import {
   LocationService,
 } from '../../core/services/location.service';
 
+
 @Component({
   selector: 'ds-open-street-map',
   templateUrl: './open-street-map.component.html',
@@ -44,6 +51,7 @@ import {
     TranslateModule,
     AsyncPipe,
     NgIf,
+    LeafletModule,
     NgStyle,
   ],
   standalone: true,
@@ -110,28 +118,42 @@ export class OpenStreetMapComponent implements OnInit, OnDestroy {
    */
   mapStyle: {[key: string]: string} = {};
 
-  @ViewChild('mapContainer', { static: true }) mapContainer: ElementRef<HTMLDivElement>;
+  /**
+   * The center of the map
+   */
+  leafletCenter: LatLng;
 
-  private leaflet: any;
-  private map: any;
-  private marker: any;
+  /**
+   * The zoom level of the map
+   */
+  leafletZoom = 14;
+
+  /**
+   * The layers of the map
+   */
+  leafletLayers: Layer[] = [];
+
+  /**
+   * The options for the map
+   */
+  leafletOptions: MapOptions = {
+    // attribution is still needed
+    // attributionControl: false,
+    zoomControl: this.showControlsZoom,
+  };
   private subscriptions: Subscription[] = [];
-
-  isBrowser: boolean;
 
   constructor(
     protected translateService: TranslateService,
     private locationService: LocationService,
-    protected elementRef: ElementRef,
-    @Inject(PLATFORM_ID) private platformId: any,
-  ) {}
+    protected elementRef: ElementRef) {
+  }
 
   ngOnInit(): void {
-    this.isBrowser = isPlatformBrowser(this.platformId);
-    if (!this.isBrowser) {
-      return;
-    }
-    this.leaflet = require('leaflet');
+    this.mapStyle = {
+      width: this.width || '100%',
+      height: this.height || `${(+this.width || this.elementRef.nativeElement.parentElement.offsetWidth) / 2}px`,
+    };
 
     this.ensureBaseLayer();
 
@@ -168,9 +190,6 @@ export class OpenStreetMapComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    if (this.map) {
-      this.map.remove();
-    }
     this.subscriptions.forEach(sub => sub.unsubscribe());
   }
 
@@ -219,50 +238,34 @@ export class OpenStreetMapComponent implements OnInit, OnDestroy {
   }
 
   private setCenterAndPointer(coordinates: LocationDDCoordinates) {
-    if (!this.isBrowser) {
-      return;
-    }
-
-    this.mapStyle = {
-      width: this.width || '100%',
-      height: this.height || `${(+this.width || this.elementRef.nativeElement.parentElement.offsetWidth) / 2}px`,
-    };
-
     if (!coordinates ||
       coordinates.latitude == null ||
       coordinates.longitude == null) {
       return;
     }
-
-    if (!this.map) {
-      this.map = this.leaflet.map(this.mapContainer.nativeElement, {
-        center: [coordinates.latitude, coordinates.longitude],
-        zoom: 14,
-        zoomControl: this.showControlsZoom,
-      });
-      this.leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        minZoom: 1,
-        attribution: 'Leaflet',
-      }).addTo(this.map);
-    } else {
-      this.map.setView([coordinates.latitude, coordinates.longitude], 14);
-      if (this.marker) {
-        this.map.removeLayer(this.marker);
-      }
-    }
-
-    this.marker = this.leaflet.marker([coordinates.latitude, coordinates.longitude], {
-      icon: this.leaflet.icon({
-        iconUrl: 'assets/images/marker-icon.png',
-        shadowUrl: 'assets/images/marker-shadow.png',
-        iconAnchor: [12.5, 41]
+    this.leafletCenter = latLng(+coordinates.latitude, +coordinates.longitude);
+    this.leafletLayers = [
+      tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: 'Leaflet' }),
+      marker([+coordinates.latitude, +coordinates.longitude], {
+        icon: icon({ iconUrl: 'assets/images/marker-icon.png', shadowUrl: 'assets/images/marker-shadow.png', iconAnchor: [12.5, 41] }),
       }),
-    }).addTo(this.map);
-
-    setTimeout(() => {
-      this.map.invalidateSize();
-    });
+    ];
   }
 
+  private ensureBaseLayer(): void {
+    if (!this.leafletLayers || this.leafletLayers.length === 0) {
+      this.leafletLayers = [
+        tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: 'Leaflet',
+        }),
+      ];
+      this.leafletCenter = latLng(20, 0);
+      this.leafletZoom = 2;
+    }
+  }
+
+  protected onMapReady(leafletMap: L.Map) {
+    setTimeout(() => leafletMap.invalidateSize());
+  }
 }
