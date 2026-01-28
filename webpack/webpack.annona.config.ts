@@ -21,11 +21,32 @@ module.exports = {
       url: false
     }
   },
+  module: {
+    rules: [
+      {
+        test: /\.s[ac]ss$/i,
+        use: [
+          "style-loader",
+          "css-loader",
+          {
+            loader: "sass-loader",
+            options: {
+              sassOptions: (loaderContext) => {
+                const { rootContext } = loaderContext;
+                return {
+                  loadPaths: Path.resolve(rootContext, "src/themes/glam/styles"),
+                };
+              },
+            },
+          },
+        ],
+      },
+    ],
+  },
   plugins: [
     new CopyWebpackPlugin({
       patterns: [
         {from: './src/annona-viewer/annona.html', to: './index.html'},
-        {from: './src/annona-viewer/annona_global.css', to: './style.css'},
       ]
     })
   ]

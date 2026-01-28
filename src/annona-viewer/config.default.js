@@ -1,3 +1,5 @@
+import './annona_global.scss';
+
 let annonaActiveThumbIndex = 0;
 
 function changeManifestAndReloadViewer(manifest) {

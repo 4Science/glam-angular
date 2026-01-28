@@ -1,0 +1,120 @@
+@import '../../node_modules/bootstrap/scss/bootstrap.scss';
+@import '../../src/themes/glam/styles/_theme_sass_variable_overrides.scss';
+
+// Mixin for button styles
+@mixin toolbar-button($bg: $primary, $color: white, $radius: 4px, $font-size: 16px, $font-weight: normal) {
+  background-color: $bg;
+  color: $color;
+  border-radius: $radius;
+  border: none;
+  font-size: $font-size;
+  font-weight: $font-weight;
+}
+
+// Mixin for icon with text content
+@mixin icon-text($before: null, $after: null) {
+  &::before {
+    @if $before != null {
+      content: $before;
+    }
+  }
+  &::after {
+    @if $after != null {
+      font-family: Ubuntu, 'sans-serif';
+      font-weight: normal;
+      content: $after;
+    }
+  }
+}
+
+.annona-viewer-container {
+  display: flex;
+  width: 100%;
+
+  #thumbSidebar {
+    width: 125px;
+    min-width: 125px;
+    overflow-y: auto;
+    padding: 1.5rem 8px;
+    max-height: 660px;
+
+    .thumb {
+      cursor: pointer;
+      margin-bottom: 10px;
+      border: 2px solid transparent;
+
+      &.active {
+        border-color: #00e0ff;
+      }
+
+      img {
+        width: 100%;
+        display: block;
+      }
+    }
+  }
+
+  #annona {
+    padding: 1.5rem 0;
+    width: calc(100% - 125px);
+
+    #annotation_controls {
+      background: #43515f;
+
+      button {
+        @include toolbar-button;
+      }
+    }
+
+    #annotation_text {
+      font-family: Ubuntu, 'sans-serif';
+      font-size: 18px;
+    }
+
+    .inactive {
+      opacity: 0.5;
+    }
+
+    .toolbarButton:not(.pageButton) {
+      @include toolbar-button;
+    }
+
+    // Buttons with icons
+    #autorunButton span {
+      .fa-magic { @include icon-text("\f144", " Autoplay"); }
+      .fa-stop-circle { @include icon-text(null, " Stop"); }
+    }
+
+    #reloadButton span {
+      .fa-redo { @include icon-text("\f01e", " Reload"); }
+    }
+
+    #prevButton span {
+      .fa-arrow-left { @include icon-text("\f060", " Previous"); }
+    }
+
+    #nextButton span {
+      .fa-arrow-right { @include icon-text("\f061", " Next"); }
+    }
+
+    #overlayButton span {
+      .fa-toggle-off { @include icon-text("\f06e", " Show all"); }
+      .fa-toggle-on { @include icon-text("\f070", " Hide All"); }
+    }
+
+    #fullscreenButton span {
+      .fa-expand { @include icon-text(null, " Expand"); }
+      .fa-compress { @include icon-text(null, " Compress"); }
+    }
+
+    #infoButton,
+    #zoominButton,
+    #zoomoutButton,
+    #homeButton,
+    #keyboardButton,
+    #settingsButton,
+    #settings_button {
+      display: none;
+    }
+  }
+}
