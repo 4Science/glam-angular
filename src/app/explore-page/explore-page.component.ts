@@ -21,6 +21,7 @@ import { SectionDataService } from '../core/layout/section-data.service';
 import { getFirstSucceededRemoteDataPayload } from '../core/shared/operators';
 import { ThemedBrowseSectionComponent } from '../shared/explore/section-component/browse-section/themed-browse-section.component';
 import { ThemedCarouselSectionComponent } from '../shared/explore/section-component/carousel-section/themed-carousel-section.component';
+import { ThemedCarouselSlimSectionComponent } from '../shared/explore/section-component/carousel-slim-section/themed-carousel-slim-section.component';
 import { ThemedCountersSectionComponent } from '../shared/explore/section-component/counters-section/themed-counters-section.component';
 import { ThemedFacetSectionComponent } from '../shared/explore/section-component/facet-section/themed-facet-section.component';
 import { ThemedGridSectionComponent } from '../shared/explore/section-component/grid-section/themed-grid-section.component';
@@ -51,6 +52,7 @@ import { ThemedTwitterSectionComponent } from '../shared/explore/section-compone
     ThemedCarouselSectionComponent,
     ThemedGridSectionComponent,
     ThemedTwitterSectionComponent,
+    ThemedCarouselSlimSectionComponent,
   ],
 })
 export class ExplorePageComponent implements OnInit {

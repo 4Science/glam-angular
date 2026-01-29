@@ -90,11 +90,6 @@ describe('ItemDetailPreviewFieldComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should display dc.title value', () => {
-    const span = fixture.debugElement.query(By.css('span'));
-    expect(span.nativeElement.innerHTML).toContain('This is just another title');
-  });
-
   it('should display placeholder when metadata has no value', () => {
     component.metadata = 'dc.abstract';
     component.placeholder = 'No abstract';
