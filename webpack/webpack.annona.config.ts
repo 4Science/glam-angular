@@ -8,8 +8,8 @@ const sass = require('sass');
 module.exports = {
   mode: 'production',
   entry: {
-    annonaConfig: fileSync.existsSync('./src/annona-viewer/config.local.js')? './src/annona-viewer/config.local.js' :
-      './src/annona-viewer/config.default.js'
+    annonaConfig: './src/annona-viewer/config.default.js',
+    annonaLib: './src/annona-viewer/annona.min.js',
   },
   output: {
     path: Path.resolve(__dirname, '..' , 'dist/iiif/annona'),
@@ -19,8 +19,8 @@ module.exports = {
     contentBase: '../dist/iiif/annona',
   },
   performance: {
-    maxAssetSize: 512000,
-    maxEntrypointSize: 512000
+    maxAssetSize: 1000000,
+    maxEntrypointSize: 1000000
   },
   resolve: {
     alias: {
@@ -77,6 +77,7 @@ module.exports = {
     new CopyWebpackPlugin({
       patterns: [
         {from: './src/annona-viewer/annona.html', to: './index.html'},
+        {from: './src/annona-viewer/annona.css', to: './annona.css'},
         {from: './src/assets/fonts', to: './assets/fonts'},
       ]
     })

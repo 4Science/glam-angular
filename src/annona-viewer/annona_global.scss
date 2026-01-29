@@ -1,4 +1,3 @@
-@import '../../node_modules/bootstrap/scss/bootstrap.scss';
 @import '../styles/_variables.scss';
 @import '../styles/_mixins.scss';
 @import '../styles/_custom_variables.scss';
@@ -6,6 +5,7 @@
 @import '../../src/themes/glam/styles/_theme_sass_variable_overrides.scss';
 @import '../../src/themes/glam/styles/_theme_css_variable_overrides.scss';
 @import '../../src/themes/glam/styles/_global-styles.scss';
+@import '../../node_modules/bootstrap/scss/bootstrap.scss';
 
 // Mixin for button styles
 @mixin toolbar-button($bg: $primary, $color: white, $radius: 4px, $font-size: 16px, $font-weight: normal) {
@@ -50,7 +50,7 @@
       border: 2px solid transparent;
 
       &.active {
-        border-color: #00e0ff;
+        border-color: #{$info};
       }
 
       img {
@@ -65,7 +65,7 @@
     width: calc(100% - 125px);
 
     #annotation_controls {
-      background: #43515f;
+      background: #{$primary};
 
       button {
         @include toolbar-button;
