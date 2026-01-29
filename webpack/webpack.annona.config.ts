@@ -2,6 +2,8 @@ const Webpack = require('webpack');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const Path = require('path');
 const fileSync = require('fs');
+const sass = require('sass');
+
 
 module.exports = {
   mode: 'production',
@@ -16,7 +18,14 @@ module.exports = {
   devServer: {
     contentBase: '../dist/iiif/annona',
   },
+  performance: {
+    maxAssetSize: 512000,
+    maxEntrypointSize: 512000
+  },
   resolve: {
+    alias: {
+      '/assets': Path.resolve(__dirname, '..', 'src/assets')
+    },
     fallback: {
       url: false
     }
@@ -31,22 +40,44 @@ module.exports = {
           {
             loader: "sass-loader",
             options: {
-              sassOptions: (loaderContext) => {
-                const { rootContext } = loaderContext;
-                return {
-                  loadPaths: Path.resolve(rootContext, "src/themes/glam/styles"),
-                };
+              sourceMap: true,
+              implementation: sass,
+              api: 'modern',
+              sassOptions: {
+                quietDeps: true,
+                verbose: false,
+                includePaths: [
+                  Path.resolve(__dirname, '..', 'src/styles'),
+                  Path.resolve(__dirname, '..', 'src')
+                ],
+                // sass complains about deprecation warnings in
+                silenceDeprecations: [
+                  'legacy-js-api',
+                  'import',
+                  'global-builtin',
+                  'color-functions',
+                  'abs-percent',
+                  'mixed-decls',
+                ]
               },
             },
           },
         ],
       },
+      {
+        test: /\.(woff|woff2|eot|ttf|otf)$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'assets/fonts/[name][ext]'
+        }
+      }
     ],
   },
   plugins: [
     new CopyWebpackPlugin({
       patterns: [
         {from: './src/annona-viewer/annona.html', to: './index.html'},
+        {from: './src/assets/fonts', to: './assets/fonts'},
       ]
     })
   ]

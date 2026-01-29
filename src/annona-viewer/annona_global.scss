@@ -1,5 +1,11 @@
 @import '../../node_modules/bootstrap/scss/bootstrap.scss';
+@import '../styles/_variables.scss';
+@import '../styles/_mixins.scss';
+@import '../styles/_custom_variables.scss';
+// Theme specific imports
 @import '../../src/themes/glam/styles/_theme_sass_variable_overrides.scss';
+@import '../../src/themes/glam/styles/_theme_css_variable_overrides.scss';
+@import '../../src/themes/glam/styles/_global-styles.scss';
 
 // Mixin for button styles
 @mixin toolbar-button($bg: $primary, $color: white, $radius: 4px, $font-size: 16px, $font-weight: normal) {
