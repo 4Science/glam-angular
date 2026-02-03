@@ -1096,6 +1096,13 @@
   "artwork.page.titleprefix": "Artworks",
 
 
+  "story.listelement.badge": "Story",
+
+  "submission.sections.submit.progressbar.describe.story": "Story Description",
+
+  "submission.sections.submit.progressbar.describe.story_id": "Canvas IDs",
+
+
   "audiovideo.page.titleprefix": "Audio/Video",
 
   "audiovideo.listelement.badge": "Audio/Video",
