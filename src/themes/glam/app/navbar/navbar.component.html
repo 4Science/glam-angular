@@ -1,7 +1,7 @@
 <nav [ngClass]="{'open': (menuCollapsed | async) === false}" [@slideMobileNav]="isBrowser ? ((windowService.isXsOrSm() | async) === false ? 'default' : ((menuCollapsed | async) ? 'collapsed' : 'expanded')) : 'void'"
   class="navbar navbar-expand-md navbar-light p-0 navbar-container" role="navigation" [attr.aria-label]="'nav.main.description' | translate">
   <div class="navbar-inner-container container-md">
-    <div class="row">
+    <div class="row w-100">
       <div class="col-md-12">
         <div class="top-bar mb-3">
           <a [attr.aria-label]="'home.title' | translate" class="navbar-brand text-center" routerLink="/home">
