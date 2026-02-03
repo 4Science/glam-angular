@@ -13649,6 +13649,15 @@
   // "submission.sections.submit.progressbar.unpaywall": "Unpaywall",
   // TODO New key - Add a translation
   "submission.sections.submit.progressbar.unpaywall": "Unpaywall",
+  
+  //"submission.sections.submit.progressbar.describe.manuscript": "Manuscript basic information",
+  "submission.sections.submit.progressbar.describe.manuscript": "Informazioni di base del manoscritto",
+
+  //"submission.sections.submit.progressbar.describe.manuscript_relation": "Manuscript relation",
+  "submission.sections.submit.progressbar.describe.manuscript_relation": "Relazioni del manoscritto",
+
+  //"submission.sections.submit.progressbar.describe.manuscript_description": "Manuscript description",
+  "submission.sections.submit.progressbar.describe.manuscript_description": "Descrizione di dettaglio del manoscritto",
 
 
 
