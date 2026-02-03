@@ -11318,7 +11318,7 @@
   "layout.field.label.WebAnnotation.[dc.description.abstract]": "Abstract",
   "layout.field.label.WebAnnotation.[glam.annotation.type]": "Annotation Type",
   "layout.field.label.WebAnnotation.[glam.subject.annotation]": "Subject",
-  
+
   "layout.field.label.Manuscripts.dc.contributor.author": "Author",
   "layout.field.label.Manuscripts.dc.date.issued": "Date",
   "layout.field.label.Manuscripts.dc.date.start": "Start Date",
