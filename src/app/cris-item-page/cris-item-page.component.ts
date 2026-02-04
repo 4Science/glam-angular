@@ -18,12 +18,12 @@ import { AuthorizationDataService } from '../core/data/feature-authorization/aut
 import { FeatureID } from '../core/data/feature-authorization/feature-id';
 import { RemoteData } from '../core/data/remote-data';
 import { Item } from '../core/shared/item.model';
+import { getRemoteDataPayload } from '../core/shared/operators';
 import { CrisLayoutComponent } from '../cris-layout/cris-layout.component';
 import { ThemedItemAlertsComponent } from '../item-page/alerts/themed-item-alerts.component';
 import { AnnonaViewerComponent } from '../item-page/annona-viewer/annona-viewer.component';
 import { fadeInOut } from '../shared/animations/fade';
 import { ThemedLoadingComponent } from '../shared/loading/themed-loading.component';
-import { getRemoteDataPayload } from "../core/shared/operators";
 
 /**
  * This component is the entry point for the page that renders items.
@@ -71,8 +71,8 @@ export class CrisItemPageComponent implements OnInit {
 
     this.isStory$ = this.itemRD$.pipe(
       getRemoteDataPayload(),
-      map(item => item.entityType === 'Story')
-    )
+      map(item => item.entityType === 'Story'),
+    );
 
     this.isAdmin$ = this.authorizationService.isAuthorized(FeatureID.AdministratorOf);
   }

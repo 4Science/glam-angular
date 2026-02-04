@@ -6,7 +6,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   Inject,
-  Input, isDevMode,
+  Input,
+  isDevMode,
   OnInit,
   PLATFORM_ID,
 } from '@angular/core';
@@ -60,6 +61,6 @@ export class AnnonaViewerComponent implements OnInit {
   }
 
   getManifestUrl(): string{
-     return `${environment.rest.baseUrl}/api/storytelling/${this.object.id}/manifest`;
+    return `${environment.rest.baseUrl}/api/storytelling/${this.object.id}/manifest`;
   }
 }

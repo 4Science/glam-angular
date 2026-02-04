@@ -1,0 +1,22 @@
+<div class="add-to-story-wrapper" ngbDropdown>
+  <button ngbDropdownToggle class="add-btn">
+    <i class="icon-book"></i>
+    Aggiungi alla Storia
+  </button>
+
+  <div infiniteScroll
+       (scroll)="onScroll($event)"
+       ngbDropdownMenu
+       [infiniteScrollDistance]="5"
+       [infiniteScrollThrottle]="300"
+       [infiniteScrollUpDistance]="1.5"
+       [fromRoot]="true"
+       [scrollWindow]="false"
+       class="story-list">
+    @for (story of (stories$ | async); track story.uuid) {
+      <div class="py-2 border-bottom border-primary">
+        <span>{{ dsoNameService.getName(story) }}</span>
+      </div>
+    }
+  </div>
+</div>
