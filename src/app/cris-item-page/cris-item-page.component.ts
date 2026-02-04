@@ -23,6 +23,7 @@ import { ThemedItemAlertsComponent } from '../item-page/alerts/themed-item-alert
 import { AnnonaViewerComponent } from '../item-page/annona-viewer/annona-viewer.component';
 import { fadeInOut } from '../shared/animations/fade';
 import { ThemedLoadingComponent } from '../shared/loading/themed-loading.component';
+import { getRemoteDataPayload } from "../core/shared/operators";
 
 /**
  * This component is the entry point for the page that renders items.
@@ -53,6 +54,9 @@ export class CrisItemPageComponent implements OnInit {
 
   itemRD$: Observable<RemoteData<Item>>;
 
+  isStory$: Observable<boolean>;
+
+
   constructor(
     private authorizationService: AuthorizationDataService,
     private route: ActivatedRoute,
@@ -64,6 +68,11 @@ export class CrisItemPageComponent implements OnInit {
     this.itemRD$ = this.route.data.pipe(
       map((data) => data.dso as RemoteData<Item>),
     );
+
+    this.isStory$ = this.itemRD$.pipe(
+      getRemoteDataPayload(),
+      map(item => item.entityType === 'Story')
+    )
 
     this.isAdmin$ = this.authorizationService.isAuthorized(FeatureID.AdministratorOf);
   }

@@ -6,7 +6,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   Inject,
-  Input,
+  Input, isDevMode,
   OnInit,
   PLATFORM_ID,
 } from '@angular/core';
@@ -41,17 +41,25 @@ export class AnnonaViewerComponent implements OnInit {
    */
   iframeViewerUrl$: Observable<string>;
 
+  /**
+   * Whether the app is in prod mode
+   */
+  isProd: boolean;
+
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: any,
   ) {
-
+    this.isProd = !isDevMode();
   }
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)){
-      // TODO: implement logic to pass manifest URL to Annona viewer via search params of the iframe URL
-      this.iframeViewerUrl$ = of( `${environment.ui.nameSpace}${environment.ui.nameSpace.length > 1 ? '/' : ''}iiif/annona/index.html`);
+      this.iframeViewerUrl$ = of( `${environment.ui.nameSpace}${environment.ui.nameSpace.length > 1 ? '/' : ''}iiif/annona/index.html?manifest=${this.getManifestUrl()}`);
     }
+  }
+
+  getManifestUrl(): string{
+     return `${environment.rest.baseUrl}/api/storytelling/${this.object.id}/manifest`;
   }
 }
