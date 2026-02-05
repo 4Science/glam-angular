@@ -19,45 +19,45 @@ function changeManifestAndReloadViewer(manifest) {
   annonaContainer.appendChild(storyboard);
 }
 
-async function buildThumbnailSidebarFromRange(rangeManifest) {
+function goToCanvasIndex(index, originalManifest) {
+  const newManifest = JSON.parse(JSON.stringify(originalManifest));
+  const seq = newManifest.sequences[0];
+
+  const reordered = [
+    seq.canvases[index],
+    ...seq.canvases.filter((_, i) => i !== index)
+  ];
+
+  seq.canvases = reordered;
+
+  changeManifestAndReloadViewer(newManifest);
+}
+
+
+function buildThumbnailSidebarFromManifest(manifest) {
   const sidebar = document.querySelector('#thumbSidebar');
   sidebar.innerHTML = '';
 
-  const rangeCanvases = rangeManifest.canvases;
+  const canvases = manifest.sequences?.[0]?.canvases;
+  if (!canvases?.length) {
+    return
+  };
 
-  if (!rangeCanvases?.length) {
-    return;
-  }
-
-  const manifestUrls = [
-    ...new Set(rangeCanvases.map(c => c.within['@id']))
-  ];
-  const manifestMap = new Map();
-  await Promise.all(
-    manifestUrls.map(async url => {
-      const res = await fetch(url);
-      manifestMap.set(url, await res.json());
-    })
-  );
-
-  rangeCanvases.forEach((rangeCanvas, index) => {
-    const manifestUrl = rangeCanvas.within['@id'];
-    const manifest = manifestMap.get(manifestUrl);
-    if (!manifest) {
+  canvases.forEach((canvas, index) => {
+    const img = canvas.images?.[0]?.resource?.['@id'];
+    if (!img) {
       return
     };
-    let thumbUrl = manifest.thumbnail?.['@id'];
-    if (!thumbUrl) {
-      console.warn('No thumbnail for canvas:', canvasId);
-      return;
-    }
+
+    const label = canvas.label || `Page ${index + 1}`;
+
     const div = document.createElement('div');
     div.className = 'thumb';
     div.dataset.index = index;
-    div.innerHTML = `<img src="${thumbUrl}" title="${manifest.label}" alt="${manifest.label}"/>`;
+    div.innerHTML = `<img src="${img}" title="${label}" alt="${label}" />`;
 
     div.addEventListener('click', () => {
-      goToCanvasFromRangeIndex(index, rangeManifest);
+      goToCanvasIndex(index, manifest);
       setActiveThumb(index);
     });
 
@@ -65,12 +65,20 @@ async function buildThumbnailSidebarFromRange(rangeManifest) {
   });
 }
 
+
 function setActiveThumb(index) {
-  annonaActiveThumbIndex = index;
-  document.querySelectorAll('.thumb').forEach((el, i) => {
-    el.classList.toggle('active', i === index);
+  const thumbs = document.querySelectorAll('.thumb');
+  if (!thumbs.length) {
+    return
+  };
+
+  annonaActiveThumbIndex = Math.max(0, Math.min(index, thumbs.length - 1));
+
+  thumbs.forEach((el, i) => {
+    el.classList.toggle('active', i === annonaActiveThumbIndex);
   });
 }
+
 
 function goToCanvasFromRangeIndex(index, originalRange) {
   const newRange = JSON.parse(JSON.stringify(originalRange));
@@ -88,34 +96,33 @@ function goToCanvasFromRangeIndex(index, originalRange) {
   changeManifestAndReloadViewer(newRange);
 }
 
-function attachCanvasWatchers() {
-  const attachListeners = () => {
-    const next = document.querySelector('#nextPageButton');
-    const prev = document.querySelector('#previousPageButton');
+function attachCanvasWatchers(viewerNode) {
+  if (!viewerNode) {
+    return;
+  }
 
-    if (next && prev) {
-      next.addEventListener('click', () => {
-        annonaActiveThumbIndex += 1;
-        setActiveThumb(annonaActiveThumbIndex);
-      });
+  //Todo: fix listener
+  const attachListeners = (node) => {
+    const next = node.querySelector('#nextPageButton');
+    const prev = node.querySelector('#previousPageButton');
 
-      prev.addEventListener('click', () => {
-        annonaActiveThumbIndex -= 1;
-        setActiveThumb(annonaActiveThumbIndex);
-      });
-
-      console.log('Canvas watchers attached');
-      return true;
+    if (next) {
+      next.addEventListener('click', () => setActiveThumb(annonaActiveThumbIndex + 1));
     }
-    return false;
+
+    if (prev) {
+      prev.addEventListener('click', () => setActiveThumb(annonaActiveThumbIndex - 1));
+    }
+
+    return (prev || next) ? true : false;
   };
 
-  if (attachListeners()) {
+  if (attachListeners(viewerNode)) {
     return
   };
 
   const observer = new MutationObserver((mutations, obs) => {
-    if (attachListeners()) obs.disconnect();
+    if (attachListeners(viewerNode)) obs.disconnect();
   });
 
   observer.observe(viewerNode, { childList: true, subtree: true });
@@ -130,9 +137,8 @@ function waitForStoryboardViewer(callback) {
 
   const observer = new MutationObserver((mutations, obs) => {
     const el = document.querySelector('#storyboard_viewer');
-    console.log('looking          ....', el)
     if (el) {
-      obs.disconnect(); // stop observing
+      obs.disconnect();
       callback();
     }
   });
@@ -167,12 +173,12 @@ async function fetchManifestFromUrl(url) {
 
       const manifest = await fetchManifestFromUrl(manifestUrl);
 
-      await buildThumbnailSidebarFromRange(manifest);
-      setActiveThumb(annonaActiveThumbIndex);
+
+      buildThumbnailSidebarFromManifest(manifest);
+      setActiveThumb(0);
       changeManifestAndReloadViewer(manifest);
 
       waitForStoryboardViewer((viewerNode) => attachCanvasWatchers(viewerNode));
-
     } catch (err) {
       console.error('Error initializing Annona viewer:', err);
     }
