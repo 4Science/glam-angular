@@ -24,6 +24,7 @@ import { ThemedItemAlertsComponent } from '../item-page/alerts/themed-item-alert
 import { AnnonaViewerComponent } from '../item-page/annona-viewer/annona-viewer.component';
 import { fadeInOut } from '../shared/animations/fade';
 import { ThemedLoadingComponent } from '../shared/loading/themed-loading.component';
+import { VarDirective } from "../shared/utils/var.directive";
 
 /**
  * This component is the entry point for the page that renders items.
@@ -43,6 +44,7 @@ import { ThemedLoadingComponent } from '../shared/loading/themed-loading.compone
     TranslateModule,
     RouterOutlet,
     AnnonaViewerComponent,
+    VarDirective
   ],
 })
 export class CrisItemPageComponent implements OnInit {

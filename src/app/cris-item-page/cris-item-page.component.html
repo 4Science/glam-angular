@@ -1,12 +1,18 @@
-<ds-loading *ngIf="(itemRD$ | async)?.isLoading" message="{{'loading.item' | translate}}"></ds-loading>
-<ng-container *ngIf="((itemRD$ | async)?.hasSucceeded && !(itemRD$ | async)?.hasNoContent)">
-  <div class="container">
-    <ds-item-alerts [item]="(itemRD$ | async)?.payload"></ds-item-alerts>
-  </div>
-  <ds-cris-layout *ngIf="!((itemRD$ | async)?.payload?.isWithdrawn) || (isAdmin$|async)"
-                  [item]="(itemRD$ | async)?.payload"></ds-cris-layout>
-  <router-outlet></router-outlet>
+<ng-container *ngVar="itemRD$ | async as itemRD">
+  <ds-loading *ngIf="itemRD?.isLoading" message="{{'loading.item' | translate}}"></ds-loading>
+  <ng-container *ngIf="(itemRD?.hasSucceeded && !itemRD?.hasNoContent)">
+    <div class="container">
+      <ds-item-alerts [item]="itemRD?.payload"></ds-item-alerts>
+    </div>
+    <ds-cris-layout *ngIf="!(itemRD?.payload?.isWithdrawn) || (isAdmin$|async)"
+                    [item]="itemRD?.payload"></ds-cris-layout>
+    <router-outlet></router-outlet>
+  </ng-container>
+
+  @if (isStory$ | async) {
+    <ds-annona-viewer [item]="itemRD?.payload"></ds-annona-viewer>
+  }
 </ng-container>
 
 
-<ds-annona-viewer *ngIf="isStory$ | async"></ds-annona-viewer>
+

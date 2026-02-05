@@ -35,7 +35,7 @@ import { SafeUrlPipe } from '../../shared/utils/safe-url-pipe';
 })
 export class AnnonaViewerComponent implements OnInit {
 
-  @Input() object: Item;
+  @Input() item: Item;
 
   /**
    * The url for the iframe.
@@ -61,6 +61,6 @@ export class AnnonaViewerComponent implements OnInit {
   }
 
   getManifestUrl(): string{
-    return `${environment.rest.baseUrl}/api/storytelling/${this.object.id}/manifest`;
+    return `${environment.rest.baseUrl}/api/storytelling/${this.item.id}/manifest`;
   }
 }
