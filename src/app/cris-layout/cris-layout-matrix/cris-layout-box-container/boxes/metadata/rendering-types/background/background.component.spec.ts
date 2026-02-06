@@ -118,7 +118,7 @@ describe('BackgroundComponent ', () => {
     expect(element.style.backgroundImage).toBe('url("http://example.com/image.jpg")');
     expect(element.style.backgroundSize).toBe('cover');
     expect(element.style.backgroundRepeat).toBe('no-repeat');
-    expect(element.style.backgroundPositionY).toBe('0%');
+    expect(['0%', 'top']).toContain(element.style.backgroundPositionY);
     expect(element.style.minHeight).toBe('350px');
 
     document.body.removeChild(element);
