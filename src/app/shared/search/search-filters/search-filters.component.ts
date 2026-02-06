@@ -6,6 +6,7 @@ import {
   Inject,
   inject,
   Input,
+  NgZone,
   OnDestroy,
   OnInit,
   ViewChildren,
@@ -129,6 +130,7 @@ export class SearchFiltersComponent implements OnInit, AfterViewChecked, OnDestr
     protected router: Router,
     @Inject(SEARCH_CONFIG_SERVICE) protected searchConfigService: SearchConfigurationService,
     @Inject(APP_CONFIG) protected appConfig: AppConfig,
+    private zone: NgZone,
   ) {
     this.defaultFilterCount = this.appConfig.search.filterPlaceholdersCount ?? 5;
   }
@@ -232,8 +234,10 @@ export class SearchFiltersComponent implements OnInit, AfterViewChecked, OnDestr
         take(1),
       ).subscribe((results) => {
         if (results.totalFilters === results.currentComputed) {
-          this.allFiltersComputed = true;
-          this.availableFilters$.next(this.searchFilter?._results.some(element => element.nativeElement?.children[0]?.children.length > 0));
+          this.zone.onStable.pipe(take(1)).subscribe(() => {
+            this.allFiltersComputed = true;
+            this.availableFilters$.next(this.searchFilter?._results.some(element => element.nativeElement?.children[0]?.children.length > 0));
+          });
         }
       });
     }
