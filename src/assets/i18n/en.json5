@@ -1098,6 +1098,8 @@
 
   "story.listelement.badge": "Story",
 
+  "story.page.titleprefix": "Story:",
+
   "submission.sections.submit.progressbar.describe.story": "Story Description",
 
   "submission.sections.submit.progressbar.describe.story_id": "Canvas IDs",
