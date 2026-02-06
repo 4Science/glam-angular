@@ -1033,11 +1033,11 @@ export class DefaultAppConfig implements AppConfig {
   };
 
   metaTags: MetaTagsConfig = {
-    defaultLogo: '/assets/images/dspace-cris-logo-hd.png',
-    defaultDescription: 'DSpace-CRIS is a comprehensive, free and open-source Research Information Management System (CRIS/RIMS).\n' +
+    defaultLogo: '/assets/images/dspace-glam-logo-hd.png',
+    defaultDescription: 'DSpace-GLAM is a comprehensive, free and open-source System for managing Cultural Heritage.\n' +
       'It is based on DSpace, providing broader functionality and an expanded data model, relying on its large community.\n' +
       'It is compliant with and supports key international standards, facilitating interoperability and data transfer.\n' +
-      'DSpace-CRIS enables secure, integrated and interoperable research information and data management – in a single solution.',
+      'DSpace-GLAM enables secure, integrated and interoperable research information and data management – in a single solution.',
   };
 
   // Configuration for the metadata link view popover
