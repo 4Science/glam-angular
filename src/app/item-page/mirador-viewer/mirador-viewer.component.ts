@@ -55,6 +55,9 @@ import {
 import { SafeUrlPipe } from '../../shared/utils/safe-url-pipe';
 import { VarDirective } from '../../shared/utils/var.directive';
 import { MiradorViewerService } from './mirador-viewer.service';
+import { AddToStoryButtonComponent } from "./add-to-story-button/add-to-story-button.component";
+import { AuthorizationDataService } from "../../core/data/feature-authorization/authorization-data.service";
+import { FeatureID } from "../../core/data/feature-authorization/feature-id";
 
 const IFRAME_UPDATE_URL_MESSAGE = 'update-url';
 
@@ -76,6 +79,7 @@ interface IFrameMessageData {
     NgIf,
     SafeUrlPipe,
     VarDirective,
+    AddToStoryButtonComponent,
   ],
   standalone: true,
 })
@@ -123,6 +127,8 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
    */
   notMobile = false;
 
+  isAdmin$: Observable<boolean>;
+
   viewerMessage = 'Sorry, the Mirador viewer is not currently available in development mode.';
 
   private downloadConfigKey: string;
@@ -142,6 +148,7 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
     private restService: DspaceRestService,
     private route: ActivatedRoute,
     private router: Router,
+    private authorizationService: AuthorizationDataService,
     @Inject(APP_CONFIG) private appConfig: AppConfig,
     @Inject(PLATFORM_ID) private platformId: any,
     @Inject(NativeWindowService) protected _window: NativeWindowRef,
@@ -201,6 +208,7 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
      * Initializes the iframe url observable.
      */
     if (isPlatformBrowser(this.platformId)) {
+      this.isAdmin$ = this.authorizationService.isAuthorized(FeatureID.AdministratorOf);
       this._window.nativeWindow.addEventListener('message', this.iframeMessageListener);
 
       this.downloadConfigKey = this.appConfig.mirador.downloadMetadataConfig;

@@ -174,8 +174,8 @@ async function fetchManifestFromUrl(url) {
       const manifest = await fetchManifestFromUrl(manifestUrl);
 
 
-      buildThumbnailSidebarFromManifest(manifest);
-      setActiveThumb(0);
+/*      buildThumbnailSidebarFromManifest(manifest);
+      setActiveThumb(0)*/;
       changeManifestAndReloadViewer(manifest);
 
       waitForStoryboardViewer((viewerNode) => attachCanvasWatchers(viewerNode));

@@ -1,5 +1,5 @@
 <div class="add-to-story-wrapper" ngbDropdown>
-  <button ngbDropdownToggle class="add-btn">
+  <button ngbDropdownToggle class="btn btn-primary">
     <i class="icon-book"></i>
     Aggiungi alla Storia
   </button>
@@ -14,9 +14,10 @@
        [scrollWindow]="false"
        class="story-list">
     @for (story of (stories$ | async); track story.uuid) {
-      <div class="py-2 border-bottom border-primary">
-        <span>{{ dsoNameService.getName(story) }}</span>
-      </div>
+      <button class="btn w-100"
+              (click)="addCanvasToStory(story)">
+        {{ dsoNameService.getName(story) }}
+      </button>
     }
   </div>
 </div>

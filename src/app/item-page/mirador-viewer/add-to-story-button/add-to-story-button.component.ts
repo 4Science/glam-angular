@@ -3,13 +3,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  Input,
   OnInit,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, switchMap } from 'rxjs';
 import {
   map,
   take,
@@ -27,6 +28,19 @@ import {
 import { DsSelectComponent } from '../../../shared/ds-select/ds-select.component';
 import { PaginationComponentOptions } from '../../../shared/pagination/pagination-component-options.model';
 import { PaginatedSearchOptions } from '../../../shared/search/models/paginated-search-options.model';
+import { ItemTemplateDataService } from "../../../core/data/item-template-data.service";
+import { RouteService } from "../../../core/services/route.service";
+import {
+  MetadataPatchOperationService
+} from "../../../core/data/object-updates/patch-operation-service/metadata-patch-operation.service";
+import {
+  MetadataPatchAddOperation
+} from "../../../core/data/object-updates/patch-operation-service/operations/metadata/metadata-patch-add-operation.model";
+import { Metadata } from "../../../core/shared/metadata.utils";
+import { MetadataValue } from "../../../core/shared/metadata.models";
+import { ItemDataService } from "../../../core/data/item-data.service";
+import { ActivatedRoute } from "@angular/router";
+import { Item } from "../../../core/shared/item.model";
 
 @Component({
   selector: 'ds-add-to-story-button',
@@ -54,9 +68,13 @@ export class AddToStoryButtonComponent implements OnInit{
 
   private _isLastPage = false;
 
-  private readonly discoveryConfig = 'storytellingConfig';
+  private readonly discoveryConfig = 'stories';
   protected readonly searchManager = inject(SearchManager);
   protected readonly dsoNameService = inject(DSONameService);
+  protected readonly itemDataService = inject(ItemDataService);
+  protected readonly activatedRoute = inject(ActivatedRoute);
+
+  @Input() object: DSpaceObject;
 
 
   ngOnInit() {
@@ -103,5 +121,24 @@ export class AddToStoryButtonComponent implements OnInit{
         this.loadStories();
       }
     }
+  }
+
+  addCanvasToStory(story: DSpaceObject) {
+    this.activatedRoute.queryParams.pipe(
+      switchMap((params) => {
+        const canvasId = params['canvasId'];
+        console.log('caaa', canvasId)
+        const canvasMetadata = Object.assign(new MetadataValue(), {
+          value: this.dsoNameService.getName(this.object),
+          authority: canvasId
+        })
+        const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation('iiif.canvas.id', canvasMetadata))
+        return this.itemDataService.patch(story as Item, [patchOperation.toOperation()])
+      }),
+      take(1),
+      getFirstCompletedRemoteData(),
+    ).subscribe((rd) => {
+      console.log('rd', rd);
+    })
   }
 }

@@ -61,6 +61,6 @@ export class AnnonaViewerComponent implements OnInit {
   }
 
   getManifestUrl(): string{
-    return `${environment.rest.baseUrl}/api/storytelling/${this.item.id}/manifest`;
+    return `${environment.rest.baseUrl}/iiif/${this.item.id}/manifest`;
   }
 }

@@ -1,6 +1,18 @@
+@if (isAdmin$ | async) {
+  <div class="d-flex w-100 justify-content-start">
+    <ds-add-to-story-button [object]="object"></ds-add-to-story-button>
+  </div>
+}
+
 <p class="full-text-op">{{'iiifviewer.fullscreen.notice' | translate}}</p>
-<p *ngIf="!isViewerAvailable" id="viewer-message">{{viewerMessage}}</p>
-<ng-container *ngVar="(iframeViewerUrl | async) as iframeUrl">
-  <iframe title="Mirador Viewer" allowtransparency="true" *ngIf="isViewerAvailable && iframeUrl" [src]="(iframeUrl) | dsSafeUrl" id="mirador-viewer"></iframe>
-</ng-container>
+@if (isViewerAvailable) {
+  <ng-container *ngVar="(iframeViewerUrl | async) as iframeUrl">
+    @if (iframeUrl) {
+      <iframe title="Mirador Viewer" allowtransparency="true" [src]="(iframeUrl) | dsSafeUrl" id="mirador-viewer"></iframe>
+    }
+  </ng-container>
+} @else {
+  <p id="viewer-message">{{viewerMessage}}</p>
+}
+
 
