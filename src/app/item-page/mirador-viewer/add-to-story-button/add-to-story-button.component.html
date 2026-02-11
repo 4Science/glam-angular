@@ -14,10 +14,14 @@
        [scrollWindow]="false"
        class="story-list">
     @for (story of (stories$ | async); track story.uuid) {
-      <button class="btn w-100"
+      <button class="btn btn-outline-secondary rounded-0 w-100"
+              [dsBtnDisabled]="isLoading || isAddingCanvas"
               (click)="addCanvasToStory(story)">
         {{ dsoNameService.getName(story) }}
       </button>
+    }
+    @if (isLoading) {
+      <p class="w-100 text-center">{{'form.loading' | translate}}</p>
     }
   </div>
 </div>

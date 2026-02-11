@@ -2285,6 +2285,8 @@
 
   "context-menu.actions.audit-item.btn": "Audit",
 
+  "context-menu.actions.annotate-story.btn": "Annotate Story",
+
   "context-menu.actions.bulk-import.btn": "Import into collection",
 
   "context-menu.actions.claim.btn": "Claim this profile",
@@ -4938,6 +4940,10 @@
   "journalvolume.page.volume": "Volume",
 
   "journalvolume.search.results.head": "Journal Volume Search Results",
+
+  "iiid.canvas.add.to.story.success": "Canvas succesfully added to te story \"{{storyName}}\"",
+
+  "iiid.canvas.add.to.story.error": "Something went wrong while adding the canvas to the story. Please try again later.",
 
   "iiifsearchable.listelement.badge": "Document Media",
 

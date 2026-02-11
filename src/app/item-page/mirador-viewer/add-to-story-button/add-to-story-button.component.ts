@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
+  ChangeDetectionStrategy, ChangeDetectorRef,
   Component,
   inject,
   Input,
@@ -8,10 +8,11 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { BehaviorSubject, switchMap } from 'rxjs';
+import { BehaviorSubject, of, switchMap } from 'rxjs';
 import {
+  catchError,
   map,
   take,
   tap,
@@ -41,6 +42,8 @@ import { MetadataValue } from "../../../core/shared/metadata.models";
 import { ItemDataService } from "../../../core/data/item-data.service";
 import { ActivatedRoute } from "@angular/router";
 import { Item } from "../../../core/shared/item.model";
+import { NotificationsService } from "../../../shared/notifications/notifications.service";
+import { BtnDisabledDirective } from "../../../shared/btn-disabled.directive";
 
 @Component({
   selector: 'ds-add-to-story-button',
@@ -54,6 +57,7 @@ import { Item } from "../../../core/shared/item.model";
     InfiniteScrollModule,
     TranslateModule,
     AsyncPipe,
+    BtnDisabledDirective,
   ],
   standalone: true,
 })
@@ -65,6 +69,7 @@ export class AddToStoryButtonComponent implements OnInit{
   pageOptions: PaginationComponentOptions;
   isSelectionOpen = false;
   isLoading = false;
+  isAddingCanvas = false;
 
   private _isLastPage = false;
 
@@ -73,6 +78,9 @@ export class AddToStoryButtonComponent implements OnInit{
   protected readonly dsoNameService = inject(DSONameService);
   protected readonly itemDataService = inject(ItemDataService);
   protected readonly activatedRoute = inject(ActivatedRoute);
+  protected readonly notificationService = inject(NotificationsService);
+  protected readonly translateService = inject(TranslateService);
+  protected readonly changeDetectorRef = inject(ChangeDetectorRef);
 
   @Input() object: DSpaceObject;
 
@@ -124,10 +132,10 @@ export class AddToStoryButtonComponent implements OnInit{
   }
 
   addCanvasToStory(story: DSpaceObject) {
+    this.isAddingCanvas = true;
     this.activatedRoute.queryParams.pipe(
       switchMap((params) => {
         const canvasId = params['canvasId'];
-        console.log('caaa', canvasId)
         const canvasMetadata = Object.assign(new MetadataValue(), {
           value: this.dsoNameService.getName(this.object),
           authority: canvasId
@@ -135,10 +143,23 @@ export class AddToStoryButtonComponent implements OnInit{
         const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation('iiif.canvas.id', canvasMetadata))
         return this.itemDataService.patch(story as Item, [patchOperation.toOperation()])
       }),
-      take(1),
       getFirstCompletedRemoteData(),
+      take(1),
     ).subscribe((rd) => {
-      console.log('rd', rd);
+      if (rd.hasSucceeded) {
+        this.notificationService.success(
+          null,
+          this.translateService.get('iiid.canvas.add.to.story.success', {storyName: this.dsoNameService.getName(story)})
+        );
+
+      } else {
+        this.notificationService.error(
+          null,
+          this.translateService.get('iiid.canvas.add.to.story.error')
+        );
+      }
+      this.isAddingCanvas = false;
+      this.changeDetectorRef.detectChanges();
     })
   }
 }
