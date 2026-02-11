@@ -1,18 +1,25 @@
 import { AsyncPipe } from '@angular/common';
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   inject,
   Input,
   OnInit,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { BehaviorSubject, of, switchMap } from 'rxjs';
 import {
-  catchError,
+  TranslateModule,
+  TranslateService,
+} from '@ngx-translate/core';
+import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import {
+  BehaviorSubject,
+  switchMap,
+} from 'rxjs';
+import {
   map,
   take,
   tap,
@@ -21,29 +28,20 @@ import { DSpaceObject } from 'src/app/core/shared/dspace-object.model';
 
 import { DSONameService } from '../../../core/breadcrumbs/dso-name.service';
 import { SearchManager } from '../../../core/browse/search-manager';
+import { ItemDataService } from '../../../core/data/item-data.service';
+import { MetadataPatchAddOperation } from '../../../core/data/object-updates/patch-operation-service/operations/metadata/metadata-patch-add-operation.model';
+import { Item } from '../../../core/shared/item.model';
+import { MetadataValue } from '../../../core/shared/metadata.models';
 import {
   getFirstCompletedRemoteData,
   getPaginatedListPayload,
   getRemoteDataPayload,
 } from '../../../core/shared/operators';
+import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 import { DsSelectComponent } from '../../../shared/ds-select/ds-select.component';
+import { NotificationsService } from '../../../shared/notifications/notifications.service';
 import { PaginationComponentOptions } from '../../../shared/pagination/pagination-component-options.model';
 import { PaginatedSearchOptions } from '../../../shared/search/models/paginated-search-options.model';
-import { ItemTemplateDataService } from "../../../core/data/item-template-data.service";
-import { RouteService } from "../../../core/services/route.service";
-import {
-  MetadataPatchOperationService
-} from "../../../core/data/object-updates/patch-operation-service/metadata-patch-operation.service";
-import {
-  MetadataPatchAddOperation
-} from "../../../core/data/object-updates/patch-operation-service/operations/metadata/metadata-patch-add-operation.model";
-import { Metadata } from "../../../core/shared/metadata.utils";
-import { MetadataValue } from "../../../core/shared/metadata.models";
-import { ItemDataService } from "../../../core/data/item-data.service";
-import { ActivatedRoute } from "@angular/router";
-import { Item } from "../../../core/shared/item.model";
-import { NotificationsService } from "../../../shared/notifications/notifications.service";
-import { BtnDisabledDirective } from "../../../shared/btn-disabled.directive";
 
 @Component({
   selector: 'ds-add-to-story-button',
@@ -135,13 +133,13 @@ export class AddToStoryButtonComponent implements OnInit{
     this.isAddingCanvas = true;
     this.activatedRoute.queryParams.pipe(
       switchMap((params) => {
-        const canvasId = params['canvasId'];
+        const canvasId = params.canvasId;
         const canvasMetadata = Object.assign(new MetadataValue(), {
           value: this.dsoNameService.getName(this.object),
-          authority: canvasId
-        })
-        const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation('iiif.canvas.id', canvasMetadata))
-        return this.itemDataService.patch(story as Item, [patchOperation.toOperation()])
+          authority: canvasId,
+        });
+        const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation('iiif.canvas.id', canvasMetadata));
+        return this.itemDataService.patch(story as Item, [patchOperation.toOperation()]);
       }),
       getFirstCompletedRemoteData(),
       take(1),
@@ -149,17 +147,17 @@ export class AddToStoryButtonComponent implements OnInit{
       if (rd.hasSucceeded) {
         this.notificationService.success(
           null,
-          this.translateService.get('iiid.canvas.add.to.story.success', {storyName: this.dsoNameService.getName(story)})
+          this.translateService.get('iiid.canvas.add.to.story.success', { storyName: this.dsoNameService.getName(story) }),
         );
 
       } else {
         this.notificationService.error(
           null,
-          this.translateService.get('iiid.canvas.add.to.story.error')
+          this.translateService.get('iiid.canvas.add.to.story.error'),
         );
       }
       this.isAddingCanvas = false;
       this.changeDetectorRef.detectChanges();
-    })
+    });
   }
 }

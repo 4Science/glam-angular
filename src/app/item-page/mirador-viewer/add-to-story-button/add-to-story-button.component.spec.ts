@@ -1,0 +1,162 @@
+import {
+  ComponentFixture,
+  TestBed,
+} from '@angular/core/testing';
+import { ActivatedRoute } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+import { of } from 'rxjs';
+
+import { DSONameService } from '../../../core/breadcrumbs/dso-name.service';
+import { SearchManager } from '../../../core/browse/search-manager';
+import { ItemDataService } from '../../../core/data/item-data.service';
+import { NotificationsService } from '../../../shared/notifications/notifications.service';
+import {
+  createFailedRemoteDataObject$,
+  createSuccessfulRemoteDataObject$,
+} from '../../../shared/remote-data.utils';
+import { AddToStoryButtonComponent } from './add-to-story-button.component';
+
+describe('AddToStoryButtonComponent', () => {
+  let component: AddToStoryButtonComponent;
+  let fixture: ComponentFixture<AddToStoryButtonComponent>;
+
+  let searchManagerSpy: jasmine.SpyObj<SearchManager>;
+  let dsoNameServiceSpy: jasmine.SpyObj<DSONameService>;
+  let itemDataServiceSpy: jasmine.SpyObj<ItemDataService>;
+  let notificationsSpy: jasmine.SpyObj<NotificationsService>;
+
+  const mockStory = {
+    uuid: 'story-1',
+  } as any;
+
+  const mockObject = {
+    uuid: 'canvas-1',
+  } as any;
+
+  const mockSearchResponse = {
+    pageInfo: {
+      currentPage: 1,
+      totalPages: 2,
+    },
+  };
+
+  const mockRemoteData = {
+    hasSucceeded: true,
+    payload: {
+      page: mockSearchResponse,
+    },
+  };
+
+  beforeEach(async () => {
+    searchManagerSpy = jasmine.createSpyObj('SearchManager', ['search']);
+    dsoNameServiceSpy = jasmine.createSpyObj('DSONameService', ['getName']);
+    itemDataServiceSpy = jasmine.createSpyObj('ItemDataService', ['patch']);
+    notificationsSpy = jasmine.createSpyObj('NotificationsService', ['success', 'error']);
+
+    searchManagerSpy.search.and.returnValue(of({} as any));
+
+    await TestBed.configureTestingModule({
+      imports: [
+        AddToStoryButtonComponent,
+        TranslateModule.forRoot({}),
+      ],
+      providers: [
+        { provide: SearchManager, useValue: searchManagerSpy },
+        { provide: DSONameService, useValue: dsoNameServiceSpy },
+        { provide: ItemDataService, useValue: itemDataServiceSpy },
+        { provide: NotificationsService, useValue: notificationsSpy },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            queryParams: of({ canvasId: 'canvas-123' }),
+          },
+        },
+      ],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(AddToStoryButtonComponent);
+    component = fixture.componentInstance;
+    component.object = mockObject;
+
+    dsoNameServiceSpy.getName.and.returnValue('Test Name');
+
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should load stories on init', () => {
+    searchManagerSpy.search.and.returnValue(of({
+      ...mockRemoteData,
+      payload: {
+        ...mockRemoteData.payload,
+        page: mockSearchResponse,
+      },
+    } as any));
+
+    component.ngOnInit();
+
+    expect(searchManagerSpy.search).toHaveBeenCalled();
+  });
+
+  it('should NOT load if already loading', () => {
+    component.isLoading = true;
+    fixture.detectChanges();
+    searchManagerSpy.search.calls.reset();
+
+    component.loadStories();
+
+    expect(searchManagerSpy.search).not.toHaveBeenCalled();
+  });
+
+  it('should increment page on scroll bottom', () => {
+    spyOn(component, 'loadStories');
+
+    component.isLoading = false;
+    (component as any)._isLastPage = false;
+    fixture.detectChanges();
+
+
+    const event = {
+      target: {
+        scrollTop: 100,
+        clientHeight: 100,
+        scrollHeight: 200,
+      },
+    };
+
+    component.onScroll(event);
+
+    expect(component.pageOptions.currentPage).toBe(2);
+    expect(component.loadStories).toHaveBeenCalled();
+  });
+
+  it('should add canvas successfully', () => {
+    itemDataServiceSpy.patch.and.returnValue(createSuccessfulRemoteDataObject$(mockStory));
+    fixture.detectChanges();
+
+    component.addCanvasToStory(mockStory);
+
+    expect(itemDataServiceSpy.patch).toHaveBeenCalled();
+    expect(notificationsSpy.success).toHaveBeenCalled();
+  });
+
+  it('should handle patch failure', () => {
+    itemDataServiceSpy.patch.and.returnValue(createFailedRemoteDataObject$('error'));
+    fixture.detectChanges();
+
+    component.addCanvasToStory(mockStory);
+
+    expect(notificationsSpy.error).toHaveBeenCalled();
+  });
+
+  it('should toggle selection', () => {
+    component.isSelectionOpen = false;
+
+    component.toggleSelection();
+
+    expect(component.isSelectionOpen).toBeTrue();
+  });
+});

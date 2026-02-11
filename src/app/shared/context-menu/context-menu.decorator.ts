@@ -1,5 +1,6 @@
 import { DSpaceObjectType } from '../../core/shared/dspace-object-type.model';
 import { GenericConstructor } from '../../core/shared/generic-constructor';
+import { AnnotateStoryMenuComponent } from './annotate-story/annotate-story-menu.component';
 import { AuditItemMenuComponent } from './audit-item/audit-item-menu.component';
 import { BulkImportMenuComponent } from './bulk-import/bulk-import-menu.component';
 import { ClaimItemMenuComponent } from './claim-item/claim-item-menu.component';
@@ -15,7 +16,6 @@ import { OrcidViewPageMenuComponent } from './orcid-view-page/orcid-view-page-me
 import { RequestCorrectionMenuComponent } from './request-correction/request-correction-menu.component';
 import { StatisticsMenuComponent } from './statistics/statistics-menu.component';
 import { SubscriptionMenuComponent } from './subscription/subscription-menu.component';
-import { AnnotateStoryMenuComponent } from "./annotate-story/annotate-story-menu.component";
 
 export interface ContextMenuEntryRenderOptions {
   componentRef: GenericConstructor<ContextMenuEntryComponent>;

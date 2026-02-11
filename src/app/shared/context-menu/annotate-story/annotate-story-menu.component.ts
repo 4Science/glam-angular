@@ -15,13 +15,13 @@ import {
 } from 'rxjs';
 import { take } from 'rxjs/operators';
 
+import { getDSORoute } from '../../../app-routing-paths';
 import { AuthorizationDataService } from '../../../core/data/feature-authorization/authorization-data.service';
 import { FeatureID } from '../../../core/data/feature-authorization/feature-id';
 import { DSpaceObject } from '../../../core/shared/dspace-object.model';
 import { DSpaceObjectType } from '../../../core/shared/dspace-object-type.model';
 import { ContextMenuEntryComponent } from '../context-menu-entry.component';
 import { ContextMenuEntryType } from '../context-menu-entry-type';
-import { getDSORoute } from "../../../app-routing-paths";
 
 /**
  * This component renders a context menu option that provides to export an item.
@@ -53,7 +53,7 @@ export class AnnotateStoryMenuComponent extends ContextMenuEntryComponent implem
 
   ngOnInit(): void {
     if (this.injectedContextMenuObject.firstMetadataValue('dspace.entity.type') !== 'Story') {
-      return
+      return;
     }
     combineLatest(
       [
@@ -65,7 +65,7 @@ export class AnnotateStoryMenuComponent extends ContextMenuEntryComponent implem
       take(1),
     ).subscribe(([isAdmin, isCollectionAdmin, isCommunityAdmin]) => {
       this.isAuthorized$.next(isAdmin || isCommunityAdmin || isCollectionAdmin);
-      this.miradorRoute = getDSORoute(this.injectedContextMenuObject) + '/viewer/iiif'
+      this.miradorRoute = getDSORoute(this.injectedContextMenuObject) + '/viewer/iiif';
     });
 
   }

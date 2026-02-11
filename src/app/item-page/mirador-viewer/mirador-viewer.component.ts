@@ -41,6 +41,8 @@ import { environment } from '../../../environments/environment';
 import { BitstreamDataService } from '../../core/data/bitstream-data.service';
 import { BundleDataService } from '../../core/data/bundle-data.service';
 import { ConfigurationDataService } from '../../core/data/configuration-data.service';
+import { AuthorizationDataService } from '../../core/data/feature-authorization/authorization-data.service';
+import { FeatureID } from '../../core/data/feature-authorization/feature-id';
 import { DspaceRestService } from '../../core/dspace-rest/dspace-rest.service';
 import {
   NativeWindowRef,
@@ -54,10 +56,8 @@ import {
 } from '../../shared/host-window.service';
 import { SafeUrlPipe } from '../../shared/utils/safe-url-pipe';
 import { VarDirective } from '../../shared/utils/var.directive';
+import { AddToStoryButtonComponent } from './add-to-story-button/add-to-story-button.component';
 import { MiradorViewerService } from './mirador-viewer.service';
-import { AddToStoryButtonComponent } from "./add-to-story-button/add-to-story-button.component";
-import { AuthorizationDataService } from "../../core/data/feature-authorization/authorization-data.service";
-import { FeatureID } from "../../core/data/feature-authorization/feature-id";
 
 const IFRAME_UPDATE_URL_MESSAGE = 'update-url';
 

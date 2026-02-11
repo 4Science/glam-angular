@@ -71,6 +71,7 @@ definitions:
           - yarn install --frozen-lockfile
           - yarn run build:prod:ci
           - yarn run build:mirador
+          - yarn run build:annona
         artifacts:
           - node_modules/**
           - dist/**
