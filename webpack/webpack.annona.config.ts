@@ -76,9 +76,9 @@ module.exports = {
   plugins: [
     new CopyWebpackPlugin({
       patterns: [
-        {from: './src/annona-viewer/annona.html', to: './index.html'},
-        {from: './src/annona-viewer/annona.css', to: './annona.css'},
-        {from: './src/assets/fonts', to: './assets/fonts'},
+        { from: Path.resolve(__dirname, '..', 'src/annona-viewer/annona.html'), to: './index.html' },
+        { from: Path.resolve(__dirname, '..', 'src/annona-viewer/annona.css'), to: './annona.css' },
+        { from: Path.resolve(__dirname, '..', 'src/assets/fonts'), to: './assets/fonts' },
       ]
     })
   ]
