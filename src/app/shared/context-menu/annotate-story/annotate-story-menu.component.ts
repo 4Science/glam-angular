@@ -52,7 +52,7 @@ export class AnnotateStoryMenuComponent extends ContextMenuEntryComponent implem
   }
 
   ngOnInit(): void {
-    if (this.injectedContextMenuObject.firstMetadataValue('dspace.entity.type') !== 'Story') {
+    if (this.contextMenuObject.firstMetadataValue('dspace.entity.type') !== 'Story') {
       return;
     }
     combineLatest(
@@ -65,7 +65,7 @@ export class AnnotateStoryMenuComponent extends ContextMenuEntryComponent implem
       take(1),
     ).subscribe(([isAdmin, isCollectionAdmin, isCommunityAdmin]) => {
       this.isAuthorized$.next(isAdmin || isCommunityAdmin || isCollectionAdmin);
-      this.miradorRoute = getDSORoute(this.injectedContextMenuObject) + '/viewer/iiif';
+      this.miradorRoute = getDSORoute(this.contextMenuObject) + '/viewer/iiif';
     });
 
   }

@@ -22,6 +22,7 @@ import { environment } from '../../../environments/environment';
 import { BitstreamDataService } from '../../core/data/bitstream-data.service';
 import { BundleDataService } from '../../core/data/bundle-data.service';
 import { ConfigurationDataService } from '../../core/data/configuration-data.service';
+import { AuthorizationDataService } from '../../core/data/feature-authorization/authorization-data.service';
 import { DspaceRestService } from '../../core/dspace-rest/dspace-rest.service';
 import {
   NativeWindowRef,
@@ -38,6 +39,7 @@ import { HostWindowService } from '../../shared/host-window.service';
 import { MockActivatedRoute } from '../../shared/mocks/active-router.mock';
 import { TranslateLoaderMock } from '../../shared/mocks/translate-loader.mock';
 import { createSuccessfulRemoteDataObject$ } from '../../shared/remote-data.utils';
+import { AuthorizationDataServiceStub } from '../../shared/testing/authorization-service.stub';
 import { RouterStub } from '../../shared/testing/router.stub';
 import { createPaginatedList } from '../../shared/testing/utils.test';
 import { SafeUrlPipe } from '../../shared/utils/safe-url-pipe';
@@ -107,6 +109,7 @@ describe('MiradorViewerComponent with search', () => {
         { provide: ActivatedRoute, useValue: new MockActivatedRoute() },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: APP_CONFIG, useValue: environment },
+        { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(MiradorViewerComponent, {
@@ -183,6 +186,7 @@ describe('MiradorViewerComponent with multiple images', () => {
         { provide: ActivatedRoute, useValue: new MockActivatedRoute() },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: APP_CONFIG, useValue: environment },
+        { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(MiradorViewerComponent, {
@@ -256,6 +260,7 @@ describe('MiradorViewerComponent with a single image', () => {
         { provide: ActivatedRoute, useValue: new MockActivatedRoute() },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: APP_CONFIG, useValue: environment },
+        { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(MiradorViewerComponent, {
@@ -322,6 +327,7 @@ describe('MiradorViewerComponent on browser in prod mode', () => {
         { provide: PLATFORM_ID, useValue: 'browser' },
         { provide: ConfigurationDataService, useValue: configurationDataService },
         { provide: APP_CONFIG, useValue: environment },
+        { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).overrideComponent(MiradorViewerComponent, {
@@ -388,6 +394,7 @@ describe('MiradorViewerComponent in development mode', () => {
           { provide: Router, useClass: RouterStub },
           { provide: ActivatedRoute, useValue: new MockActivatedRoute() },
           { provide: ConfigurationDataService, useValue: configurationDataService },
+          { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
           { provide: APP_CONFIG, useValue: environment },
         ],
       },
@@ -457,6 +464,7 @@ describe('MiradorViewerComponent download plugin config', () => {
           { provide: ActivatedRoute, useValue: new MockActivatedRoute() },
           { provide: ConfigurationDataService, useValue: configurationDataService },
           { provide: APP_CONFIG, useValue: environment },
+          { provide: AuthorizationDataService, useClass: AuthorizationDataServiceStub },
         ],
       },
     }).compileComponents();
