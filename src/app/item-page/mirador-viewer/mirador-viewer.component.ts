@@ -129,6 +129,8 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
 
   isAdmin$: Observable<boolean>;
 
+  isStory: boolean;
+
   viewerMessage = 'Sorry, the Mirador viewer is not currently available in development mode.';
 
   private downloadConfigKey: string;
@@ -208,6 +210,7 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
      * Initializes the iframe url observable.
      */
     if (isPlatformBrowser(this.platformId)) {
+      this.isStory = this.object.entityType === 'Story';
       this.isAdmin$ = this.authorizationService.isAuthorized(FeatureID.AdministratorOf);
       this._window.nativeWindow.addEventListener('message', this.iframeMessageListener);
 

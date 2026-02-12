@@ -1,4 +1,4 @@
-@if (isAdmin$ | async) {
+@if ((isAdmin$ | async) && !isStory) {
   <div class="d-flex w-100 justify-content-start">
     <ds-add-to-story-button [object]="object"></ds-add-to-story-button>
   </div>
