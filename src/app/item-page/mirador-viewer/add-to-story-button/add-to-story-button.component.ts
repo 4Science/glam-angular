@@ -17,6 +17,7 @@ import {
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
+  of,
   switchMap,
 } from 'rxjs';
 import {
@@ -61,17 +62,67 @@ import { PaginatedSearchOptions } from '../../../shared/search/models/paginated-
 })
 export class AddToStoryButtonComponent implements OnInit{
 
+  /**
+   * Variable to store all stories already loaded in the dropdown
+   */
   stories: DSpaceObject[] = [];
+
+  /**
+   * Subject to notify newly loaded stories
+   */
   stories$: BehaviorSubject<DSpaceObject[]> = new BehaviorSubject([]);
+
+  /**
+   * Options for search request
+   */
   paginatedSearchOptions: PaginatedSearchOptions;
+
+  /**
+   * Options for request pagination
+   */
   pageOptions: PaginationComponentOptions;
+
+
+  /**
+   * Whether the dropdown is open
+   */
   isSelectionOpen = false;
+
+  /**
+   * Whether the options are loading
+   */
   isLoading = false;
+
+  /**
+   * Whether the canvas is currently being added to a story
+   */
   isAddingCanvas = false;
 
-  private _isLastPage = false;
+  /**
+   * Flag to see if we loaded the last page
+   * @private
+   */
+  private isLastPage = false;
 
+  /**
+   * Local memory to see if canvas is already in the story.
+   * We would need to reload the object otherwise.
+   * @private
+   */
+  private alreadyAddedCanvasIds: string[] = [];
+
+  /**
+   * The canvas ID selected for the patch
+   * @private
+   */
+  private currentlySelectedCanvasId: string;
+
+  /**
+   * The discovery config to use to load the sories
+   * @private
+   */
   private readonly discoveryConfig = 'stories';
+
   protected readonly searchManager = inject(SearchManager);
   protected readonly dsoNameService = inject(DSONameService);
   protected readonly itemDataService = inject(ItemDataService);
@@ -93,7 +144,7 @@ export class AddToStoryButtonComponent implements OnInit{
   }
 
   loadStories() {
-    if (this.isLoading || this._isLastPage) {
+    if (this.isLoading || this.isLastPage) {
       return;
     }
 
@@ -108,7 +159,7 @@ export class AddToStoryButtonComponent implements OnInit{
       getFirstCompletedRemoteData(),
       getRemoteDataPayload(),
       tap((response) => {
-        this._isLastPage = response.pageInfo.currentPage >= response.pageInfo.totalPages;
+        this.isLastPage = response.pageInfo.currentPage >= response.pageInfo.totalPages;
       }),
       getPaginatedListPayload(),
       map(results => results.map(r => r.indexableObject)),
@@ -122,7 +173,7 @@ export class AddToStoryButtonComponent implements OnInit{
 
   onScroll(event) {
     if (event.target.scrollTop + event.target.clientHeight >= event.target.scrollHeight) {
-      if (!this.isLoading && !this._isLastPage) {
+      if (!this.isLoading && !this.isLastPage) {
         this.pageOptions.currentPage++;
         this.loadStories();
       }
@@ -133,10 +184,18 @@ export class AddToStoryButtonComponent implements OnInit{
     this.isAddingCanvas = true;
     this.activatedRoute.queryParams.pipe(
       switchMap((params) => {
-        const canvasId = params.canvasId;
+        this.currentlySelectedCanvasId = params.canvasId;
+        if (story.allMetadataValues('iiif.canvas.id').includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
+          this.notificationService.warning(
+            null,
+            this.translateService.get('iiif.canvas.add.to.story.warning'),
+          );
+          this.isAddingCanvas = false;
+          return of(null);
+        }
         const canvasMetadata = Object.assign(new MetadataValue(), {
           value: this.dsoNameService.getName(this.object),
-          authority: canvasId,
+          authority: this.currentlySelectedCanvasId,
         });
         const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation('iiif.canvas.id', canvasMetadata));
         return this.itemDataService.patch(story as Item, [patchOperation.toOperation()]);
@@ -147,15 +206,16 @@ export class AddToStoryButtonComponent implements OnInit{
       if (rd.hasSucceeded) {
         this.notificationService.success(
           null,
-          this.translateService.get('iiid.canvas.add.to.story.success', { storyName: this.dsoNameService.getName(story) }),
+          this.translateService.get('iiif.canvas.add.to.story.success', { storyName: this.dsoNameService.getName(story) }),
         );
-
+        this.alreadyAddedCanvasIds.push(this.currentlySelectedCanvasId);
       } else {
         this.notificationService.error(
           null,
-          this.translateService.get('iiid.canvas.add.to.story.error'),
+          this.translateService.get('iiif.canvas.add.to.story.error'),
         );
       }
+      this.currentlySelectedCanvasId = null;
       this.isAddingCanvas = false;
       this.changeDetectorRef.detectChanges();
     });

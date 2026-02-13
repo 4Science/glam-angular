@@ -240,10 +240,14 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
       } else {
         // Set the multi property based on the image count in IIIF-eligible bundles.
         // Any count greater than 1 sets the value to 'true'.
-        this.iframeViewerUrl = this.viewerService.getImageCount(
-          this.object,
-          this.bitstreamDataService,
-          this.bundleDataService,
+        this.iframeViewerUrl = (
+          this.isStory ?
+            of(this.getStoryCanvasesCount()) :
+            this.viewerService.getImageCount(
+              this.object,
+              this.bitstreamDataService,
+              this.bundleDataService,
+            )
         ).pipe(
           switchMap(c => combineLatest([of(c), this.isDownloadEnabled$()])),
           map(([c, downloadEnabled]) => {
@@ -260,6 +264,13 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
       }
     }
 
+  }
+
+  /**
+   * Get number of canvas in story
+   */
+  getStoryCanvasesCount(): number {
+    return this.object.allMetadataValues('iiif.canvas.id').length;
   }
 
   /**

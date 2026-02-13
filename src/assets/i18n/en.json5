@@ -1099,6 +1099,7 @@
   "story.listelement.badge": "Story",
 
   "story.page.titleprefix": "Story:",
+  "story.page.titleprefix": "Story:",
 
   "submission.sections.submit.progressbar.describe.story": "Story Description",
 
@@ -4941,9 +4942,11 @@
 
   "journalvolume.search.results.head": "Journal Volume Search Results",
 
-  "iiid.canvas.add.to.story.success": "Canvas succesfully added to te story \"{{storyName}}\"",
+  "iiif.canvas.add.to.story.success": "Canvas succesfully added to te story \"{{storyName}}\"",
 
-  "iiid.canvas.add.to.story.error": "Something went wrong while adding the canvas to the story. Please try again later.",
+  "iiif.canvas.add.to.story.error": "Something went wrong while adding the canvas to the story. Please try again later.",
+
+  "iiif.canvas.add.to.story.warning": "Canvas already added to the Story.",
 
   "iiifsearchable.listelement.badge": "Document Media",
 

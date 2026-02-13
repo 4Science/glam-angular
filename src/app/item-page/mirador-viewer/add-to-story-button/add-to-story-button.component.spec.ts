@@ -27,7 +27,9 @@ describe('AddToStoryButtonComponent', () => {
 
   const mockStory = {
     uuid: 'story-1',
+    allMetadataValues: jasmine.createSpy().and.returnValue([]),
   } as any;
+
 
   const mockObject = {
     uuid: 'canvas-1',
@@ -51,7 +53,7 @@ describe('AddToStoryButtonComponent', () => {
     searchManagerSpy = jasmine.createSpyObj('SearchManager', ['search']);
     dsoNameServiceSpy = jasmine.createSpyObj('DSONameService', ['getName']);
     itemDataServiceSpy = jasmine.createSpyObj('ItemDataService', ['patch']);
-    notificationsSpy = jasmine.createSpyObj('NotificationsService', ['success', 'error']);
+    notificationsSpy = jasmine.createSpyObj('NotificationsService', ['success', 'error', 'warning']);
 
     searchManagerSpy.search.and.returnValue(of({} as any));
 
@@ -134,6 +136,7 @@ describe('AddToStoryButtonComponent', () => {
   });
 
   it('should add canvas successfully', () => {
+    mockStory.allMetadataValues.and.returnValue([]);
     itemDataServiceSpy.patch.and.returnValue(createSuccessfulRemoteDataObject$(mockStory));
     fixture.detectChanges();
 
@@ -144,6 +147,7 @@ describe('AddToStoryButtonComponent', () => {
   });
 
   it('should handle patch failure', () => {
+    mockStory.allMetadataValues.and.returnValue([]);
     itemDataServiceSpy.patch.and.returnValue(createFailedRemoteDataObject$('error'));
     fixture.detectChanges();
 
@@ -159,4 +163,26 @@ describe('AddToStoryButtonComponent', () => {
 
     expect(component.isSelectionOpen).toBeTrue();
   });
+
+  it('should NOT add canvas if already present in metadata', () => {
+    mockStory.allMetadataValues.and.returnValue(['canvas-123']);
+
+    component.addCanvasToStory(mockStory);
+
+    expect(itemDataServiceSpy.patch).not.toHaveBeenCalled();
+    expect(notificationsSpy.warning).toHaveBeenCalled();
+  });
+
+  it('should NOT add canvas if already added locally', () => {
+    mockStory.allMetadataValues.and.returnValue([]);
+
+    (component as any).alreadyAddedCanvasIds = ['canvas-123'];
+
+    component.addCanvasToStory(mockStory);
+
+    expect(itemDataServiceSpy.patch).not.toHaveBeenCalled();
+    expect(notificationsSpy.warning).toHaveBeenCalled();
+  });
+
+
 });
