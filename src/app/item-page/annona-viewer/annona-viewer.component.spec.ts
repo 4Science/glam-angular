@@ -33,6 +33,7 @@ describe('AnnonaViewerComponent', () => {
   }
 
   it('should create', () => {
+    createComponent('browser');
     expect(component).toBeTruthy();
   });
 
