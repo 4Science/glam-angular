@@ -185,7 +185,7 @@ export class AddToStoryButtonComponent implements OnInit{
     this.activatedRoute.queryParams.pipe(
       switchMap((params) => {
         this.currentlySelectedCanvasId = params.canvasId;
-        if (story.allMetadataValues('iiif.canvas.id').includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
+        if (story.allMetadataValues('glam.bitstream').includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
           this.notificationService.warning(
             null,
             this.translateService.get('iiif.canvas.add.to.story.warning'),
@@ -197,7 +197,7 @@ export class AddToStoryButtonComponent implements OnInit{
           value: this.dsoNameService.getName(this.object),
           authority: this.currentlySelectedCanvasId,
         });
-        const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation('iiif.canvas.id', canvasMetadata));
+        const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation('glam.bitstream', canvasMetadata));
         return this.itemDataService.patch(story as Item, [patchOperation.toOperation()]);
       }),
       getFirstCompletedRemoteData(),
