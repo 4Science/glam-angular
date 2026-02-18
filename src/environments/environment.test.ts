@@ -786,6 +786,10 @@ export const environment: BuildConfig = {
     downloadSelectOptions: [ 'all', 'no', 'alternative', 'single-image'],
   },
 
+  storytelling: {
+    canvasMetadata: 'glam.bitstream',
+  },
+
   loader: {
     showFallbackMessagesByDefault: true,
     warningMessageDelay: 1000,

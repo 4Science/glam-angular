@@ -270,7 +270,7 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
    * Get number of canvas in story
    */
   getStoryCanvasesCount(): number {
-    return this.object.allMetadataValues('glam.bitstream').length;
+    return this.object.allMetadataValues(this.appConfig.storytelling.canvasMetadata).length;
   }
 
   /**

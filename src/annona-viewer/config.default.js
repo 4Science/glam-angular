@@ -2,7 +2,7 @@ import './annona_global.scss';
 
 let annonaActiveThumbIndex = 0;
 
-function changeManifestAndReloadViewer(manifest) {
+function setManifestAndReloadViewer(manifest) {
   // Load new manifest into annotation loader element
   const annotationLoader = document.querySelector('#annotationListLoader');
   annotationLoader.innerHTML = JSON.stringify(manifest);
@@ -11,26 +11,39 @@ function changeManifestAndReloadViewer(manifest) {
   const storyboard = document.createElement(storyboardTag);
   const annonaContainer = document.querySelector('#annona');
   const existingStoryboard = annonaContainer.querySelector(storyboardTag);
-  storyboard.setAttribute("annotationurl", 'annotationListLoader');
-
+  storyboard.setAttribute('annotationurl', 'annotationListLoader');
+  // Start from first annotation on page filling the container with the image
+  // storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'");
   if (annonaContainer.contains(existingStoryboard)) {
     annonaContainer.removeChild(existingStoryboard);
   }
   annonaContainer.appendChild(storyboard);
 }
 
-function goToCanvasIndex(index, originalManifest) {
-  const newManifest = JSON.parse(JSON.stringify(originalManifest));
-  const seq = newManifest.sequences[0];
+function goToCanvasIndex(index) {
+  const viewer = document.querySelector('#storyboard_viewer');
+  const currentIndex = annonaActiveThumbIndex;
 
-  const reordered = [
-    seq.canvases[index],
-    ...seq.canvases.filter((_, i) => i !== index)
-  ];
+  if (!viewer) {
+    return
+  };
 
-  seq.canvases = reordered;
+  const next = document.querySelector('#nextPageButton');
+  const prev = document.querySelector('#previousPageButton');
 
-  changeManifestAndReloadViewer(newManifest);
+  const diff = index - currentIndex;
+
+  if (diff > 0) {
+    for (let i = 0; i < diff; i++) {
+      next?.click()
+    };
+  } else if (diff < 0) {
+    for (let i = 0; i < Math.abs(diff); i++) {
+      prev?.click()
+    };
+  }
+
+  setActiveThumb(index);
 }
 
 
@@ -54,7 +67,7 @@ function buildThumbnailSidebarFromManifest(manifest) {
     const div = document.createElement('div');
     div.className = 'thumb';
     div.dataset.index = index;
-    div.innerHTML = `<img src="${img}" title="${label}" alt="${label}" />`;
+    div.innerHTML = `<img src='${img}' title='${label}' alt='${label}' />`;
 
     div.addEventListener('click', () => {
       goToCanvasIndex(index, manifest);
@@ -63,7 +76,36 @@ function buildThumbnailSidebarFromManifest(manifest) {
 
     sidebar.appendChild(div);
   });
+  addSidebarToggleButton();
 }
+
+function addSidebarToggleButton() {
+  const wrapper = document.querySelector('#annonaWrapper');
+  if (!wrapper) {
+    return
+  };
+
+  const button = document.createElement('button');
+  button.id = 'toggleSidebarButton';
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Toggle thumbnails');
+  button.className = 'btn btn-secondary';
+
+  button.innerHTML = `<i class="fas fa-chevron-right"></i>`;
+
+  button.addEventListener('click', () => {
+    const hidden = wrapper.classList.toggle('sidebar-hidden');
+
+    // swap icon direction
+    button.innerHTML = hidden
+      ? `<i class="fas fa-chevron-left"></i>`
+      : `<i class="fas fa-chevron-right"></i>`;
+  });
+
+  wrapper.appendChild(button);
+}
+
+
 
 
 function setActiveThumb(index) {
@@ -72,28 +114,10 @@ function setActiveThumb(index) {
     return
   };
 
-  annonaActiveThumbIndex = Math.max(0, Math.min(index, thumbs.length - 1));
-
+  annonaActiveThumbIndex = index;
   thumbs.forEach((el, i) => {
     el.classList.toggle('active', i === annonaActiveThumbIndex);
   });
-}
-
-
-function goToCanvasFromRangeIndex(index, originalRange) {
-  const newRange = JSON.parse(JSON.stringify(originalRange));
-  const reorderedCanvas = [
-    originalRange.canvases[index],
-    ...originalRange.canvases.filter((_, i) => i !== index)
-  ];
-  const reorderedAnnotations = [
-    originalRange.contentLayer.otherContent[index],
-    ...originalRange.contentLayer.otherContent.filter((_, i) => i !== index)
-  ];
-  newRange.canvases = reorderedCanvas;
-  newRange.contentLayer.otherContent = reorderedAnnotations;
-
-  changeManifestAndReloadViewer(newRange);
 }
 
 function attachCanvasWatchers(viewerNode) {
@@ -101,13 +125,15 @@ function attachCanvasWatchers(viewerNode) {
     return;
   }
 
-  //Todo: fix listener
-  const attachListeners = (node) => {
-    const next = node.querySelector('#nextPageButton');
-    const prev = node.querySelector('#previousPageButton');
+  const attachListeners = () => {
+    const next = document.querySelector('#nextPageButton');
+    const prev = document.querySelector('#previousPageButton');
 
     if (next) {
-      next.addEventListener('click', () => setActiveThumb(annonaActiveThumbIndex + 1));
+      next.addEventListener('click', () => {
+        console.log('clicked next');
+        setActiveThumb(annonaActiveThumbIndex + 1)
+      });
     }
 
     if (prev) {
@@ -117,21 +143,21 @@ function attachCanvasWatchers(viewerNode) {
     return (prev || next) ? true : false;
   };
 
-  if (attachListeners(viewerNode)) {
+  if (attachListeners()) {
     return
   };
 
   const observer = new MutationObserver((mutations, obs) => {
-    if (attachListeners(viewerNode)) obs.disconnect();
+    if (attachListeners()) obs.disconnect();
   });
 
-  observer.observe(viewerNode, { childList: true, subtree: true });
+  observer.observe(viewerNode , { childList: true, subtree: true });
 }
 
 function waitForStoryboardViewer(callback) {
   const existing = document.querySelector('#storyboard_viewer');
   if (existing) {
-    callback();
+    callback(existing);
     return;
   }
 
@@ -139,7 +165,7 @@ function waitForStoryboardViewer(callback) {
     const el = document.querySelector('#storyboard_viewer');
     if (el) {
       obs.disconnect();
-      callback();
+      callback(el);
     }
   });
 
@@ -173,10 +199,9 @@ async function fetchManifestFromUrl(url) {
 
       const manifest = await fetchManifestFromUrl(manifestUrl);
 
-
-/*      buildThumbnailSidebarFromManifest(manifest);
-      setActiveThumb(0)*/;
-      changeManifestAndReloadViewer(manifest);
+      buildThumbnailSidebarFromManifest(manifest);
+      setActiveThumb(0);
+      setManifestAndReloadViewer(manifest);
 
       waitForStoryboardViewer((viewerNode) => attachCanvasWatchers(viewerNode));
     } catch (err) {

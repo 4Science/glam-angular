@@ -52,6 +52,7 @@ import { FollowAuthorityMetadata } from './search-follow-metadata.interface';
 import { SearchConfig } from './search-page-config.interface';
 import { SearchResultConfig } from './search-result-config.interface';
 import { ServerConfig } from './server-config.interface';
+import { StorytellingConfig } from './storytelling-config.interface';
 import { SubmissionConfig } from './submission-config.interface';
 import { ThemeConfig } from './theme.config';
 import { TimelineConfig } from './timeline-config';
@@ -1023,6 +1024,10 @@ export class DefaultAppConfig implements AppConfig {
     downloadMetadataConfig: 'viewer.mirador.download',
     downloadRestConfig: 'viewer.mirador.download.default',
     downloadSelectOptions: ['all', 'no', 'alternative', 'single-image'],
+  };
+
+  storytelling: StorytellingConfig = {
+    canvasMetadata: 'glam.bitstream',
   };
 
   loader: LoaderConfig = {

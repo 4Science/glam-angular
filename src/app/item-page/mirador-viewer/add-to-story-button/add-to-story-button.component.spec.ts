@@ -6,9 +6,12 @@ import { ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
+import { APP_CONFIG } from '../../../../config/app-config.interface';
+import { environment } from '../../../../environments/environment';
 import { DSONameService } from '../../../core/breadcrumbs/dso-name.service';
 import { SearchManager } from '../../../core/browse/search-manager';
 import { ItemDataService } from '../../../core/data/item-data.service';
+import { MetadataValue } from '../../../core/shared/metadata.models';
 import { NotificationsService } from '../../../shared/notifications/notifications.service';
 import {
   createFailedRemoteDataObject$,
@@ -27,7 +30,7 @@ describe('AddToStoryButtonComponent', () => {
 
   const mockStory = {
     uuid: 'story-1',
-    allMetadataValues: jasmine.createSpy().and.returnValue([]),
+    allMetadata: jasmine.createSpy().and.returnValue([]),
   } as any;
 
 
@@ -67,6 +70,7 @@ describe('AddToStoryButtonComponent', () => {
         { provide: DSONameService, useValue: dsoNameServiceSpy },
         { provide: ItemDataService, useValue: itemDataServiceSpy },
         { provide: NotificationsService, useValue: notificationsSpy },
+        { provide: APP_CONFIG, useValue: environment },
         {
           provide: ActivatedRoute,
           useValue: {
@@ -136,7 +140,7 @@ describe('AddToStoryButtonComponent', () => {
   });
 
   it('should add canvas successfully', () => {
-    mockStory.allMetadataValues.and.returnValue([]);
+    mockStory.allMetadata.and.returnValue([]);
     itemDataServiceSpy.patch.and.returnValue(createSuccessfulRemoteDataObject$(mockStory));
     fixture.detectChanges();
 
@@ -147,7 +151,7 @@ describe('AddToStoryButtonComponent', () => {
   });
 
   it('should handle patch failure', () => {
-    mockStory.allMetadataValues.and.returnValue([]);
+    mockStory.allMetadata.and.returnValue([]);
     itemDataServiceSpy.patch.and.returnValue(createFailedRemoteDataObject$('error'));
     fixture.detectChanges();
 
@@ -165,7 +169,9 @@ describe('AddToStoryButtonComponent', () => {
   });
 
   it('should NOT add canvas if already present in metadata', () => {
-    mockStory.allMetadataValues.and.returnValue(['canvas-123']);
+    const metadata = new MetadataValue();
+    metadata.authority = 'canvas-123';
+    mockStory.allMetadata.and.returnValue([metadata]);
 
     component.addCanvasToStory(mockStory);
 
@@ -174,7 +180,7 @@ describe('AddToStoryButtonComponent', () => {
   });
 
   it('should NOT add canvas if already added locally', () => {
-    mockStory.allMetadataValues.and.returnValue([]);
+    mockStory.allMetadata.and.returnValue([]);
 
     (component as any).alreadyAddedCanvasIds = ['canvas-123'];
 

@@ -1767,6 +1767,23 @@
   // "artwork.page.titleprefix": "Artworks",
   "artwork.page.titleprefix": "Opere d’Arte",
 
+  // "story.button.add" : "Add to story",
+  "story.button.add": "Aggiungi ad una Storia",
+
+  // "story.listelement.badge": "Story",
+  "story.listelement.badge": "Storia",
+
+  // "story.page.titleprefix": "Story:",
+  "story.page.titleprefix": "Storia:",
+
+  // "story.page.titleprefix": "Story:",
+  "story.page.titleprefix": "Storia:",
+
+  // "submission.sections.submit.progressbar.describe.story": "Story Description",
+  "submission.sections.submit.progressbar.describe.story": "Descrizione Storia",
+
+  // "submission.sections.submit.progressbar.describe.story_id": "Canvas IDs",
+  "submission.sections.submit.progressbar.describe.story_id": "Canvas IDs",
 
   // "audiovideo.page.titleprefix": "Audio/Video",
   "audiovideo.page.titleprefix": "Materiale Audiovisivo",

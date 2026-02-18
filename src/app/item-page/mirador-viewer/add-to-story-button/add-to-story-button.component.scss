@@ -4,3 +4,9 @@
 .add-to-story-wrapper {
   margin-left: -15px;
 }
+
+.scrollable-menu {
+  height: auto;
+  max-height: var(--ds-dropdown-menu-max-height);
+  overflow-x: hidden;
+}

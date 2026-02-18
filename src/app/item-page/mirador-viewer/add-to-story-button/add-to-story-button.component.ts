@@ -27,6 +27,7 @@ import {
 } from 'rxjs/operators';
 import { DSpaceObject } from 'src/app/core/shared/dspace-object.model';
 
+import { APP_CONFIG } from '../../../../config/app-config.interface';
 import { DSONameService } from '../../../core/breadcrumbs/dso-name.service';
 import { SearchManager } from '../../../core/browse/search-manager';
 import { ItemDataService } from '../../../core/data/item-data.service';
@@ -43,6 +44,7 @@ import { DsSelectComponent } from '../../../shared/ds-select/ds-select.component
 import { NotificationsService } from '../../../shared/notifications/notifications.service';
 import { PaginationComponentOptions } from '../../../shared/pagination/pagination-component-options.model';
 import { PaginatedSearchOptions } from '../../../shared/search/models/paginated-search-options.model';
+import { VarDirective } from '../../../shared/utils/var.directive';
 
 @Component({
   selector: 'ds-add-to-story-button',
@@ -57,15 +59,11 @@ import { PaginatedSearchOptions } from '../../../shared/search/models/paginated-
     TranslateModule,
     AsyncPipe,
     BtnDisabledDirective,
+    VarDirective,
   ],
   standalone: true,
 })
 export class AddToStoryButtonComponent implements OnInit{
-
-  /**
-   * Variable to store all stories already loaded in the dropdown
-   */
-  stories: DSpaceObject[] = [];
 
   /**
    * Subject to notify newly loaded stories
@@ -118,10 +116,17 @@ export class AddToStoryButtonComponent implements OnInit{
   private currentlySelectedCanvasId: string;
 
   /**
+   * The metadata where to store the canvas ID
+   * @private
+   */
+  private canvasMetadata: string;
+
+  /**
    * The discovery config to use to load the sories
    * @private
    */
   private readonly discoveryConfig = 'stories';
+
 
   protected readonly searchManager = inject(SearchManager);
   protected readonly dsoNameService = inject(DSONameService);
@@ -130,11 +135,13 @@ export class AddToStoryButtonComponent implements OnInit{
   protected readonly notificationService = inject(NotificationsService);
   protected readonly translateService = inject(TranslateService);
   protected readonly changeDetectorRef = inject(ChangeDetectorRef);
+  protected readonly appConfig = inject(APP_CONFIG);
 
   @Input() object: DSpaceObject;
 
 
   ngOnInit() {
+    this.canvasMetadata = this.appConfig.storytelling.canvasMetadata;
     this.pageOptions = new PaginationComponentOptions();
     this.loadStories();
   }
@@ -153,6 +160,7 @@ export class AddToStoryButtonComponent implements OnInit{
     const options = new PaginatedSearchOptions({
       configuration: this.discoveryConfig,
       pagination: this.pageOptions,
+      projection: 'default',
     });
 
     this.searchManager.search(options).pipe(
@@ -165,16 +173,20 @@ export class AddToStoryButtonComponent implements OnInit{
       map(results => results.map(r => r.indexableObject)),
       take(1),
     ).subscribe(newStories => {
-      this.stories$.next([...this.stories, ...newStories]);
+      this.stories$.next([...this.stories$.value, ...newStories]);
       this.isLoading = false;
     });
   }
 
 
   onScroll(event) {
-    if (event.target.scrollTop + event.target.clientHeight >= event.target.scrollHeight) {
+    // offset to fix issues with zooming in or out in the browser
+    const offset = 60;
+    if (event.target.scrollTop + event.target.clientHeight + offset >= event.target.scrollHeight) {
       if (!this.isLoading && !this.isLastPage) {
-        this.pageOptions.currentPage++;
+        this.pageOptions = Object.assign(new PaginationComponentOptions(), this.pageOptions, {
+          currentPage: (this.pageOptions.currentPage + 1),
+        });
         this.loadStories();
       }
     }
@@ -185,7 +197,8 @@ export class AddToStoryButtonComponent implements OnInit{
     this.activatedRoute.queryParams.pipe(
       switchMap((params) => {
         this.currentlySelectedCanvasId = params.canvasId;
-        if (story.allMetadataValues('glam.bitstream').includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
+        const authorities = story.allMetadata(this.canvasMetadata).map(metadata => metadata.authority);
+        if (authorities.includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
           this.notificationService.warning(
             null,
             this.translateService.get('iiif.canvas.add.to.story.warning'),
@@ -197,7 +210,7 @@ export class AddToStoryButtonComponent implements OnInit{
           value: this.dsoNameService.getName(this.object),
           authority: this.currentlySelectedCanvasId,
         });
-        const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation('glam.bitstream', canvasMetadata));
+        const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation(this.canvasMetadata, canvasMetadata));
         return this.itemDataService.patch(story as Item, [patchOperation.toOperation()]);
       }),
       getFirstCompletedRemoteData(),
