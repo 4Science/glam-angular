@@ -1,11 +1,12 @@
 import {
   AsyncPipe,
+  DOCUMENT,
   isPlatformBrowser,
+  isPlatformServer,
   NgClass,
   NgForOf,
   NgIf,
   NgStyle,
-  NgTemplateOutlet,
 } from '@angular/common';
 import {
   Component,
@@ -54,16 +55,17 @@ import { Bitstream } from '../../core/shared/bitstream.model';
 import { BitstreamFormat } from '../../core/shared/bitstream-format.model';
 import { Item } from '../../core/shared/item.model';
 import { getFirstCompletedRemoteData } from '../../core/shared/operators';
-import { BtnDisabledDirective } from '../btn-disabled.directive';
 import {
   hasValue,
   isNotEmpty,
 } from '../empty.util';
+import { HostWindowService } from '../host-window.service';
 import { ItemSearchResult } from '../object-collection/shared/item-search-result.model';
 import { PaginationComponentOptions } from '../pagination/pagination-component-options.model';
 import { PaginatedSearchOptions } from '../search/models/paginated-search-options.model';
 import { SearchObjects } from '../search/models/search-objects.model';
 import { followLink } from '../utils/follow-link-config.model';
+import { VarDirective } from '../utils/var.directive';
 import { CarouselOptions } from './carousel-options.model';
 
 /**
@@ -78,14 +80,13 @@ import { CarouselOptions } from './carousel-options.model';
     NgbCarouselModule,
     NgIf,
     NgForOf,
-    NgTemplateOutlet,
     NgStyle,
     RouterLink,
     AsyncPipe,
     NgClass,
     TranslateModule,
-    BtnDisabledDirective,
     NgxSkeletonLoaderModule,
+    VarDirective,
   ],
   standalone: true,
 })
@@ -173,40 +174,72 @@ export class CarouselComponent implements OnInit {
 
   isBrowser = isPlatformBrowser(this.platformId);
 
+  /**
+   * Time interval between transitions, in ms
+   */
+  carouselInterval = 6000;
+
+  carouselHeight: string;
+
   constructor(
     protected bitstreamDataService: BitstreamDataService,
     protected searchManager: SearchManager,
+    protected hostWindowService: HostWindowService,
     protected internalLinkService: InternalLinkService,
     @Inject(NativeWindowService) protected _window: NativeWindowRef,
+    @Inject(DOCUMENT) protected _document: Document,
   ) {
   }
 
   ngOnInit() {
-    if (this.isBrowser) {
-      this.title = this.carouselOptions.title;
-      this.link = this.carouselOptions.link;
-      this.description = this.carouselOptions.description;
-      this.bundle = this.carouselOptions.bundle ?? 'ORIGINAL';
-      this.paginationOptionId = 'carousel-search-' + this.carouselOptions.discoveryConfiguration;
+    this.title = this.carouselOptions.title;
+    this.link = this.carouselOptions.link;
+    this.description = this.carouselOptions.description;
+    this.bundle = this.carouselOptions.bundle ?? 'ORIGINAL';
+    this.paginationOptionId = 'carousel-search-' + this.carouselOptions.discoveryConfiguration;
 
-      this.retrieveItems().pipe(
-        mergeMap((searchResult: SearchObjects<Item>) => {
-          if (isNotEmpty(searchResult)) {
-            const items = searchResult.page;
-            this.carouselItems$.next(items);
-            this.isLoading$.next(true);
+    this.retrieveItems().pipe(
+      mergeMap((searchResult: SearchObjects<Item>) => {
+        if (isNotEmpty(searchResult)) {
+          const items = searchResult.page;
+          this.carouselItems$.next(items);
+          this.items = items;
+          this.isLoading$.next(true);
 
-            return this.findAllBitstreamImages(items.filter((_, i) => i <= this.pageSize - 1));
-          } else {
-            return null;
-          }
-        }),
-        take(1),
-      ).subscribe((res) => {
-        this.itemToImageHrefMap$.next(res);
-        this.isLoading$.next(false);
-      });
+          return this.findAllBitstreamImages(items.filter((_, i) => i <= this.pageSize - 1));
+        } else {
+          return null;
+        }
+      }),
+      take(1),
+    ).subscribe((res) => {
+      this.itemToImageHrefMap$.next(res);
+      this.isLoading$.next(false);
+    });
+    if (isPlatformServer(this.platformId)) {
+      return;
     }
+
+    if (this.carouselOptions.keepAspectRatio) {
+      const defaultAspectRatio = 2 / 3;
+      const aspectRatio = isNaN(this.carouselOptions.aspectRatio) ? defaultAspectRatio : this.carouselOptions.aspectRatio;
+      this._document.documentElement.style.setProperty('--ds-carousel-height', `calc(100vw * ${aspectRatio})`);
+    } else {
+      const defaultHeightPx = 680;
+      const height = this.carouselOptions.carouselHeightPx ?? defaultHeightPx;
+      this._document.documentElement.style.setProperty('--ds-carousel-height', `${height}px`);
+    }
+
+    this.carouselHeight = this.carouselOptions.keepAspectRatio ?
+      `calc(100vw / ${ this.carouselOptions.aspectRatio})` : `${this.carouselOptions.carouselHeightPx}px`;
+  }
+
+  getBackgroundImage(href: string) {
+    return (isPlatformBrowser(this.platformId) && this.carouselOptions.showBlurryBackdrop && href) ? `url(${href})` : 'assets/images/replacement_image.svg';
+  }
+
+  isXsOrSm$(): Observable<boolean> {
+    return this.hostWindowService.isXsOrSm();
   }
 
   /**

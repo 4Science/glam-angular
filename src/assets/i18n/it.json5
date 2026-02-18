@@ -2716,7 +2716,7 @@
   "browse.startsWith.type_date.label": "Oppure digita una data (anno-mese) e clicca sul pulsante Sfoglia",
 
   // "browse.startsWith.type_text": "Filter results by typing the first few letters",
-  "browse.startsWith.type_text": "Per filtrare i risultati inizia a digitare le prime lettere",
+  "browse.startsWith.type_text": "Filtra i risultati digitando le prime lettere e facendo clic su Sfoglia",
 
   // "browse.startsWith.input": "Filter",
   // TODO New key - Add a translation
@@ -7383,6 +7383,10 @@
   // "item.preview.organization.address.addressCountry": "Country",
   "item.preview.organization.address.addressCountry": "Paese",
 
+  // "item.preview.organization.address.addressLocality": "City",
+  // TODO New key - Add a translation
+  "item.preview.organization.address.addressLocality": "City",
+
   // "item.preview.organization.foundingDate": "Founding Date",
   "item.preview.organization.foundingDate": "Data di fondazione",
 
@@ -9946,6 +9950,10 @@
   // TODO New key - Add a translation
   "suggestion.source.openaire": "OpenAIRE Graph",
 
+  //  "suggestion.source.orcidWorks": "ORCID Integration",
+  // TODO New key - Add a translation
+  "suggestion.source.orcidWorks": "ORCID Integration",
+
   // "suggestion.from.source": "from the ",
   // TODO New key - Add a translation
   "suggestion.from.source": "from the ",
@@ -9961,6 +9969,10 @@
   // "suggestion.type.openaire": "OpenAIRE",
   // TODO New key - Add a translation
   "suggestion.type.openaire": "OpenAIRE",
+
+  // "suggestion.type.orcidWorks": "Publication",
+  // TODO New key - Add a translation
+  "suggestion.type.orcidWorks": "Publication",
 
   // "register-email.title": "New user registration",
   "register-email.title": "Registrazione nuovo utente",
@@ -10499,6 +10511,9 @@
 
   // "search.filters.applied.f.organization": "Organisation",
   "search.filters.applied.f.organization": "Struttura",
+
+  // "search.filters.applied.f.knowslanguage": "Language",
+  "search.filters.applied.f.knowslanguage": "Lingua",
 
   //"search.filters.applied.f.corporate": "Organizational unit",
   "search.filters.applied.f.corporate": "Organizzazione",
@@ -13638,6 +13653,15 @@
   // TODO New key - Add a translation
   "submission.sections.submit.progressbar.unpaywall": "Unpaywall",
 
+  //"submission.sections.submit.progressbar.describe.manuscript": "Manuscript basic information",
+  "submission.sections.submit.progressbar.describe.manuscript": "Informazioni di base del manoscritto",
+
+  //"submission.sections.submit.progressbar.describe.manuscript_relation": "Manuscript relation",
+  "submission.sections.submit.progressbar.describe.manuscript_relation": "Relazioni del manoscritto",
+
+  //"submission.sections.submit.progressbar.describe.manuscript_description": "Manuscript description",
+  "submission.sections.submit.progressbar.describe.manuscript_description": "Descrizione di dettaglio del manoscritto",
+
 
 
   // "submission.submit.breadcrumbs": "New submission",
@@ -14881,6 +14905,8 @@
   "webannotation.page.titleprefix": "Annotazione: ",
   // "personalannotation.page.titleprefix": "Personal Annotation: ",
   "personalannotation.page.titleprefix": "Annotazione Personale: ",
+  // "manuscript.page.titleprefix": "Manuscript: ",
+  "manuscript.page.titleprefix": "Manoscritto: ",
 
 
   // "aggregation.listelement.badge": "Aggregation",
@@ -14899,6 +14925,8 @@
   "scientificmaterial.listelement.badge": "Materiale scientifico",
   // "musicallibrettos.listelement.badge": "Musical Librettos",
   "musicallibrettos.listelement.badge": "Libretti musicali",
+
+  "manuscript.listelement.badge": "Manoscritto",
 
   // "picture.listelement.badge": "Picture",
   "picture.listelement.badge": "Fotografia",
@@ -15152,6 +15180,9 @@
 
   // "submission.sections.submit.progressbar.describe.personal_annotation": "Personal Annotation",
   "submission.sections.submit.progressbar.describe.personal_annotation": "Annotazione Personale",
+
+  // "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
+  "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
 
   // "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
   "submission.sections.submit.progressbar.describe.curation": "Curation Tasks",
@@ -18923,6 +18954,95 @@
   "layout.field.label.WebAnnotation.[glam.annotation.type]": "Tipo annotazione",
   // "layout.field.label.WebAnnotation.[glam.subject.annotation]": "Subject",
   "layout.field.label.WebAnnotation.[glam.subject.annotation]": "Soggetto",
+
+  // "layout.field.label.Manuscript.[dc.contributor.author]": "Author",
+  "layout.field.label.Manuscript.[dc.contributor.author]": "Autore",
+  // "layout.field.label.Manuscript.[dc.date.issued]": "Date",
+  "layout.field.label.Manuscript.[dc.date.issued]": "Data puntuale",
+  // "layout.field.label.Manuscript.[dc.date.start]": "Start Date",
+  "layout.field.label.Manuscript.[dc.date.start]": "Data iniziale",
+  // "layout.field.label.Manuscript.[dc.date.end]": "End Date",
+  "layout.field.label.Manuscript.[dc.date.end]": "Data finale",
+  // "layout.field.label.Manuscript.[dc.coverage.temporal]": "Chronology",
+  "layout.field.label.Manuscript.[dc.coverage.temporal]": "Data secolare",
+  // "layout.field.label.Manuscript.[dc.date.note]": "Date note",
+  "layout.field.label.Manuscript.[dc.date.note]": "Note alla data",
+  // "layout.field.label.Manuscript.[glammanuscript.contributor.insecure]": "Insecure author",
+  "layout.field.label.Manuscript.[glammanuscript.contributor.insecure]": "Autore incerto",
+  // "layout.field.label.Manuscript.[glammanuscript.contributor.anonym]": "Anonymous author",
+  "layout.field.label.Manuscript.[glammanuscript.contributor.anonym]": "Autore anonimo",
+  // "layout.field.label.Manuscript.[glammanuscript.type.manuscript]": "Type",
+  "layout.field.label.Manuscript.[glammanuscript.type.manuscript]": "Tipologia opera",
+  // "layout.field.label.Manuscript.[dc.type]": "Genre",
+  "layout.field.label.Manuscript.[dc.type]": "Genere letterario",
+  // "layout.field.label.Manuscript.[dc.relation.place]": "Place",
+  "layout.field.label.Manuscript.[dc.relation.place]": "Luogo",
+  // "layout.field.label.Manuscript.[dc.language.iso]": "Language",
+  "layout.field.label.Manuscript.[dc.language.iso]": "Lingua",
+  // "layout.field.label.Manuscript.[dc.relation.person]": "Related person",
+  "layout.field.label.Manuscript.[dc.relation.person]": "Persona collegata",
+  // "layout.field.label.Manuscript.[glammanuscript.description]": "Manuscript description",
+  "layout.field.label.Manuscript.[glammanuscript.description]": "Natura del manoscritto",
+  // "layout.field.label.Manuscript.[glammanuscript.bibliography]": "Bibliography",
+  "layout.field.label.Manuscript.[glammanuscript.bibliography]": "Bibliografia",
+  // "layout.field.label.Manuscript.[dc.rights.license]": "License",
+  "layout.field.label.Manuscript.[dc.rights.license]": "Licenza",
+  // "layout.field.label.Manuscript.[dc.relation.project]": "Project",
+  "layout.field.label.Manuscript.[dc.relation.project]": "Progetto",
+  // "layout.field.label.Manuscript.[dc.relation.fonds]": "Fond",
+  "layout.field.label.Manuscript.[dc.relation.fonds]": "Fondo",
+  // "layout.field.label.Manuscript.[dc.relation.event]": "Event",
+  "layout.field.label.Manuscript.[dc.relation.event]": "Evento",
+  // "layout.field.label.Manuscript.[dc.relation.path]": "Path",
+  "layout.field.label.Manuscript.[dc.relation.path]": "Percorso",
+  // "layout.field.label.Manuscript.[dc.relation.aggregation]": "Aggregation",
+  "layout.field.label.Manuscript.[dc.relation.aggregation]": "Aggregazione",
+  // "layout.field.label.Manuscript.[dc.relation.url]": "URL",
+  "layout.field.label.Manuscript.[dc.relation.url]": "URL catalografico",
+  // "layout.field.label.Manuscript.[dc.identifier.cnmd]": "CNMD",
+  "layout.field.label.Manuscript.[dc.identifier.cnmd]": "CNMD",
+  // "layout.field.label.Manuscript.[dc.identifier.issn]": "ISSN",
+  "layout.field.label.Manuscript.[dc.identifier.issn]": "ISSN",
+  // "layout.field.label.Manuscript.[dc.identifier.isbn]": "ISBN",
+  "layout.field.label.Manuscript.[dc.identifier.isbn]": "ISBN",
+  // "layout.field.label.Manuscript.[dc.identifier.bid]": "BID",
+  "layout.field.label.Manuscript.[dc.identifier.bid]": "BID",
+  // "layout.field.label.Manuscript.[dc.identifier.shelfmark]": "Shelfmark",
+  "layout.field.label.Manuscript.[dc.identifier.shelfmark]": "Segnatura",
+  // "layout.field.label.Manuscript.[dc.type.physical]": "Physical type",
+  "layout.field.label.Manuscript.[dc.type.physical]": "Tipologia fisica",
+  // "layout.field.label.Manuscript.[dc.format.medium]": "Medium",
+  "layout.field.label.Manuscript.[dc.format.medium]": "Materia/Supporto",
+  // "layout.field.label.Manuscript.[dc.format.misa]": "Height",
+  "layout.field.label.Manuscript.[dc.format.misa]": "Altezza",
+  // "layout.field.label.Manuscript.[dc.format.misl]": "Width",
+  "layout.field.label.Manuscript.[dc.format.misl]": "Larghezza",
+  // "layout.field.label.Manuscript.[glammanuscript.composite]": "Composite",
+  "layout.field.label.Manuscript.[glammanuscript.composite]": "Composito",
+  // "layout.field.label.Manuscript.[dc.format.extent]": "Extention",
+  "layout.field.label.Manuscript.[dc.format.extent]": "Consistenza",
+  // "layout.field.label.Manuscript.[dc.relation.ispartofcontainer]": "Is part of",
+  "layout.field.label.Manuscript.[dc.relation.ispartofcontainer]": "Fa parte di",
+  // "layout.field.label.Manuscript.[glammanuscript.description.decoration]": "Decoration",
+  "layout.field.label.Manuscript.[glammanuscript.description.decoration]": "Decorazione",
+  // "layout.field.label.Manuscript.[dc.description.abstract]": "Abstract",
+  "layout.field.label.Manuscript.[dc.description.abstract]": "Regesto",
+  // "layout.field.label.Manuscript.[dc.description.note]": "Note",
+  "layout.field.label.Manuscript.[dc.description.note]": "Note",
+  // "layout.field.label.Manuscript.[mag.biblevel]": "Bibliographical level",
+  "layout.field.label.Manuscript.[mag.biblevel]": "Livello bibliografico",
+  // "layout.field.label.Manuscript.[glam.description.incipit]": "Incipit",
+  "layout.field.label.Manuscript.[glam.description.incipit]": "Incipit",
+  // "layout.field.label.Manuscript.[glam.description.explicit]": "Explicit",
+  "layout.field.label.Manuscript.[glam.description.explicit]": "Explicit",
+  // "layout.field.label.Manuscript.[dc.coverage.spatialgpdpy]": "Latitude",
+  "layout.field.label.Manuscript.[dc.coverage.spatialgpdpy]": "Latitudine",
+  // "layout.field.label.Manuscript.[dc.coverage.spatialgpdpx]": "Longitude",
+  "layout.field.label.Manuscript.[dc.coverage.spatialgpdpx]": "Longitudine",
+  // "layout.field.label.Manuscript.[dc.description]": "Description",
+  "layout.field.label.Manuscript.[dc.description]": "Descrizione",
+  // "layout.field.label.Manuscript.BITSTREAM": "File / Documentation",
+  "layout.field.label.Manuscript.BITSTREAM": "File",
 
   // "label.link-text.description-box.section-site.pdl": "Scopri di più",
   // TODO New key - Add a translation

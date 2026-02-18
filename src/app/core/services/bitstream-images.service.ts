@@ -61,26 +61,59 @@ export class BitstreamImagesService {
     );
   }
 
-  getPrimaryBitstreamInNonOriginalBundleItemToImageMap(items: Item[], bundleName = 'BRANDED_PREVIEW', options: FindListOptions = {}): Observable<Map<string, string>> {
+  getPrimaryBitstreamInNonOriginalBundleItemToImageMap(
+    items: Item[],
+    bundleName = 'BRANDED_PREVIEW',
+    options: FindListOptions = {},
+  ): Observable<Map<string, string>> {
     return from(items).pipe(
-      mergeMap(item => this.findImageBitstreams(item, bundleName, undefined, options).pipe(
-        mergeMap(originalBitstream => {
-          const titleFilter: MetadataFilter = {
-            metadataName: 'dc.title',
-            metadataValue: `(${originalBitstream.name}.*)`,
-          };
-          return this.findImageBitstreams(item, bundleName, [titleFilter], options).pipe(
-            take(1),
-            map(bitstream => ({
-              itemUUID: item.uuid,
-              imageHref: bitstream._links.content.href,
-            })),
-          );
-        }),
-      )),
-      reduce((acc, value) => acc.set(value.itemUUID, value.imageHref), new Map()),
+      mergeMap(item =>
+        this.bitstreamDataService.findPrimaryBitstreamByItemAndName(item, 'ORIGINAL', true, true).pipe(
+          switchMap(primaryBitstream => {
+            // If primary bitstream exists, use it
+            if (primaryBitstream) {
+              return this.getImageBitstreamByTitleAndBundleName(item, primaryBitstream.name, bundleName, options);
+            }
+
+            // Otherwise, fall back to first image bitstream in bundle with matching title
+            return this.findImageBitstreams(item, 'ORIGINAL', undefined, options).pipe(
+              mergeMap(originalBitstream => {
+                return this.getImageBitstreamByTitleAndBundleName(item, originalBitstream.name, bundleName, options);
+              }),
+            );
+          }),
+        ),
+      ),
+
+      reduce(
+        (acc, value) => acc.set(value.itemUUID, value.imageHref),
+        new Map<string, string>(),
+      ),
     );
   }
+
+  /**
+   * Retrieve an image bitstream for an item by title and bundle name
+   * @param item
+   * @param title
+   * @param bundleName
+   * @param options
+   */
+  getImageBitstreamByTitleAndBundleName(item: Item, title: string, bundleName = 'BRANDED_PREVIEW', options: FindListOptions = {}): Observable<{ itemUUID: string; imageHref: string; }> {
+    const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const titleFilter: MetadataFilter = {
+      metadataName: 'dc.title',
+      metadataValue: `(${escapeRegex(title)}.*)`,
+    };
+    return this.findImageBitstreams(item, bundleName, [titleFilter], options).pipe(
+      take(1),
+      map(bitstream => ({
+        itemUUID: item.uuid,
+        imageHref: bitstream._links.content.href,
+      })),
+    );
+  }
+
 
   /**
    * Find all image bitstreams for an item

@@ -7,15 +7,18 @@ import {
   NgSwitchDefault,
 } from '@angular/common';
 import {
+  ChangeDetectorRef,
   Component,
   Input,
   OnChanges,
   OnInit,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  Params,
+  RouterLink,
+} from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import isEqual from 'lodash/isEqual';
-import { BehaviorSubject } from 'rxjs';
 
 import {
   LayoutModeEnum,
@@ -90,8 +93,6 @@ export class BrowseMostElementsComponent implements OnInit, OnChanges {
   @Input() discoveryConfigurationsTotalElementsMap: Map<string, number> = new Map();
 
 
-  paginatedSearchOptions$ = new BehaviorSubject<PaginatedSearchOptions>(null);
-
   sectionTemplateType: TopSectionTemplateType;
 
   /**
@@ -99,20 +100,28 @@ export class BrowseMostElementsComponent implements OnInit, OnChanges {
    */
   templateTypeEnum = TopSectionTemplateType;
 
-  searchQueryParams = {};
+  searchQueryParams: Params = {};
+
+  constructor(private changeDetectorRef: ChangeDetectorRef) {
+  }
 
   ngOnInit(): void {
     this.sectionTemplateType = this.topSection?.template
       ?? (this.mode === LayoutModeEnum.CARD ? TopSectionTemplateType.CARD : TopSectionTemplateType.DEFAULT);
+    this.setQueryParams(this.paginatedSearchOptions);
+  }
+
+  ngOnChanges() {
+    this.setQueryParams(this.paginatedSearchOptions);
+    this.changeDetectorRef.detectChanges();
+  }
+
+  setQueryParams(params: PaginatedSearchOptions): void {
     this.searchQueryParams = {
-      configuration: this.paginatedSearchOptions?.configuration,
+      configuration: params?.configuration,
       view: isEqual(this.topSection.defaultLayoutMode, LayoutModeEnum.LIST)
         ? ViewMode.ListElement
         : ViewMode.GridElement,
     };
-  }
-
-  ngOnChanges() { // trigger change detection on child components
-    this.paginatedSearchOptions$.next(this.paginatedSearchOptions);
   }
 }

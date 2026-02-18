@@ -150,7 +150,7 @@ export class DefaultAppConfig implements AppConfig {
       // This is independent from the idle warning.
       timeLeftBeforeTokenRefresh: 2 * 60 * 1000, // 2 minutes
     },
-    disableStandardLogin: true, // Enable the standard login form
+    isPasswordLoginEnabledForAdminsOnly: false, // Enable the standard login form
   };
 
   // Form settings
@@ -179,7 +179,7 @@ export class DefaultAppConfig implements AppConfig {
   submission: SubmissionConfig = {
     autosave: {
       // NOTE: which metadata trigger an autosave
-      metadata: ['dc.title', 'dc.identifier.doi', 'dc.identifier.pmid', 'dc.identifier.arxiv', 'dc.identifier.patentno', 'dc.identifier.scopus', 'dc.identifier.isi', 'dcterms.dateSubmitted', 'dc.identifier.applicationnumber', 'dc.type'],
+      metadata: ['dc.title', 'dc.identifier.doi', 'dc.identifier.pmid', 'dc.identifier.arxiv', 'dc.identifier.patentno', 'dc.identifier.scopus', 'dc.identifier.isi', 'dcterms.dateSubmitted', 'dc.identifier.applicationnumber', 'dc.type', 'dc.identifier.issn'],
       /**
        * NOTE: after how many time (milliseconds) submission is saved automatically
        * eg. timer: 5 * (1000 * 60); // 5 minutes
@@ -1033,11 +1033,11 @@ export class DefaultAppConfig implements AppConfig {
   };
 
   metaTags: MetaTagsConfig = {
-    defaultLogo: '/assets/images/dspace-cris-logo-hd.png',
-    defaultDescription: 'DSpace-CRIS is a comprehensive, free and open-source Research Information Management System (CRIS/RIMS).\n' +
+    defaultLogo: '/assets/images/dspace-glam-logo-hd.png',
+    defaultDescription: 'DSpace-GLAM is a comprehensive, free and open-source System for managing Cultural Heritage.\n' +
       'It is based on DSpace, providing broader functionality and an expanded data model, relying on its large community.\n' +
       'It is compliant with and supports key international standards, facilitating interoperability and data transfer.\n' +
-      'DSpace-CRIS enables secure, integrated and interoperable research information and data management – in a single solution.',
+      'DSpace-GLAM enables secure, integrated and interoperable research information and data management – in a single solution.',
   };
 
   // Configuration for the metadata link view popover
