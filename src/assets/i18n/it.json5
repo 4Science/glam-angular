@@ -17228,7 +17228,7 @@
   // "layout.tab.header.Person.relations": "Relations",
   "layout.tab.header.Person.relations": "Relazioni",
   // "layout.tab.header.Person.personannotations":"Annotations"
-    "layout.tab.header.Person.personannotations": "Citato in",
+  "layout.tab.header.Person.personannotations": "Citato in",
 
   // "layout.tab.header.OrgUnit.maininformation": "Information",
   "layout.tab.header.OrgUnit.maininformation": "Informazioni",
