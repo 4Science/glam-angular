@@ -787,7 +787,8 @@ export const environment: BuildConfig = {
   },
 
   storytelling: {
-    canvasMetadata: 'glam.bitstream',
+    canvasIdMetadata: 'glam.bitstream.canvasid',
+    canvasNameMetadata: 'glam.bitstream.name',
   },
 
   loader: {

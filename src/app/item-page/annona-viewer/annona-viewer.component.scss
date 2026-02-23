@@ -1,6 +1,6 @@
 #annona-viewer {
   border: 1px solid #dee2e6;
-  height: 660px;
+  height: var(--ds-annona-viewer-max-height);
   width: 100%
 }
 

@@ -30,7 +30,7 @@ describe('AddToStoryButtonComponent', () => {
 
   const mockStory = {
     uuid: 'story-1',
-    allMetadata: jasmine.createSpy().and.returnValue([]),
+    allMetadataValues: jasmine.createSpy().and.returnValue([]),
   } as any;
 
 
@@ -140,7 +140,7 @@ describe('AddToStoryButtonComponent', () => {
   });
 
   it('should add canvas successfully', () => {
-    mockStory.allMetadata.and.returnValue([]);
+    mockStory.allMetadataValues.and.returnValue([]);
     itemDataServiceSpy.patch.and.returnValue(createSuccessfulRemoteDataObject$(mockStory));
     fixture.detectChanges();
 
@@ -151,7 +151,7 @@ describe('AddToStoryButtonComponent', () => {
   });
 
   it('should handle patch failure', () => {
-    mockStory.allMetadata.and.returnValue([]);
+    mockStory.allMetadataValues.and.returnValue([]);
     itemDataServiceSpy.patch.and.returnValue(createFailedRemoteDataObject$('error'));
     fixture.detectChanges();
 
@@ -170,8 +170,8 @@ describe('AddToStoryButtonComponent', () => {
 
   it('should NOT add canvas if already present in metadata', () => {
     const metadata = new MetadataValue();
-    metadata.authority = 'canvas-123';
-    mockStory.allMetadata.and.returnValue([metadata]);
+    metadata.value = 'canvas-123';
+    mockStory.allMetadataValues.and.returnValue(['canvas-123']);
 
     component.addCanvasToStory(mockStory);
 
@@ -180,7 +180,7 @@ describe('AddToStoryButtonComponent', () => {
   });
 
   it('should NOT add canvas if already added locally', () => {
-    mockStory.allMetadata.and.returnValue([]);
+    mockStory.allMetadataValues.and.returnValue([]);
 
     (component as any).alreadyAddedCanvasIds = ['canvas-123'];
 

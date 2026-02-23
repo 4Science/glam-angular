@@ -56,7 +56,7 @@
     min-width: var(--ds-thumbnail-max-width);
     overflow-y: auto;
     padding: 1.5rem 8px;
-    max-height: 660px;
+    max-height: var(--ds-annona-viewer-max-height);
 
     .thumb {
       cursor: pointer;
@@ -70,7 +70,9 @@
       img {
         width: 100%;
         display: block;
-        height: auto;
+        max-height: calc(var(--ds-thumbnail-max-width)/2);
+        object-position: center;
+        object-fit: cover;
       }
     }
   }

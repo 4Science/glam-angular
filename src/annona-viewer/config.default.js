@@ -57,9 +57,10 @@ function buildThumbnailSidebarFromManifest(manifest) {
   };
 
   canvases.forEach((canvas, index) => {
-    const img = canvas.images?.[0]?.resource?.['@id'];
+    let img = canvas.thumbnail?.['@id'];
     if (!img) {
-      return
+      img = '/assets/images/replacement_image.svg';
+      return;
     };
 
     const label = canvas.label || `Page ${index + 1}`;
@@ -82,7 +83,7 @@ function buildThumbnailSidebarFromManifest(manifest) {
 function addSidebarToggleButton() {
   const wrapper = document.querySelector('#annonaWrapper');
   if (!wrapper) {
-    return
+    return;
   };
 
   const button = document.createElement('button');
@@ -111,7 +112,7 @@ function addSidebarToggleButton() {
 function setActiveThumb(index) {
   const thumbs = document.querySelectorAll('.thumb');
   if (!thumbs.length) {
-    return
+    return;
   };
 
   annonaActiveThumbIndex = index;

@@ -119,7 +119,13 @@ export class AddToStoryButtonComponent implements OnInit{
    * The metadata where to store the canvas ID
    * @private
    */
-  private canvasMetadata: string;
+  private canvasIdMetadata: string;
+
+  /**
+   * The metadata where to store the canvas name
+   * @private
+   */
+  private canvasNameMetadata: string;
 
   /**
    * The discovery config to use to load the sories
@@ -141,7 +147,8 @@ export class AddToStoryButtonComponent implements OnInit{
 
 
   ngOnInit() {
-    this.canvasMetadata = this.appConfig.storytelling.canvasMetadata;
+    this.canvasIdMetadata = this.appConfig.storytelling.canvasIdMetadata;
+    this.canvasNameMetadata = this.appConfig.storytelling.canvasNameMetadata;
     this.pageOptions = new PaginationComponentOptions();
     this.loadStories();
   }
@@ -197,8 +204,8 @@ export class AddToStoryButtonComponent implements OnInit{
     this.activatedRoute.queryParams.pipe(
       switchMap((params) => {
         this.currentlySelectedCanvasId = params.canvasId;
-        const authorities = story.allMetadata(this.canvasMetadata).map(metadata => metadata.authority);
-        if (authorities.includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
+        const values = story.allMetadataValues(this.canvasIdMetadata);
+        if (values.includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
           this.notificationService.warning(
             null,
             this.translateService.get('iiif.canvas.add.to.story.warning'),
@@ -206,12 +213,17 @@ export class AddToStoryButtonComponent implements OnInit{
           this.isAddingCanvas = false;
           return of(null);
         }
-        const canvasMetadata = Object.assign(new MetadataValue(), {
-          value: this.dsoNameService.getName(this.object),
-          authority: this.currentlySelectedCanvasId,
+        const canvasIdMetadata = Object.assign(new MetadataValue(), {
+          value: this.currentlySelectedCanvasId,
         });
-        const patchOperation: MetadataPatchAddOperation = Object.assign(new MetadataPatchAddOperation(this.canvasMetadata, canvasMetadata));
-        return this.itemDataService.patch(story as Item, [patchOperation.toOperation()]);
+        const canvasNameMetadata = Object.assign(new MetadataValue(), {
+          value: this.dsoNameService.getName(this.object),
+        });
+        const patchOperations: MetadataPatchAddOperation[] = [
+          Object.assign(new MetadataPatchAddOperation(this.canvasIdMetadata, canvasIdMetadata)),
+          Object.assign(new MetadataPatchAddOperation(this.canvasNameMetadata, canvasNameMetadata)),
+        ];
+        return this.itemDataService.patch(story as Item, patchOperations.map(op => op.toOperation()));
       }),
       getFirstCompletedRemoteData(),
       take(1),
