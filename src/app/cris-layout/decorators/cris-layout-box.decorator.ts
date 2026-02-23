@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 
 import { GenericConstructor } from '../../core/shared/generic-constructor';
 import { ItemVersionsComponent } from '../../item-page/versions/item-versions.component';
+import { CrisLayoutAnnonaViewerBoxComponent } from '../cris-layout-matrix/cris-layout-box-container/boxes/annona-viewer/cris-layout-annona-viewer-box.component';
 import { CrisLayoutCollectionBoxComponent } from '../cris-layout-matrix/cris-layout-box-container/boxes/cris-layout-collection-box/cris-layout-collection-box.component';
 import { HierarchyComponent } from '../cris-layout-matrix/cris-layout-box-container/boxes/hierarchy/hierarchy.component';
 import { CrisLayoutIIIFToolbarBoxComponent } from '../cris-layout-matrix/cris-layout-box-container/boxes/iiif-toolbar/cris-layout-iiif-toolbar-box.component';
@@ -27,6 +28,7 @@ const layoutBoxesMap = new Map<LayoutBox, CrisLayoutBoxRenderOptions>([
   [LayoutBox.IIIFTOOLBAR, { componentRef: CrisLayoutIIIFToolbarBoxComponent, hasOwnContainer: false } as CrisLayoutBoxRenderOptions],
   [LayoutBox.VIDEOVIEWER, { componentRef: CrisLayoutMediaBoxComponent, hasOwnContainer: false } as CrisLayoutBoxRenderOptions],
   [LayoutBox.HIERARCHY, { componentRef: HierarchyComponent, hasOwnContainer: true } as CrisLayoutBoxRenderOptions],
+  [LayoutBox.ANNONA, { componentRef: CrisLayoutAnnonaViewerBoxComponent, hasOwnContainer: false } as CrisLayoutBoxRenderOptions],
 ]);
 
 export function getCrisLayoutBox(boxType: LayoutBox): CrisLayoutBoxRenderOptions {

@@ -18,7 +18,6 @@ import { AuthorizationDataService } from '../core/data/feature-authorization/aut
 import { FeatureID } from '../core/data/feature-authorization/feature-id';
 import { RemoteData } from '../core/data/remote-data';
 import { Item } from '../core/shared/item.model';
-import { getRemoteDataPayload } from '../core/shared/operators';
 import { CrisLayoutComponent } from '../cris-layout/cris-layout.component';
 import { ThemedItemAlertsComponent } from '../item-page/alerts/themed-item-alerts.component';
 import { AnnonaViewerComponent } from '../item-page/annona-viewer/annona-viewer.component';
@@ -56,8 +55,6 @@ export class CrisItemPageComponent implements OnInit {
 
   itemRD$: Observable<RemoteData<Item>>;
 
-  isStory$: Observable<boolean>;
-
 
   constructor(
     private authorizationService: AuthorizationDataService,
@@ -69,11 +66,6 @@ export class CrisItemPageComponent implements OnInit {
   ngOnInit() {
     this.itemRD$ = this.route.data.pipe(
       map((data) => data.dso as RemoteData<Item>),
-    );
-
-    this.isStory$ = this.itemRD$.pipe(
-      getRemoteDataPayload(),
-      map(item => item.entityType === 'Story'),
     );
 
     this.isAdmin$ = this.authorizationService.isAuthorized(FeatureID.AdministratorOf);

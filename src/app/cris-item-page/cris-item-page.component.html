@@ -8,10 +8,6 @@
                     [item]="itemRD?.payload"></ds-cris-layout>
     <router-outlet></router-outlet>
   </ng-container>
-
-  @if (isStory$ | async) {
-    <ds-annona-viewer [item]="itemRD?.payload"></ds-annona-viewer>
-  }
 </ng-container>
 
 
