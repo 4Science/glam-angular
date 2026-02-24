@@ -107,6 +107,8 @@ export class AdvancedTopSectionComponent implements OnInit {
    */
   selectedDiscoverConfiguration = new BehaviorSubject<string>(null);
 
+  hasStoryTellingStyle: boolean = false;
+
   loading$ = new BehaviorSubject<boolean>(true);
 
   discoveryConfigurationsTotalElementsMap: Map<string, number> = new Map<string, number>();
@@ -117,6 +119,7 @@ export class AdvancedTopSectionComponent implements OnInit {
     const sortDirection = SortDirection[this.advancedTopSection.order?.toUpperCase()] ?? SortDirection.ASC;
     this.sortOptions = new SortOptions(this.advancedTopSection.sortField, sortDirection);
     this.template = this.advancedTopSection.template ?? TopSectionTemplateType.DEFAULT;
+    this.hasStoryTellingStyle = this.advancedTopSection.cardStyle?.includes('storytelling');
     this.setDiscoveryConfigurationsTotalElementsMap();
   }
 

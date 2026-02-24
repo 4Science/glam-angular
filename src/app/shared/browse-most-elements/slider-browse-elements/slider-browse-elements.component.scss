@@ -32,4 +32,34 @@
     }
   }
 
+  .storytelling {
+    .card, .thumbnail-inner-container, .thumbnail-container {
+      border-radius: 10px
+    }
+
+    .thumbnail-container {
+      position: relative;
+    }
+
+    .transparent-overlay {
+      position: absolute;
+      inset: 0;
+
+      svg {
+        position: absolute;
+      }
+
+      .book-icon {
+        height: 140px;
+        width: 140px;
+        background-image: url("/assets/images/book-open-reader.svg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center center;
+        color:  rgba(217, 217, 217, 0.7);
+      }
+    }
+
+  }
+
 }

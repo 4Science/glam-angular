@@ -3619,6 +3619,8 @@
 
   "home.advanced-top-section.discovery.journalfondsHomePage": "Journal Fonds",
 
+  "home.advanced-top-section.storytelling": "Storytelling",
+
   "info.accessibility-settings.breadcrumbs": "Accessibility settings",
 
   "info.accessibility-settings.cookie-warning": "Saving the accessibility settings is currently not possible. Either log in to save the settings in user data, or accept the 'Accessibility Settings' cookie using the 'Cookie Settings' menu at the bottom of the page. Once the cookie has been accepted, you can reload the page to remove this message.",
@@ -7037,6 +7039,8 @@
   "default.search.results.head": "Search Results",
 
   "site.search.results.head": "Search Results",
+
+  "stories.search.results.head": "Search Results",
 
   "default-relationships.search.results.head": "Search Results",
 
