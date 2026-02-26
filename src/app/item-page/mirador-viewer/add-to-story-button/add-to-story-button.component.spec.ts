@@ -1,8 +1,8 @@
+import { Location } from '@angular/common';
 import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
@@ -27,6 +27,7 @@ describe('AddToStoryButtonComponent', () => {
   let dsoNameServiceSpy: jasmine.SpyObj<DSONameService>;
   let itemDataServiceSpy: jasmine.SpyObj<ItemDataService>;
   let notificationsSpy: jasmine.SpyObj<NotificationsService>;
+  let locationSpy: jasmine.SpyObj<Location>;
 
   const mockStory = {
     uuid: 'story-1',
@@ -57,8 +58,10 @@ describe('AddToStoryButtonComponent', () => {
     dsoNameServiceSpy = jasmine.createSpyObj('DSONameService', ['getName']);
     itemDataServiceSpy = jasmine.createSpyObj('ItemDataService', ['patch']);
     notificationsSpy = jasmine.createSpyObj('NotificationsService', ['success', 'error', 'warning']);
+    locationSpy = jasmine.createSpyObj('Location', ['path']);
 
     searchManagerSpy.search.and.returnValue(of({} as any));
+    locationSpy.path.and.returnValue('/items/test-item?canvasId=canvas-123');
 
     await TestBed.configureTestingModule({
       imports: [
@@ -71,12 +74,7 @@ describe('AddToStoryButtonComponent', () => {
         { provide: ItemDataService, useValue: itemDataServiceSpy },
         { provide: NotificationsService, useValue: notificationsSpy },
         { provide: APP_CONFIG, useValue: environment },
-        {
-          provide: ActivatedRoute,
-          useValue: {
-            queryParams: of({ canvasId: 'canvas-123' }),
-          },
-        },
+        { provide: Location, useValue: locationSpy },
       ],
     }).compileComponents();
 

@@ -3601,6 +3601,9 @@
   // "context-menu.actions.audit-item.btn": "Audit",
   "context-menu.actions.audit-item.btn": "Revisione",
 
+  // "context-menu.actions.annotate-story.btn": "Annotate Story",
+  "context-menu.actions.annotate-story.btn": "Annota Storia",
+
   // "context-menu.actions.bulk-import.btn": "Import into collection",
   "context-menu.actions.bulk-import.btn": "Importa nella collection",
 
@@ -7937,6 +7940,15 @@
   // "journalvolume.search.results.head": "Journal Volume Search Results",
   // TODO New key - Add a translation
   "journalvolume.search.results.head": "Journal Volume Search Results",
+
+  // "iiif.canvas.add.to.story.success": "Canvas succesfully added to te story \"{{storyName}}\"",
+  "iiif.canvas.add.to.story.success": "Canvas aggiunto con successo alla storia \"{{storyName}}\"",
+
+  // "iiif.canvas.add.to.story.error": "Something went wrong while adding the canvas to the story. Please try again later.",
+  "iiif.canvas.add.to.story.error": "Si è verificato un errore durante l'aggiunta del canvas alla storia. Si prega di riprovare più tardi.",
+
+  // "iiif.canvas.add.to.story.warning": "Canvas already added to the Story.",
+  "iiif.canvas.add.to.story.warning": "Canvas già aggiunto alla Storia.",
 
   // "iiifsearchable.listelement.badge": "Document Media",
   "iiifsearchable.listelement.badge": "Allegati",
