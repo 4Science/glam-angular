@@ -16,7 +16,10 @@ import {
   OnInit,
   ViewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  Router,
+  RouterLink,
+} from '@angular/router';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
@@ -34,6 +37,7 @@ import { Item } from 'src/app/core/shared/item.model';
 
 import { BitstreamImagesService } from '../../../core/services/bitstream-images.service';
 import { DSpaceObject } from '../../../core/shared/dspace-object.model';
+import { getItemPageRoute } from '../../../item-page/item-page-routing-paths';
 import { BtnDisabledDirective } from '../../btn-disabled.directive';
 import { hasValue } from '../../empty.util';
 import { ThemedTypeBadgeComponent } from '../../object-collection/shared/badges/type-badge/themed-type-badge.component';
@@ -93,6 +97,8 @@ export class SliderBrowseElementsComponent extends AbstractBrowseElementsCompone
 
   @ViewChild('sliderWrapper') sliderWrapperElementRef: ElementRef;
 
+  private router = inject(Router);
+
   ngOnInit() {
     super.ngOnInit();
 
@@ -127,6 +133,13 @@ export class SliderBrowseElementsComponent extends AbstractBrowseElementsCompone
 
   prev() {
     this.firstItemBS.next(this.firstItemBS.value - this.itemsPerPageBS.value);
+  }
+
+  navigateToItem(isStorytelling: boolean, item: DSpaceObject) {
+    if (!isStorytelling) {
+      return;
+    }
+    this.router.navigate([getItemPageRoute(item as Item)]);
   }
 
   ngOnChanges() {

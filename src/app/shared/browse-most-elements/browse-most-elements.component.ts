@@ -121,7 +121,7 @@ export class BrowseMostElementsComponent implements OnInit, OnChanges {
   setQueryParams(params: PaginatedSearchOptions): void {
     let config = params?.configuration;
 
-    if(config?.includes(this.homePageConfig)) {
+    if (config?.includes(this.homePageConfig)) {
       config = config.replace(this.homePageConfig, '');
     }
     this.searchQueryParams = {

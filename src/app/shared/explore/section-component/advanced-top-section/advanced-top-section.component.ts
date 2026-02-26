@@ -107,7 +107,7 @@ export class AdvancedTopSectionComponent implements OnInit {
    */
   selectedDiscoverConfiguration = new BehaviorSubject<string>(null);
 
-  hasStoryTellingStyle: boolean = false;
+  hasStoryTellingStyle = false;
 
   loading$ = new BehaviorSubject<boolean>(true);
 

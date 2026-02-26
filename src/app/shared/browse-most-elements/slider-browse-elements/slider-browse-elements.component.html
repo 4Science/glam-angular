@@ -10,27 +10,33 @@
   <div class="flex-fill d-flex flex-row gapx-3 flex-nowrap card-element-wrapper justify-content-center"
        *ngVar="(topSection.cardStyle === 'storytelling') as isStorytelling">
     <ng-container *ngFor="let item of (selectedSearchResultArray$ | async); let i = index; let last = last">
-      <div class="card">
+      <div class="card" [attr.role]="isStorytelling ? 'button' : 'presentation'" (click)="navigateToItem(isStorytelling, item)">
         @defer {
           @if (!isLoading) {
             <img [src]="(itemToImageHrefMap$ | async)?.get(item.uuid)" alt="hidden-image" style="display: none" #image />
             <div class="thumbnail-container" [ngClass]="topSection.cardStyle === 'storytelling' ? 'h-100' : 'h-50'">
               <div class="thumbnail-inner-container w-100 h-100 position-relative"
                    [dsBackgroundImage]="(itemToImageHrefMap$ | async)?.get(item.uuid)">
-                <ds-type-badge class="pl-1" [object]="item"></ds-type-badge>
+                @if (!isStorytelling) {
+                  <ds-type-badge class="pl-1" [object]="item"></ds-type-badge>
+                }
               </div>
               @if (isStorytelling) {
                 <div class="transparent-overlay h-100 w-100 d-flex justify-content-center align-items-center">
                   <svg viewbox="0 0 100 100" width="100%" height="100%">
                     <defs>
-                      <mask id="mask" x="0" y="0" width="100%" height="100%" fill="#D9D9D9">
+                      <mask id="mask" x="0" y="0" width="100%" height="100%">
                         <rect x="0" y="0" width="100%" height="100%" fill="#fff"/>
-                        <circle cx="50%" cy="50%" r="90" />
+                        <circle cx="50%" cy="50%" r="100" />
                       </mask>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" mask="url(#mask)" fill-opacity="0.7"/>
+                    <rect x="0" y="0" width="100%" height="100%" mask="url(#mask)"/>
                   </svg>
-                  <div class="book-icon"></div>
+                  <div class="book-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                      <path d="M160 96a96 96 0 1 1 192 0A96 96 0 1 1 160 96zm80 152l0 264-48.4-24.2c-20.9-10.4-43.5-17-66.8-19.3l-96-9.6C12.5 457.2 0 443.5 0 427L0 224c0-17.7 14.3-32 32-32l30.3 0c63.6 0 125.6 19.6 177.7 56zm32 264l0-264c52.1-36.4 114.1-56 177.7-56l30.3 0c17.7 0 32 14.3 32 32l0 203c0 16.4-12.5 30.2-28.8 31.8l-96 9.6c-23.2 2.3-45.9 8.9-66.8 19.3L272 512z"/>
+                    </svg>
+                  </div>
                 </div>
               }
             </div>
@@ -48,7 +54,9 @@
         <div class="text-container p-3 d-flex flex-column justify-content-between"
              [class.h-50]="!isStorytelling">
           <ng-container *ngVar="(item.firstMetadataValue('dc.description.abstract')) as description">
-            <div class="mb-3 font-weight-bold" [ngClass]="(description && !isStorytelling) ? 'h-25' : 'h-100'">
+            <div class="font-weight-bold"
+                 [class.mb-3]="!isStorytelling"
+                 [ngClass]="(description && !isStorytelling) ? 'h-25' : 'h-100'">
               <a [routerLink]="[getItemPageRoute(item)]"
                  [ngbTooltip]="item.firstMetadataValue('dc.title')"
                  [ngClass]="description ? 'ellipsis-y-2' : 'ellipsis-y-4'">
