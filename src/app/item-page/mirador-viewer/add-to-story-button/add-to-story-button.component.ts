@@ -1,14 +1,17 @@
-import { AsyncPipe } from '@angular/common';
+import {
+  AsyncPipe,
+  Location,
+} from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   inject,
   Input,
+  OnDestroy,
   OnInit,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import {
   TranslateModule,
@@ -17,8 +20,7 @@ import {
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
-  of,
-  switchMap,
+  Subscription,
 } from 'rxjs';
 import {
   map,
@@ -41,6 +43,7 @@ import {
 } from '../../../core/shared/operators';
 import { BtnDisabledDirective } from '../../../shared/btn-disabled.directive';
 import { DsSelectComponent } from '../../../shared/ds-select/ds-select.component';
+import { hasValue } from '../../../shared/empty.util';
 import { NotificationsService } from '../../../shared/notifications/notifications.service';
 import { PaginationComponentOptions } from '../../../shared/pagination/pagination-component-options.model';
 import { PaginatedSearchOptions } from '../../../shared/search/models/paginated-search-options.model';
@@ -63,7 +66,7 @@ import { VarDirective } from '../../../shared/utils/var.directive';
   ],
   standalone: true,
 })
-export class AddToStoryButtonComponent implements OnInit{
+export class AddToStoryButtonComponent implements OnInit, OnDestroy {
 
   /**
    * Subject to notify newly loaded stories
@@ -133,14 +136,20 @@ export class AddToStoryButtonComponent implements OnInit{
    */
   private readonly discoveryConfig = 'stories';
 
+  /**
+   * Subscription to detect canvasId changes
+   * @private
+   */
+  private routeSub: Subscription;
+
 
   protected readonly searchManager = inject(SearchManager);
   protected readonly dsoNameService = inject(DSONameService);
   protected readonly itemDataService = inject(ItemDataService);
-  protected readonly activatedRoute = inject(ActivatedRoute);
   protected readonly notificationService = inject(NotificationsService);
   protected readonly translateService = inject(TranslateService);
   protected readonly changeDetectorRef = inject(ChangeDetectorRef);
+  protected readonly location = inject(Location);
   protected readonly appConfig = inject(APP_CONFIG);
 
   @Input() object: DSpaceObject;
@@ -151,6 +160,12 @@ export class AddToStoryButtonComponent implements OnInit{
     this.canvasNameMetadata = this.appConfig.storytelling.canvasNameMetadata;
     this.pageOptions = new PaginationComponentOptions();
     this.loadStories();
+  }
+
+  ngOnDestroy() {
+    if (hasValue(this.routeSub)) {
+      this.routeSub.unsubscribe();
+    }
   }
 
   toggleSelection() {
@@ -201,30 +216,37 @@ export class AddToStoryButtonComponent implements OnInit{
 
   addCanvasToStory(story: DSpaceObject) {
     this.isAddingCanvas = true;
-    this.activatedRoute.queryParams.pipe(
-      switchMap((params) => {
-        this.currentlySelectedCanvasId = params.canvasId;
-        const values = story.allMetadataValues(this.canvasIdMetadata);
-        if (values.includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
-          this.notificationService.warning(
-            null,
-            this.translateService.get('iiif.canvas.add.to.story.warning'),
-          );
-          this.isAddingCanvas = false;
-          return of(null);
-        }
-        const canvasIdMetadata = Object.assign(new MetadataValue(), {
-          value: this.currentlySelectedCanvasId,
-        });
-        const canvasNameMetadata = Object.assign(new MetadataValue(), {
-          value: this.dsoNameService.getName(this.object),
-        });
-        const patchOperations: MetadataPatchAddOperation[] = [
-          Object.assign(new MetadataPatchAddOperation(this.canvasIdMetadata, canvasIdMetadata)),
-          Object.assign(new MetadataPatchAddOperation(this.canvasNameMetadata, canvasNameMetadata)),
-        ];
-        return this.itemDataService.patch(story as Item, patchOperations.map(op => op.toOperation()));
-      }),
+    const path = this.location.path();
+    const queryParamsIndex = path.indexOf('?');
+    if (queryParamsIndex !== -1) {
+      const queryString = path.substring(queryParamsIndex + 1);
+      const params = new URLSearchParams(queryString);
+      this.currentlySelectedCanvasId = params.get('canvasId');
+    }
+
+    const values = story.allMetadataValues(this.canvasIdMetadata);
+
+    if (values.includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
+      this.notificationService.warning(
+        null,
+        this.translateService.get('iiif.canvas.add.to.story.warning'),
+      );
+      this.isAddingCanvas = false;
+      return;
+    }
+
+    const canvasIdMetadata = Object.assign(new MetadataValue(), {
+      value: this.currentlySelectedCanvasId,
+    });
+    const canvasNameMetadata = Object.assign(new MetadataValue(), {
+      value: this.dsoNameService.getName(this.object),
+    });
+    const patchOperations: MetadataPatchAddOperation[] = [
+      Object.assign(new MetadataPatchAddOperation(this.canvasIdMetadata, canvasIdMetadata)),
+      Object.assign(new MetadataPatchAddOperation(this.canvasNameMetadata, canvasNameMetadata)),
+    ];
+
+    this.itemDataService.patch(story as Item, patchOperations.map(op => op.toOperation())).pipe(
       getFirstCompletedRemoteData(),
       take(1),
     ).subscribe((rd) => {
