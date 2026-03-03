@@ -12,7 +12,7 @@ function setManifestAndReloadViewer(manifest) {
   const annonaContainer = document.querySelector('#annona');
   const existingStoryboard = annonaContainer.querySelector(storyboardTag);
   storyboard.setAttribute('url', 'annotationListLoader');
-  storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'; annoview: 'sidebyside';");
+  storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'; annoview: 'sidebyside'; toggleoverlay: true;");
   if (annonaContainer.contains(existingStoryboard)) {
     annonaContainer.removeChild(existingStoryboard);
   }
