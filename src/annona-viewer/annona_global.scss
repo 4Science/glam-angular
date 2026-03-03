@@ -50,12 +50,14 @@
 .annona-viewer-container {
   display: flex;
   width: 100%;
+  padding-top: 0.25rem;
+  padding-left: 8px;
 
   #thumbSidebar {
     width: var(--ds-thumbnail-max-width);
     min-width: var(--ds-thumbnail-max-width);
     overflow-y: auto;
-    padding: 1.5rem 8px;
+    padding: 0 8px;
     max-height: var(--ds-annona-viewer-max-height);
 
     .thumb {
@@ -79,23 +81,27 @@
 
   #toggleSidebarButton {
     position: absolute;
-    top: 60px;
-    right: calc(var(--ds-thumbnail-max-width) - 20px);
+    top: 80px;
+    right: var(--ds-thumbnail-max-width);
     width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: none;
+    height: 60px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     transition: right 0.3s ease, background 0.2s ease;
     z-index: 1000;
+    box-shadow: none;
+
+    i {
+      color: #{$primary};
+      font-size: 1.25rem;
+    }
   }
 
   #annona {
-    padding: 1.5rem 0;
     width: calc(100% - 125px);
 
     #annotation_controls {
@@ -156,6 +162,19 @@
     #perpageButton,
     #settings_button {
       display: none;
+    }
+  }
+
+  .sidebyside {
+    flex-direction: row-reverse;
+    padding-top: 10px;
+
+    .annotation {
+      position: relative;
+      left: unset;
+      margin-right: 10px;
+      overflow: auto;
+      border-bottom: 1px solid #{$primary};
     }
   }
 }

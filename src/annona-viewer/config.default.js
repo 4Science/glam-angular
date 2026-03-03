@@ -11,9 +11,8 @@ function setManifestAndReloadViewer(manifest) {
   const storyboard = document.createElement(storyboardTag);
   const annonaContainer = document.querySelector('#annona');
   const existingStoryboard = annonaContainer.querySelector(storyboardTag);
-  storyboard.setAttribute('annotationurl', 'annotationListLoader');
-  // Start from first annotation on page filling the container with the image
-  // storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'");
+  storyboard.setAttribute('url', 'annotationListLoader');
+  storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'; annoview: 'sidebyside'; ");
   if (annonaContainer.contains(existingStoryboard)) {
     annonaContainer.removeChild(existingStoryboard);
   }
@@ -90,17 +89,17 @@ function addSidebarToggleButton() {
   button.id = 'toggleSidebarButton';
   button.type = 'button';
   button.setAttribute('aria-label', 'Toggle thumbnails');
-  button.className = 'btn btn-secondary';
+  button.className = 'btn';
 
-  button.innerHTML = `<i class="fas fa-chevron-right"></i>`;
+  button.innerHTML = `<i class="fas fa-caret-right"></i>`;
 
   button.addEventListener('click', () => {
     const hidden = wrapper.classList.toggle('sidebar-hidden');
 
     // swap icon direction
     button.innerHTML = hidden
-      ? `<i class="fas fa-chevron-left"></i>`
-      : `<i class="fas fa-chevron-right"></i>`;
+      ? `<i class="fas fa-caret-left"></i>`
+      : `<i class="fas fa-caret-right"></i>`;
   });
 
   wrapper.appendChild(button);
