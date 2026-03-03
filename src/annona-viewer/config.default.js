@@ -12,7 +12,7 @@ function setManifestAndReloadViewer(manifest) {
   const annonaContainer = document.querySelector('#annona');
   const existingStoryboard = annonaContainer.querySelector(storyboardTag);
   storyboard.setAttribute('url', 'annotationListLoader');
-  storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'; annoview: 'sidebyside'; ");
+  storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'; annoview: 'sidebyside';");
   if (annonaContainer.contains(existingStoryboard)) {
     annonaContainer.removeChild(existingStoryboard);
   }
@@ -203,7 +203,10 @@ async function fetchManifestFromUrl(url) {
       setActiveThumb(0);
       setManifestAndReloadViewer(manifest);
 
-      waitForStoryboardViewer((viewerNode) => attachCanvasWatchers(viewerNode));
+      waitForStoryboardViewer((viewerNode) => {
+        attachCanvasWatchers(viewerNode);
+        attachAutorunButtonWatcher(viewerNode);
+      });
     } catch (err) {
       console.error('Error initializing Annona viewer:', err);
     }

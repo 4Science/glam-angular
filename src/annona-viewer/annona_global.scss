@@ -163,6 +163,15 @@
     #settings_button {
       display: none;
     }
+
+    .infolink.buttonlink {
+      display: none;
+
+      &.annoinfolink,
+      &.imageinfolink {
+        display: block;
+      }
+    }
   }
 
   .sidebyside {
@@ -177,4 +186,5 @@
       border-bottom: 1px solid #{$primary};
     }
   }
+
 }
