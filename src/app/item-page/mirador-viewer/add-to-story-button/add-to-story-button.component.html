@@ -20,7 +20,7 @@
               role="menuitem" type="button" [title]="storyName"
               [dsBtnDisabled]="isLoading || isAddingCanvas"
               (click)="addCanvasToStory(story)">
-        {{ storyName }}
+        <span [innerHTML]="storyName"></span>
       </button>
     }
     @if (isLoading) {

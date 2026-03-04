@@ -74,6 +74,7 @@ describe('ExploreComponent', () => {
     defaultLayoutMode: LayoutModeEnum.LIST,
     showAllResults: true,
     template: TopSectionTemplateType.DEFAULT,
+    bundle: 'ORIGINAL',
   };
 
   const searchComponent: SearchSection = {

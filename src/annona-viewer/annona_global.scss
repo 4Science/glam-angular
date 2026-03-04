@@ -135,12 +135,10 @@
       .fa-redo { @include icon-text("\f01e", " Reload"); }
     }
 
-    #prevButton span {
-      .fa-arrow-left { @include icon-text("\f060", " Previous"); }
-    }
-
-    #nextButton span {
-      .fa-arrow-right { @include icon-text("\f061", " Next"); }
+    #infoButton span {
+      .fa-file-alt { @include icon-text(null, " Annotations"); }
+      .fa-info-circle { @include icon-text(null, " Info"); }
+      .fa-window-close { @include icon-text(null, " Close info"); }
     }
 
     #overlayButton span {
@@ -153,13 +151,14 @@
       .fa-compress { @include icon-text(null, " Compress"); }
     }
 
-    #infoButton,
     #zoominButton,
     #zoomoutButton,
     #homeButton,
     #keyboardButton,
     #settingsButton,
     #perpageButton,
+    #nextButton,
+    #prevButton,
     #settings_button {
       display: none;
     }
@@ -167,16 +166,13 @@
     .infolink.buttonlink {
       display: none;
 
-      &.annoinfolink,
       &.imageinfolink {
         display: block;
       }
     }
 
-    .imageinfo {
-      #Manifest {
-        display: none;
-      }
+    #imageurl {
+      display: none;
     }
   }
 
@@ -192,5 +188,35 @@
       border-bottom: 1px solid #{$primary};
     }
   }
+}
 
+
+:lang(it) {
+  .annona-viewer-container {
+    #annona {
+      #autorunButton span {
+        .fa-magic { @include icon-text("\f144", " Autoplay"); }
+        .fa-stop-circle { @include icon-text(null, " Stop"); }
+      }
+
+      #fullscreenButton span {
+        .fa-expand { @include icon-text(null, " Espandi"); }
+        .fa-compress { @include icon-text(null, " Comprimi"); }
+      }
+
+      #overlayButton span {
+        .fa-toggle-off { @include icon-text("\f06e", " Mostra tutto"); }
+        .fa-toggle-on { @include icon-text("\f070", " Nascondi tutto"); }
+      }
+
+      #infoButton span {
+        .fa-file-alt { @include icon-text(null, " Annotazioni"); }
+        .fa-window-close { @include icon-text(null, " Chiudi info"); }
+      }
+
+      #reloadButton span {
+        .fa-redo { @include icon-text("\f01e", " Ricarica"); }
+      }
+    }
+  }
 }

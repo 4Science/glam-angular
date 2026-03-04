@@ -1029,6 +1029,7 @@ export class DefaultAppConfig implements AppConfig {
   storytelling: StorytellingConfig = {
     canvasIdMetadata: 'glam.bitstream.canvasid',
     canvasNameMetadata: 'glam.bitstream.name',
+    itemLinkMetadata: 'glam.bitstream.relatedItem',
   };
 
   loader: LoaderConfig = {

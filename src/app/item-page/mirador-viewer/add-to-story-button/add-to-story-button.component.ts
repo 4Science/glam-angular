@@ -17,10 +17,11 @@ import {
   TranslateModule,
   TranslateService,
 } from '@ngx-translate/core';
-import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import {
   BehaviorSubject,
   Subscription,
+  switchMap,
 } from 'rxjs';
 import {
   map,
@@ -32,6 +33,7 @@ import { DSpaceObject } from 'src/app/core/shared/dspace-object.model';
 import { APP_CONFIG } from '../../../../config/app-config.interface';
 import { DSONameService } from '../../../core/breadcrumbs/dso-name.service';
 import { SearchManager } from '../../../core/browse/search-manager';
+import { BitstreamDataService } from '../../../core/data/bitstream-data.service';
 import { ItemDataService } from '../../../core/data/item-data.service';
 import { MetadataPatchAddOperation } from '../../../core/data/object-updates/patch-operation-service/operations/metadata/metadata-patch-add-operation.model';
 import { Item } from '../../../core/shared/item.model';
@@ -58,7 +60,7 @@ import { VarDirective } from '../../../shared/utils/var.directive';
     DsSelectComponent,
     NgbDropdownModule,
     FormsModule,
-    InfiniteScrollModule,
+    InfiniteScrollDirective,
     TranslateModule,
     AsyncPipe,
     BtnDisabledDirective,
@@ -66,6 +68,10 @@ import { VarDirective } from '../../../shared/utils/var.directive';
   ],
   standalone: true,
 })
+
+/**
+ * Button component with infinite scroll dropdown, used to load stories and patch canvas information.
+ */
 export class AddToStoryButtonComponent implements OnInit, OnDestroy {
 
   /**
@@ -131,6 +137,12 @@ export class AddToStoryButtonComponent implements OnInit, OnDestroy {
   private canvasNameMetadata: string;
 
   /**
+   * The metadata where to store the item name
+   * @private
+   */
+  private itemLinkMetadata: string;
+
+  /**
    * The discovery config to use to load the sories
    * @private
    */
@@ -150,6 +162,7 @@ export class AddToStoryButtonComponent implements OnInit, OnDestroy {
   protected readonly translateService = inject(TranslateService);
   protected readonly changeDetectorRef = inject(ChangeDetectorRef);
   protected readonly location = inject(Location);
+  protected readonly bitstreamService = inject(BitstreamDataService);
   protected readonly appConfig = inject(APP_CONFIG);
 
   @Input() object: DSpaceObject;
@@ -158,6 +171,7 @@ export class AddToStoryButtonComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.canvasIdMetadata = this.appConfig.storytelling.canvasIdMetadata;
     this.canvasNameMetadata = this.appConfig.storytelling.canvasNameMetadata;
+    this.itemLinkMetadata = this.appConfig.storytelling.itemLinkMetadata;
     this.pageOptions = new PaginationComponentOptions();
     this.loadStories();
   }
@@ -223,7 +237,6 @@ export class AddToStoryButtonComponent implements OnInit, OnDestroy {
       const params = new URLSearchParams(queryString);
       this.currentlySelectedCanvasId = params.get('canvasId');
     }
-
     const values = story.allMetadataValues(this.canvasIdMetadata);
 
     if (values.includes(this.currentlySelectedCanvasId) || this.alreadyAddedCanvasIds.includes(this.currentlySelectedCanvasId)) {
@@ -235,19 +248,32 @@ export class AddToStoryButtonComponent implements OnInit, OnDestroy {
       return;
     }
 
+    const bitstream$ = this.bitstreamService.findById(this.currentlySelectedCanvasId);
+
     const canvasIdMetadata = Object.assign(new MetadataValue(), {
       value: this.currentlySelectedCanvasId,
     });
-    const canvasNameMetadata = Object.assign(new MetadataValue(), {
-      value: this.dsoNameService.getName(this.object),
+    const itemLinkMetadata = Object.assign(new MetadataValue(), {
+      value: this.object.firstMetadataValue('dc.identifier.uri'),
     });
     const patchOperations: MetadataPatchAddOperation[] = [
       Object.assign(new MetadataPatchAddOperation(this.canvasIdMetadata, canvasIdMetadata)),
-      Object.assign(new MetadataPatchAddOperation(this.canvasNameMetadata, canvasNameMetadata)),
+      Object.assign(new MetadataPatchAddOperation(this.itemLinkMetadata, itemLinkMetadata)),
     ];
 
-    this.itemDataService.patch(story as Item, patchOperations.map(op => op.toOperation())).pipe(
+    bitstream$.pipe(
       getFirstCompletedRemoteData(),
+      getRemoteDataPayload(),
+      switchMap((bitstream) => {
+        const bitstreamNameMetadata = Object.assign(new MetadataValue(), {
+          value: this.dsoNameService.getName(bitstream),
+        });
+        patchOperations.push(
+          Object.assign(new MetadataPatchAddOperation(this.canvasNameMetadata, bitstreamNameMetadata)),
+        );
+        return this.itemDataService.patch(story as Item, patchOperations.map(op => op.toOperation()))
+          .pipe(getFirstCompletedRemoteData());
+      }),
       take(1),
     ).subscribe((rd) => {
       if (rd.hasSucceeded) {

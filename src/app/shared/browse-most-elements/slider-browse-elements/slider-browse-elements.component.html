@@ -26,11 +26,11 @@
                   <svg viewbox="0 0 100 100" width="100%" height="100%">
                     <defs>
                       <mask id="mask" x="0" y="0" width="100%" height="100%">
-                        <rect x="0" y="0" width="100%" height="100%" fill="#fff"/>
+                        <rect x="0" y="0" width="100%" height="100%" fill="#fff" rx="10" ry="10"/>
                         <circle cx="50%" cy="50%" r="100" />
                       </mask>
                     </defs>
-                    <rect x="0" y="0" width="100%" height="100%" mask="url(#mask)"/>
+                    <rect x="0" y="0" width="100%" height="100%" mask="url(#mask)" rx="10" ry="10"/>
                   </svg>
                   <div class="book-icon">
                     <img src="assets/images/book-icon.svg" alt="Book icon" />
@@ -55,11 +55,17 @@
             <div class="font-weight-bold"
                  [class.mb-3]="!isStorytelling"
                  [ngClass]="(description && !isStorytelling) ? 'h-25' : 'h-100'">
-              <a [routerLink]="[getItemPageRoute(item)]"
-                 [ngbTooltip]="item.firstMetadataValue('dc.title')"
-                 [ngClass]="description ? 'ellipsis-y-2' : 'ellipsis-y-4'">
-                <span>{{ item.firstMetadataValue('dc.title') }}</span>
-              </a>
+              @if (isStorytelling) {
+                <a [ngbTooltip]="item.firstMetadataValue('dc.title')" class="ellipsis-y-2">
+                  <span [innerHTML]="item.firstMetadataValue('dc.title')"></span>
+                </a>
+              } @else {
+                <a [routerLink]="[getItemPageRoute(item)]"
+                   [ngbTooltip]="item.firstMetadataValue('dc.title')"
+                   [ngClass]="description ? 'ellipsis-y-2' : 'ellipsis-y-4'">
+                  <span [innerHTML]="item.firstMetadataValue('dc.title')"></span>
+                </a>
+              }
             </div>
             <ng-container *ngIf="description && !isStorytelling">
               <div class="h-75 description">

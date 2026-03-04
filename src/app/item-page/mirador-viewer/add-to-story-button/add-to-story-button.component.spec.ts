@@ -10,13 +10,16 @@ import { APP_CONFIG } from '../../../../config/app-config.interface';
 import { environment } from '../../../../environments/environment';
 import { DSONameService } from '../../../core/breadcrumbs/dso-name.service';
 import { SearchManager } from '../../../core/browse/search-manager';
+import { BitstreamDataService } from '../../../core/data/bitstream-data.service';
 import { ItemDataService } from '../../../core/data/item-data.service';
+import { Bitstream } from '../../../core/shared/bitstream.model';
 import { MetadataValue } from '../../../core/shared/metadata.models';
 import { NotificationsService } from '../../../shared/notifications/notifications.service';
 import {
   createFailedRemoteDataObject$,
   createSuccessfulRemoteDataObject$,
 } from '../../../shared/remote-data.utils';
+import { createPaginatedList } from '../../../shared/testing/utils.test';
 import { AddToStoryButtonComponent } from './add-to-story-button.component';
 
 describe('AddToStoryButtonComponent', () => {
@@ -37,6 +40,7 @@ describe('AddToStoryButtonComponent', () => {
 
   const mockObject = {
     uuid: 'canvas-1',
+    firstMetadataValue: jasmine.createSpy().and.returnValue([]),
   } as any;
 
   const mockSearchResponse = {
@@ -50,6 +54,12 @@ describe('AddToStoryButtonComponent', () => {
     hasSucceeded: true,
     payload: {
       page: mockSearchResponse,
+    },
+  };
+
+  const mockBitstreamDataService = {
+    findById() {
+      return createSuccessfulRemoteDataObject$(createPaginatedList([new Bitstream()]));
     },
   };
 
@@ -73,6 +83,7 @@ describe('AddToStoryButtonComponent', () => {
         { provide: DSONameService, useValue: dsoNameServiceSpy },
         { provide: ItemDataService, useValue: itemDataServiceSpy },
         { provide: NotificationsService, useValue: notificationsSpy },
+        { provide: BitstreamDataService, useValue: mockBitstreamDataService },
         { provide: APP_CONFIG, useValue: environment },
         { provide: Location, useValue: locationSpy },
       ],

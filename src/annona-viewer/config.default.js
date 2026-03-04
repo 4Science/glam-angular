@@ -1,18 +1,18 @@
 import './annona_global.scss';
 
 let annonaActiveThumbIndex = 0;
+let totalCanvases = 0;
+let autorunObserver = null;
+let isAutorunActive = false;
+let canvasChangeObserver = null;
 
-function setManifestAndReloadViewer(manifest) {
-  // Load new manifest into annotation loader element
-  const annotationLoader = document.querySelector('#annotationListLoader');
-  annotationLoader.innerHTML = JSON.stringify(manifest);
-
+function setManifestAndReloadViewer(manifestUrl) {
   const storyboardTag = 'iiif-storyboard';
   const storyboard = document.createElement(storyboardTag);
   const annonaContainer = document.querySelector('#annona');
   const existingStoryboard = annonaContainer.querySelector(storyboardTag);
-  storyboard.setAttribute('url', 'annotationListLoader');
-  storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'; annoview: 'sidebyside'; toggleoverlay: true;");
+  storyboard.setAttribute('url', manifestUrl);
+  storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'; annoview: 'sidebyside'; toggleoverlay: true; startenddisplay: 'tags'");
   if (annonaContainer.contains(existingStoryboard)) {
     annonaContainer.removeChild(existingStoryboard);
   }
@@ -21,28 +21,42 @@ function setManifestAndReloadViewer(manifest) {
 
 function goToCanvasIndex(index) {
   const viewer = document.querySelector('#storyboard_viewer');
-  const currentIndex = annonaActiveThumbIndex;
-
   if (!viewer) {
     return
   };
 
-  const next = document.querySelector('#nextPageButton');
-  const prev = document.querySelector('#previousPageButton');
+  const diff = index - annonaActiveThumbIndex;
+  const button = diff > 0 ? '#nextPageButton' : '#previousPageButton';
+  const clicks = Math.abs(diff);
 
-  const diff = index - currentIndex;
-
-  if (diff > 0) {
-    for (let i = 0; i < diff; i++) {
-      next?.click()
-    };
-  } else if (diff < 0) {
-    for (let i = 0; i < Math.abs(diff); i++) {
-      prev?.click()
-    };
+  const btn = document.querySelector(button);
+  for (let i = 0; i < clicks; i++) {
+    btn?.click();
   }
 
   setActiveThumb(index);
+  setTimeout(() => attachReloadButtonListener(), 100);
+  waitForAutoRunButtonAndReattachObserver();
+}
+
+function waitForAutoRunButtonAndReattachObserver() {
+  setTimeout(() => {
+    const autorunButton = document.querySelector('#autorunButton');
+    if (!autorunButton) {
+      console.warn('Autorun button not found when trying to restart');
+      return;
+    }
+
+    const isCurrentlyActive = autorunButton.querySelector('.fa-stop-circle') !== null;
+    if (!isCurrentlyActive) {
+      setupAutorunWatcher(autorunButton);
+      if (isAutorunActive) {
+        autorunButton.click();
+      }
+    } else {
+      waitForElement('#tags', '#storyboard_viewer', observeTagsElement);
+    }
+  }, 1000);
 }
 
 
@@ -51,19 +65,14 @@ function buildThumbnailSidebarFromManifest(manifest) {
   sidebar.innerHTML = '';
 
   const canvases = manifest.sequences?.[0]?.canvases;
-  if (!canvases?.length) {
-    return
-  };
+  if (!canvases?.length) return;
 
+  totalCanvases = canvases.length;
   canvases.forEach((canvas, index) => {
-    let img = canvas.thumbnail?.['@id'];
-    if (!img) {
-      img = '/assets/images/replacement_image.svg';
-      return;
-    };
+    const img = canvas.thumbnail?.['@id'] || '/assets/images/replacement_image.svg';
+    if (!canvas.thumbnail?.['@id']) return;
 
     const label = canvas.label || `Page ${index + 1}`;
-
     const div = document.createElement('div');
     div.className = 'thumb';
     div.dataset.index = index;
@@ -72,6 +81,7 @@ function buildThumbnailSidebarFromManifest(manifest) {
     div.addEventListener('click', () => {
       goToCanvasIndex(index, manifest);
       setActiveThumb(index);
+      waitForAutoRunButtonAndReattachObserver();
     });
 
     sidebar.appendChild(div);
@@ -81,25 +91,18 @@ function buildThumbnailSidebarFromManifest(manifest) {
 
 function addSidebarToggleButton() {
   const wrapper = document.querySelector('#annonaWrapper');
-  if (!wrapper) {
-    return;
-  };
+  if (!wrapper) return;
 
   const button = document.createElement('button');
   button.id = 'toggleSidebarButton';
   button.type = 'button';
   button.setAttribute('aria-label', 'Toggle thumbnails');
   button.className = 'btn';
-
   button.innerHTML = `<i class="fas fa-caret-right"></i>`;
 
   button.addEventListener('click', () => {
     const hidden = wrapper.classList.toggle('sidebar-hidden');
-
-    // swap icon direction
-    button.innerHTML = hidden
-      ? `<i class="fas fa-caret-left"></i>`
-      : `<i class="fas fa-caret-right"></i>`;
+    button.innerHTML = `<i class="fas fa-caret-${hidden ? 'left' : 'right'}"></i>`;
   });
 
   wrapper.appendChild(button);
@@ -111,7 +114,7 @@ function addSidebarToggleButton() {
 function setActiveThumb(index) {
   const thumbs = document.querySelectorAll('.thumb');
   if (!thumbs.length) {
-    return;
+    return
   };
 
   annonaActiveThumbIndex = index;
@@ -120,38 +123,180 @@ function setActiveThumb(index) {
   });
 }
 
+// Generic function to attach button listeners with duplicate prevention
+function attachButtonListener(selector, callback, options = {}) {
+  const { viewerNode = document.querySelector('#storyboard_viewer'), preventDuplicate = true } = options;
+
+  if (!viewerNode) {
+    return;
+  }
+
+  const attachListener = () => {
+    const button = document.querySelector(selector);
+    if (button && (!preventDuplicate || !button.dataset.listenerAttached)) {
+      if (preventDuplicate) {
+        button.dataset.listenerAttached = 'true';
+      }
+      callback(button);
+      return true;
+    }
+    return false;
+  };
+
+  if (attachListener()) {
+    return;
+  }
+
+  const observer = new MutationObserver((mutations, obs) => {
+    if (attachListener()) obs.disconnect();
+  });
+
+  observer.observe(viewerNode, { childList: true, subtree: true });
+}
+
 function attachCanvasWatchers(viewerNode) {
   if (!viewerNode) {
     return;
   }
 
-  const attachListeners = () => {
-    const next = document.querySelector('#nextPageButton');
-    const prev = document.querySelector('#previousPageButton');
+  attachButtonListener('#nextPageButton', (btn) => {
+    btn.addEventListener('click', () => {
+      setActiveThumb(annonaActiveThumbIndex + 1);
+      waitForAutoRunButtonAndReattachObserver();
+      attachReloadButtonListener();
+    });
+  }, { viewerNode });
 
-    if (next) {
-      next.addEventListener('click', () => {
-        console.log('clicked next');
-        setActiveThumb(annonaActiveThumbIndex + 1)
-      });
+  attachButtonListener('#previousPageButton', (btn) => {
+    btn.addEventListener('click', () => {
+      setActiveThumb(annonaActiveThumbIndex - 1);
+      waitForAutoRunButtonAndReattachObserver();
+      attachReloadButtonListener();
+    });
+  }, { viewerNode });
+}
+
+function attachReloadButtonListener() {
+  attachButtonListener('#reloadButton', (btn) => {
+    btn.addEventListener('click', () => {
+      setTimeout(() => {
+        waitForStoryboardViewer((newViewerNode) => {
+          attachCanvasWatchers(newViewerNode);
+          attachAutorunListener(newViewerNode);
+          attachReloadButtonListener();
+          waitForAutoRunButtonAndReattachObserver();
+        });
+      }, 100);
+    });
+  });
+}
+
+function attachAutorunListener(viewerNode) {
+  if (!viewerNode) {
+    return;
+  }
+
+  let currentButton = null;
+  attachButtonListener('#autorunButton', (btn) => {
+    if (btn !== currentButton) {
+      currentButton = btn;
+      setupAutorunWatcher(btn);
     }
+  }, { viewerNode, preventDuplicate: false });
+}
 
-    if (prev) {
-      prev.addEventListener('click', () => setActiveThumb(annonaActiveThumbIndex - 1));
-    }
+function setupAutorunWatcher(autorunButton) {
+  if (autorunButton.dataset.autorunListenerAttached) {
+    return;
+  }
 
-    return (prev || next) ? true : false;
-  };
+  autorunButton.dataset.autorunListenerAttached = 'true';
 
-  if (attachListeners()) {
-    return
-  };
+  autorunButton.addEventListener('click', () => {
+    setTimeout(() => {
+      const isActive = autorunButton.querySelector('.fa-stop-circle') !== null;
+      isAutorunActive = isActive;
 
-  const observer = new MutationObserver((mutations, obs) => {
-    if (attachListeners()) obs.disconnect();
+      if (isActive) {
+        watchForAutorunCompletion();
+      } else if (autorunObserver) {
+        autorunObserver.disconnect();
+        autorunObserver = null;
+      }
+    }, 100);
   });
 
-  observer.observe(viewerNode , { childList: true, subtree: true });
+  if (isAutorunActive) {
+    watchForAutorunCompletion();
+  }
+}
+
+function watchForAutorunCompletion() {
+  if (autorunObserver) {
+    autorunObserver.disconnect();
+  }
+
+  const tagsElement = document.querySelector('#tags');
+  if (tagsElement) {
+    observeTagsElement(tagsElement);
+  } else {
+    waitForElement('#tags', '#storyboard_viewer', observeTagsElement);
+  }
+}
+
+function waitForElement(selector, parentSelector, callback) {
+  const parentNode = document.querySelector(parentSelector);
+  if (!parentNode) {
+    return;
+  }
+
+  autorunObserver = new MutationObserver((mutations, obs) => {
+    const element = document.querySelector(selector);
+    if (element) {
+      obs.disconnect();
+      callback(element);
+    }
+  });
+
+  autorunObserver.observe(parentNode, { childList: true, subtree: true });
+}
+
+function observeTagsElement(tagsElement) {
+  if (autorunObserver) {
+    autorunObserver.disconnect();
+  }
+
+  const parentNode = tagsElement.parentNode;
+  if (!parentNode) {
+    return;
+  }
+
+  autorunObserver = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.removedNodes.forEach((node) => {
+        if (node === tagsElement || node.id === 'tags') {
+          handleAutorunCompletion();
+        }
+      });
+    });
+  });
+
+  autorunObserver.observe(parentNode, { childList: true });
+}
+
+function handleAutorunCompletion() {
+  if (autorunObserver) {
+    autorunObserver.disconnect();
+    autorunObserver = null;
+  }
+
+  if (annonaActiveThumbIndex >= totalCanvases - 1) {
+    isAutorunActive = false;
+    const autorunButton = document.querySelector('#autorunButton');
+    autorunButton?.click();
+  } else {
+    goToCanvasIndex(annonaActiveThumbIndex + 1);
+  }
 }
 
 function waitForStoryboardViewer(callback) {
@@ -190,22 +335,27 @@ async function fetchManifestFromUrl(url) {
   return res.json();
 }
 
+function setLanguage() {
+  const lang = window.parent.document.body.parentNode.lang;
+  document.documentElement.setAttribute('lang', lang ?? 'en');
+}
 
 (() => {
+  // Set same language as parent to apply translations from scss
+  setLanguage();
   document.addEventListener('DOMContentLoaded', async () => {
     try {
       const manifestUrl = getManifestUrlFromQuery();
-      console.log('Loading manifest from:', manifestUrl);
-
       const manifest = await fetchManifestFromUrl(manifestUrl);
 
       buildThumbnailSidebarFromManifest(manifest);
       setActiveThumb(0);
-      setManifestAndReloadViewer(manifest);
+      setManifestAndReloadViewer(manifestUrl);
 
       waitForStoryboardViewer((viewerNode) => {
         attachCanvasWatchers(viewerNode);
-        attachAutorunButtonWatcher(viewerNode);
+        attachAutorunListener(viewerNode);
+        attachReloadButtonListener();
       });
     } catch (err) {
       console.error('Error initializing Annona viewer:', err);
