@@ -60,6 +60,11 @@ export class SearchFacetOptionComponent implements OnInit {
   @Input() inPlaceSearch: boolean;
 
   /**
+   * Emits true when this option is currently active
+   */
+  isChecked$: Observable<boolean>;
+
+  /**
    * Emits true when this option should be visible and false when it should be invisible
    */
   isVisible: Observable<boolean>;
@@ -100,7 +105,8 @@ export class SearchFacetOptionComponent implements OnInit {
 
     this.paginationId = this.searchConfigService.paginationID;
     this.searchLink = this.getSearchLink();
-    this.isVisible = this.isChecked().pipe(map((checked: boolean) => !checked));
+    this.isChecked$ = this.isChecked();
+    this.isVisible = this.isChecked$.pipe(map((checked: boolean) => !checked));
     this.addQueryParams$ = this.updateAddParams();
   }
 

@@ -1,4 +1,8 @@
-import { AsyncPipe } from '@angular/common';
+import {
+  AsyncPipe,
+  NgFor,
+  NgIf,
+} from '@angular/common';
 import { Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { LineChartModule } from '@swimlane/ngx-charts';
@@ -15,6 +19,8 @@ import { AbstractChartComponent } from '../abstract-chart/abstract-chart.compone
   imports: [
     LineChartModule,
     AsyncPipe,
+    NgFor,
+    NgIf,
     TranslateModule,
   ],
 })

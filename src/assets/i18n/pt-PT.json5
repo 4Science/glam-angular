@@ -1910,8 +1910,8 @@
   // "bitstream-request-a-copy.name.error": "The name is required",
   "bitstream-request-a-copy.name.error": "O preenchimento do nome é um elemento obrigatório!",
 
-  // "bitstream-request-a-copy.email.label": "Your email address *",
-  "bitstream-request-a-copy.email.label": "O seu endereço de correio eletrónico *",
+  // "bitstream-request-a-copy.email.label": "Your email address",
+  "bitstream-request-a-copy.email.label": "O seu endereço de correio eletrónico",
 
   // "bitstream-request-a-copy.email.hint": "This email address is used for sending the file.",
   "bitstream-request-a-copy.email.hint": "Este endereço de correio eletrónico será utilizado para eventualmente proceder ao envio do ficheiro.",
@@ -9182,9 +9182,9 @@
   // TODO Source message changed - Revise the translation
   "repository.title": "Repositório::",
 
-  // "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  // "repository.title.prefix": "",
   // TODO New key - Add a translation
-  "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  "repository.title.prefix": "",
 
   // "resource-policies.add.button": "Add",
   // TODO New key - Add a translation

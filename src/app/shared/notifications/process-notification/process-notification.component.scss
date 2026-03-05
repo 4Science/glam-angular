@@ -5,7 +5,14 @@
 }
 
 .close {
-  outline: none !important
+  outline: none !important;
+  color: #333333 !important;
+  opacity: 1 !important;
+}
+
+.close:hover {
+  color: #000000 !important;
+  opacity: 1 !important;
 }
 
 .notification-icon {

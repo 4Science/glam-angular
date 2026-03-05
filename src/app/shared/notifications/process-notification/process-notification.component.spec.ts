@@ -102,6 +102,8 @@ describe('ProcessNotificationComponent', () => {
       title: 'Notif. title',
       content: 'Notif. content',
       options: new NotificationOptions(),
+      processId: '123',
+      checkTime: 1000,
     } as IProcessNotification;
 
     fixture.detectChanges();

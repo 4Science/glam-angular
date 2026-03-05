@@ -1,7 +1,7 @@
 <div class="row">
   <div *ngIf="showThumbnails" class="col-3 col-md-2 pr-sm-0">
     <a *ngIf="linkType !== linkTypes.None" [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'" [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null"
-       [routerLink]="[itemPageRoute]" class="lead item-list-title dont-break-out" role="link" tabindex="-1">
+       [routerLink]="[itemPageRoute]" class="lead item-list-title dont-break-out" role="link" tabindex="-1" title="{{dsoTitle}}">
       <ds-thumbnail [thumbnail]="dso?.thumbnail | async" [limitWidth]="true">
       </ds-thumbnail>
     </a>
@@ -16,11 +16,12 @@
         <ds-badges *ngIf="showLabel" [object]="dso" [context]="context"></ds-badges>
         <ds-truncatable [id]="dso.id">
       <a *ngIf="linkType !== linkTypes.None" [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'" [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null"
-            [routerLink]="[itemPageRoute]" class="lead item-list-title dont-break-out"
-         [innerHTML]="dsoTitle | dsEscapeHtml" role="link" tabindex="0"></a>
-      <span *ngIf="linkType === linkTypes.None"
-                class="lead item-list-title dont-break-out"
-                [innerHTML]="dsoTitle | dsEscapeHtml"></span>
+            [routerLink]="[itemPageRoute]" class="lead item-list-title dont-break-out" role="link" tabindex="0">
+        <h2 class="h4" [innerHTML]="dsoTitle | dsEscapeHtml"></h2>
+      </a>
+      <h2 *ngIf="linkType === linkTypes.None"
+                class="h4 lead item-list-title dont-break-out"
+                [innerHTML]="dsoTitle | dsEscapeHtml"></h2>
           <span class="text-muted">
             <ds-truncatable-part [id]="dso.id" [minLines]="1">
                 <span *ngIf="dso.allMetadata(['creativeworkseries.issn']).length > 0"

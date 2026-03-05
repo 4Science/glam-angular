@@ -2023,8 +2023,8 @@
   // "bitstream-request-a-copy.name.error": "The name is required",
   "bitstream-request-a-copy.name.error": "Název je vyžadován",
 
-  // "bitstream-request-a-copy.email.label": "Your email address *",
-  "bitstream-request-a-copy.email.label": "Vaše e-mailová adresa *",
+  // "bitstream-request-a-copy.email.label": "Your email address",
+  "bitstream-request-a-copy.email.label": "Vaše e-mailová adresa",
 
   // "bitstream-request-a-copy.email.hint": "This email address is used for sending the file.",
   "bitstream-request-a-copy.email.hint": "Tato e-mailová adresa se používá pro odeslání souboru.",
@@ -9560,9 +9560,9 @@
   // TODO Source message changed - Revise the translation
   "repository.title": "Institucionální digitální repozitář",
 
-  // "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  // "repository.title.prefix": "",
   // TODO New key - Add a translation
-  "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  "repository.title.prefix": "",
 
   // "resource-policies.add.button": "Add",
   "resource-policies.add.button": "Přidat",

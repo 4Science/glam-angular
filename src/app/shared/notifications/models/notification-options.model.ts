@@ -3,7 +3,6 @@ import { NotificationAnimationsType } from './notification-animations-type';
 export interface INotificationOptions {
   timeOut: number;
   clickToClose: boolean;
-  animate: NotificationAnimationsType | string;
   announceContentInLiveRegion: boolean;
 }
 
@@ -22,7 +21,6 @@ export class NotificationOptions implements INotificationOptions {
   ) {
     this.timeOut = timeOut;
     this.clickToClose = clickToClose;
-    this.animate = animate;
     this.announceContentInLiveRegion = announceContentInLiveRegion;
   }
 }

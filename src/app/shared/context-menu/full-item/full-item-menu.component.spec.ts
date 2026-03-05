@@ -87,14 +87,14 @@ describe('FullItemMenuComponent', () => {
 
   it('should render a button', () => {
     fixture.detectChanges();
-    const link = fixture.debugElement.query(By.css('button'));
+    const link = fixture.debugElement.query(By.css('a'));
     expect(link).not.toBeNull();
   });
 
   it('should not render a button', () => {
     spyOnProperty(router, 'url', 'get').and.returnValue('/entities/publication/12345/full');
     fixture.detectChanges();
-    const link = fixture.debugElement.query(By.css('button'));
+    const link = fixture.debugElement.query(By.css('a'));
     expect(link).toBeNull();
   });
 

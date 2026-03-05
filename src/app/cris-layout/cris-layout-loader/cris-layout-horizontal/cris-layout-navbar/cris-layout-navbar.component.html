@@ -4,12 +4,12 @@
 </button>
 
 <!-- [@slideMobileNav]="!(windowService.isXsOrSm() | async) ? 'default' : (menuCollapsed ? 'collapsed' : 'expanded')" -->
-<nav [ngClass]="{'open': !menuCollapsed}" *ngIf="showNav" class="navbar navbar-light navbar-expand-md p-md-0 navbar-container cris-layout-navbar {{menuCollapsed ? 'collapsed' : 'expanded'}}"
-    role="navigation" [attr.aria-label]="'nav.main.description' | translate">
+<nav [ngClass]="{'open': !menuCollapsed}" *ngIf="showNav" class="navbar navbar-light navbar-expand-md p-md-0 navbar-container cris-layout-navbar {{menuCollapsed ? 'collapsed' : 'expanded'}}">
     <div class="container">
         <div class="reset-padding-md w-100">
             <div id="collapsingNav">
-                <span class="navbar-nav mr-auto shadow-none">
+                <span class="navbar-nav mr-auto shadow-none" role="tablist"
+                      [attr.aria-label]="'nav.details.description' | translate">
                     <ng-container *ngIf="!!(activeTab$ |async)">
                         <ds-cris-layout-sidebar-item *ngFor="let tab of tabs;" [itemBaseUrl]="itemBaseUrl" [tab]="tab" [layout]="'horizontal'" [activeTab]="(activeTab$ |async)"
                             (tabSelectedChange)="setActiveTab($event)"></ds-cris-layout-sidebar-item>

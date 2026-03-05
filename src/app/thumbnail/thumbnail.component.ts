@@ -66,7 +66,7 @@ export class ThumbnailComponent implements OnChanges {
   /**
    * i18n key of thumbnail alt text
    */
-  @Input() alt? = 'thumbnail.default.alt';
+  @Input() alt;
 
   /**
    * i18n key of HTML placeholder text

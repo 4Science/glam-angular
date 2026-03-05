@@ -37,3 +37,18 @@ button:hover {
     background-image: url('/assets/images/pdf-icon-white.svg');
   }
 }
+
+.checksum-tooltip {
+  max-width: 280px;
+  min-width: 250px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  word-wrap: break-word;
+  white-space: normal;
+  text-align: left;
+}
+
+.tooltip-content {
+  padding: 2px;
+}
+

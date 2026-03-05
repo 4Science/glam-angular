@@ -1,6 +1,14 @@
 #loginDropdownMenu, #logoutDropdownMenu {
   min-width: 330px;
   z-index: 1002;
+
+  // Make login dropdown smaller on small screens
+  @media screen and (max-width: map-get($grid-breakpoints, lg)) {
+    min-width: 220px;
+    max-width: 80vw;
+    margin-left: 10px;
+    margin-right: 10px;
+  }
 }
 
 #loginDropdownMenu {

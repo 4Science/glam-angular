@@ -16,6 +16,17 @@
         <div class="text-nowrap">
           <ds-attachment-render [renderingType]="AttachmentRenderingType.DOWNLOAD" [bitstream]="attachment" [item]="item" [tabName]="tabName"></ds-attachment-render>
         </div>
+
+        <!-- Checksum tooltip -->
+        @if (tooltipVisible && checksumInfo?.value) {
+          <div [id]="'checksum-tooltip-' + attachment.id"
+               role="tooltip"
+               class="bg-dark text-white p-3 rounded shadow-lg checksum-tooltip">
+            <div class="tooltip-content">
+              <span [innerHTML]="('checksum-tooltip.info.' + attachment.checkSum.checkSumAlgorithm | translate)"></span>
+            </div>
+          </div>
+        }
       </div>
     </div>
 
@@ -70,18 +81,22 @@
                 } @else {
                   <span class="font-weight-bold mr-1">
                     ({{checksumInfo?.checkSumAlgorithm}})
-                    <i class="far fa-question-circle text-info hint" #hint="ngbTooltip"
-                       container="body"
-                       placement="top"
-                       [ngbTooltip]="tipContent"
-                       triggers="manual"
-                       [autoClose]="false"
-                       (click)="hint.toggle();$event.preventDefault();"></i>
+                    <button type="button"
+                            class="btn btn-link p-0 border-0 text-info"
+                            role="button"
+                            tabindex="0"
+                            [attr.aria-describedby]="'checksum-tooltip-' + attachment.id"
+                            (click)="toggleTooltip($event)"
+                            (keydown.escape)="hideTooltip()"
+                            (focus)="showTooltip()"
+                            (blur)="hideTooltip()"
+                            (mouseenter)="showTooltip()"
+                            (mouseleave)="hideTooltip()">
+                      <i class="far fa-question-circle" aria-hidden="true"></i>
+                      <span class="sr-only">{{ 'cris-layout.advanced-attachment.show-checksum-info' | translate }}</span>
+                    </button>
                   </span>
                   <p class="word-break m-0">{{checksumInfo?.value}}</p>
-                  <ng-template #tipContent>
-                    <span [innerHTML]="('checksum-tooltip.info.' + attachment.checkSum.checkSumAlgorithm | translate)"></span>
-                  </ng-template>
                 }
               }
             }

@@ -9,7 +9,8 @@
   <!-- don't use *ngIf="!(isLoading$ | async)" so the thumbnail can load in while the animation is playing -->
   <img *ngIf="(src$ | async) !== null" class="img-fluid"
        [ngClass]="{'d-none': (isLoading$ | async), 'thumbnail-content': !keepAspectRatio, 'keep-aspect-ratio': keepAspectRatio }"
-       [src]="(src$ | async) | dsSafeUrl" [alt]="alt | translate" (error)="errorHandler()" (load)="successHandler()">
+       [src]="(src$ | async) | dsSafeUrl" [attr.alt]="alt ? (alt | translate) : undefined" (error)="errorHandler()" (load)="successHandler()"
+       role="presentation">
   <div *ngIf="(src$ | async) === null && (isLoading$ | async) === false" class="thumbnail-content outer" #thumbnailBox>
     <div class="inner">
         <div class="thumbnail-placeholder centered">

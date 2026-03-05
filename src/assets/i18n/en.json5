@@ -49,6 +49,8 @@
 
   "access-status.unknown.listelement.badge": "Unknown",
 
+  "breadcrumbs.aria-label": "Navigation path",
+
   "admin.curation-tasks.breadcrumbs": "System curation tasks",
 
   "admin.curation-tasks.title": "System curation tasks",
@@ -1197,7 +1199,7 @@
 
   "bitstream.edit.form.coverImageYPosition.bottom": "Bottom",
 
-  "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\".",
+  "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\". If this is a media file, this description will be shown below the media player.",
 
   "bitstream.edit.form.description.label": "Description",
 
@@ -1670,6 +1672,8 @@
 
   "pagination.page-number-bar": "Control bar for page navigation, relative to element with ID: ",
 
+  "pagination.navigation.aria-label": "Page navigation",
+
   "browse.startsWith": ", starting with {{ startsWith }}",
 
   "browse.startsWith.choose_start": "(Choose start)",
@@ -1758,6 +1762,14 @@
   "chips.remove": "Remove chip",
 
   "chart.load-more": "Load more results",
+
+  "chart.accessibility.pie.caption": "Pie chart data",
+  "chart.accessibility.bar.caption": "Bar chart data",
+  "chart.accessibility.line.caption": "Line chart data",
+  "chart.accessibility.table.category": "Category",
+  "chart.accessibility.table.value": "Value",
+  "chart.accessibility.table.percentage": "Percentage",
+  "chart.accessibility.table.series": "Series",
 
   "claimed-approved-search-result-list-element.title": "Approved",
 
@@ -2609,6 +2621,8 @@
 
   "cris-layout.advanced-attachment.view-pdf": "Open PDF",
 
+  "cris-layout.advanced-attachment.show-checksum-info": "Show checksum information",
+
   "cris-layout.attachment.viewMore": "View more",
 
   "cris-layout.rendering.collections.owning-collection.label": "Owning collection",
@@ -3178,6 +3192,20 @@
 
   "explore.search-section.reset-button": "Reset",
 
+  "explore.search-section.filter.label": "Filter",
+
+  "explore.search-section.query.label": "Search terms",
+
+  "explore.search-section.operation.label": "Operation",
+
+  "explore.search-section.add-filter.label": "Add filter",
+
+  "explore.search-section.add-search-row.aria-label": "Add search row",
+
+  "explore.search-section.advanced-search.label": "Advanced search fields",
+
+  "explore.search-section.search-condition.label": "Search condition",
+
   "explore.infrastructure.breadcrumbs": "Infrastructure",
 
   "explore.fundings.breadcrumbs": "Fundings",
@@ -3193,6 +3221,10 @@
   "explore.researchoutputs.breadcrumbs": "Research Outputs",
 
   "explore.researcherprofiles.breadcrumbs": "People",
+
+  "carousel.stop.movements": "Stop carousel movements",
+
+  "carousel.resume.movements": "Resume carousel movements",
 
   "browse.metadata.rsoTitle.breadcrumbs": "Browse by Title",
 
@@ -5466,6 +5498,8 @@
 
   "nav.main.description": "Main navigation bar",
 
+  "nav.details.description": "Show details",
+
   "nav.mydspace": "MyDSpace",
 
   "nav.processes": "My Processes",
@@ -6082,9 +6116,15 @@
 
   "media-viewer.previous": "Previous",
 
+  "media-viewer.next-slide": "Next slide",
+
+  "media-viewer.previous-slide": "Previous slide",
+
   "media-viewer.playlist": "Playlist",
 
   "media-viewer.play": "Play",
+
+  "media-viewer.description": "Media description",
 
   "suggestion.loading": "Loading ...",
 
@@ -6296,7 +6336,9 @@
 
   "repository.title": "{{ repositoryName }}",
 
-  "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  "repository.title.prefix": "",
+
+  "repository.title.suffix": " :: {{ repositoryName }}",
 
   "resource-policies.add.button": "Add",
 
@@ -6596,6 +6638,8 @@
   "search.filters.applied.charts.no.data.found": "No data found",
 
   "search.filters.applied.charts.show.hide": "Show/Hide",
+
+  "search.filters.applied.charts.tablist.label": "Chart visualization options",
 
 
 
@@ -7010,6 +7054,8 @@
 
   "search.form.scope.all": "All items",
 
+  "search.form.scope.selector.label": "Search Scope",
+
   "search.results.head": "Search Results",
 
   "default.search.results.head": "Search Results",
@@ -7039,6 +7085,16 @@
   "search.results.view-result": "View",
 
   "search.results.response.500": "An error occurred during query execution, please try again later",
+
+  "search.results.status.loading": "Search in progress...",
+
+  "search.results.status.complete": "The search returned {{count}} results",
+
+  "search.results.status.complete.singular": "The search returned 1 result",
+
+  "search.results.status.no-results": "The search returned no results",
+
+  "search.results.status.error": "An error occurred during the search",
 
   "search.sidebar.close": "Back to results",
 
@@ -7081,6 +7137,8 @@
   "search.view-switch.show-geospatialMap": "Show map",
 
   "search.view-switch.show-timeline": "Show timeline",
+
+  "search.view-switch.group-label": "Select view mode",
 
   "selectable-list-item-control.deselect": "Deselect item",
 
@@ -8745,6 +8803,8 @@
 
   "vocabulary-treeview.load-more": "Load more",
 
+  "vocabulary-treeview.go-to-item": "Go to {{ itemName }}",
+
   "vocabulary-treeview.search.form.reset": "Reset",
 
   "vocabulary-treeview.search.form.search": "Search",
@@ -10256,6 +10316,10 @@
   "forgot-email.form.aria.label": "Enter your e-mail address",
 
   "search-facet-option.update.announcement": "The page will be reloaded. Filter {{ filter }} is selected.",
+
+  "search-facet-option.aria.remove": "Remove filter {{ filter }}",
+
+  "search-facet-option.aria.add": "Add filter {{ filter }}",
 
   "live-region.ordering.instructions": "Press spacebar to reorder {{ itemName }}.",
 

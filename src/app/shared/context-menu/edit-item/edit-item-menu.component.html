@@ -1,7 +1,8 @@
 <ng-container *ngIf="(isEditAvailable$ | async)">
-  <button ngbDropdownItem
-          *ngFor="let editMode of (editModes$ | async)"
-          [routerLink]="[getEditItemRoute(), contextMenuObject.id + ':' + editMode.name]"
-          [innerHTML]="editMode.label ? (editMode.label | translate) : ('context-menu.actions.edit-item.btn.' + editMode.name | translate)">
-  </button>
+  <a ngbDropdownItem
+     *ngFor="let editMode of (editModes$ | async)"
+     [routerLink]="[getEditItemRoute(), contextMenuObject.id + ':' + editMode.name]"
+     [innerHTML]="editMode.label ? (editMode.label | translate) : ('context-menu.actions.edit-item.btn.' + editMode.name | translate)"
+     [attr.aria-label]="editMode.label ? (editMode.label | translate) : ('context-menu.actions.edit-item.btn.' + editMode.name | translate)">
+  </a>
 </ng-container>

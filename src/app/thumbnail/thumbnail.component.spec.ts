@@ -252,16 +252,6 @@ describe('ThumbnailComponent', () => {
           comp.errorHandler();
           expect(comp.src$.getValue()).toBe(comp.defaultImage);
         });
-
-        it('should include the alt text', () => {
-          comp.src$.next('http://bit.stream');
-          comp.defaultImage = 'http://default.img';
-          comp.errorHandler();
-
-          fixture.detectChanges();
-          const image: HTMLElement = fixture.debugElement.query(By.css('img')).nativeElement;
-          expect(image.getAttribute('alt')).toBe('TRANSLATED ' + comp.alt);
-        });
       });
 
       describe('if there is no default image', () => {
@@ -299,13 +289,6 @@ describe('ThumbnailComponent', () => {
           const image: HTMLElement = fixture.debugElement.query(By.css('img')).nativeElement;
           expect(image.getAttribute('src')).toBe(thumbnail._links.content.href);
         });
-
-        it('should include the alt text', () => {
-          comp.ngOnChanges({});
-          fixture.detectChanges();
-          const image: HTMLElement = fixture.debugElement.query(By.css('img')).nativeElement;
-          expect(image.getAttribute('alt')).toBe('TRANSLATED ' + comp.alt);
-        });
       });
 
       describe('if content can\'t be loaded', () => {
@@ -338,13 +321,6 @@ describe('ThumbnailComponent', () => {
             fixture.detectChanges();
             const image: HTMLElement = de.query(By.css('img')).nativeElement;
             expect(image.getAttribute('src')).toBe(thumbnail._links.content.href);
-          });
-
-          it('should display the alt text', () => {
-            comp.ngOnChanges({});
-            fixture.detectChanges();
-            const image: HTMLElement = de.query(By.css('img')).nativeElement;
-            expect(image.getAttribute('alt')).toBe('TRANSLATED ' + comp.alt);
           });
         });
 

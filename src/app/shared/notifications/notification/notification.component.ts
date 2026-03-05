@@ -71,7 +71,7 @@ import {
 } from '../../animations/scale';
 import { isNotEmpty } from '../../empty.util';
 import { INotification } from '../models/notification.model';
-import { NotificationAnimationsStatus } from '../models/notification-animations-type';
+import { NotificationType } from '../models/notification-type';
 import { NotificationsService } from '../notifications.service';
 
 @Component({
@@ -122,7 +122,8 @@ export class NotificationComponent implements OnInit, OnDestroy {
   private count = 0;
   private start: any;
   private diff: any;
-  public animate: string;
+
+  notificationTypes = NotificationType;
 
   constructor(private notificationService: NotificationsService,
               private domSanitizer: DomSanitizer,
@@ -131,7 +132,6 @@ export class NotificationComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.animate = this.notification.options.animate + NotificationAnimationsStatus.In;
 
     if (this.notification.options.timeOut !== 0) {
       this.startTimeOut();
@@ -174,14 +174,7 @@ export class NotificationComponent implements OnInit, OnDestroy {
   };
 
   public remove() {
-    if (this.animate) {
-      this.setAnimationOut();
-      setTimeout(() => {
-        this.notificationService.remove(this.notification);
-      }, 1000);
-    } else {
-      this.notificationService.remove(this.notification);
-    }
+    this.notificationService.remove(this.notification);
   }
 
   private contentType(item: any, key: string) {
@@ -207,10 +200,5 @@ export class NotificationComponent implements OnInit, OnDestroy {
     }
 
     this[key + 'IsTemplate'] = item instanceof TemplateRef;
-  }
-
-  private setAnimationOut() {
-    this.animate = this.notification.options.animate + NotificationAnimationsStatus.Out;
-    this.cdr.detectChanges();
   }
 }

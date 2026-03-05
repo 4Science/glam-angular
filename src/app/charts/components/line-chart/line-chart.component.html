@@ -1,18 +1,44 @@
 <div #chartContainer class="w-100">
-  <ngx-charts-line-chart
-    [view]="view?.length === 0 ? [chartContainer.offsetWidth] : view"
-    [results]="(chartData | async)"
-    [animations]="animations"
-    [legend]="legend"
-    [legendTitle]="legendTitle"
-    [legendPosition]="legendPosition"
-    [xAxis]="xAxis"
-    [yAxis]="yAxis"
-    [xAxisLabel]="xAxisLabel | translate"
-    [yAxisLabel]="yAxisLabel | translate"
-    [showYAxisLabel]="hasTranslation(yAxisLabel)"
-    [showXAxisLabel]="hasTranslation(xAxisLabel)"
-    (select)="onSelect($event)"
-  >
-  </ngx-charts-line-chart>
-</div>
+    <!-- Accessible table alternative for screen readers -->
+    <div class="sr-only">
+      <ng-container *ngIf="(chartData | async) as data">
+        <table>
+          <caption>{{ legendTitle || (xAxisLabel | translate) || ('chart.accessibility.line.caption' | translate) }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'chart.accessibility.table.series' | translate }}</th>
+              <th scope="col">{{ hasTranslation(xAxisLabel) ? (xAxisLabel | translate) : ('chart.accessibility.table.category' | translate) }}</th>
+              <th scope="col">{{ hasTranslation(yAxisLabel) ? (yAxisLabel | translate) : ('chart.accessibility.table.value' | translate) }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let series of data">
+              <tr *ngFor="let point of series.series">
+                <td>{{ series.name }}</td>
+                <td>{{ point.name }}</td>
+                <td>{{ point.value }}</td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </ng-container>
+    </div>
+
+    <ngx-charts-line-chart
+      aria-hidden="true"
+      [view]="view?.length === 0 ? [chartContainer.offsetWidth] : view"
+      [results]="(chartData | async)"
+      [animations]="animations"
+      [legend]="legend"
+      [legendTitle]="legendTitle"
+      [legendPosition]="legendPosition"
+      [xAxis]="xAxis"
+      [yAxis]="yAxis"
+      [xAxisLabel]="xAxisLabel | translate"
+      [yAxisLabel]="yAxisLabel | translate"
+      [showYAxisLabel]="hasTranslation(yAxisLabel)"
+      [showXAxisLabel]="hasTranslation(xAxisLabel)"
+      (select)="onSelect($event)"
+    >
+    </ngx-charts-line-chart>
+  </div>
