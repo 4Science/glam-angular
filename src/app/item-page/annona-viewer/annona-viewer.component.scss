@@ -1,9 +1,11 @@
 #annona-viewer {
   border: 1px solid #dee2e6;
   height: var(--ds-annona-viewer-max-height);
-  width: 100%
+  width: 100%;
+  @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+    height: var(--ds-annona-viewer-max-height-mobile);
+  }
 }
-
 .full-text-op {
   text-align: right;
   color: #333333;

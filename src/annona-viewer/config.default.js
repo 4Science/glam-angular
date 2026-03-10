@@ -5,6 +5,7 @@ let totalCanvases = 0;
 let autorunObserver = null;
 let isAutorunActive = false;
 let canvasChangeObserver = null;
+let manifestData = null; // Store manifest globally for related links
 
 function setManifestAndReloadViewer(manifestUrl) {
   const storyboardTag = 'iiif-storyboard';
@@ -37,6 +38,7 @@ function goToCanvasIndex(index) {
   setActiveThumb(index);
   setTimeout(() => attachReloadButtonListener(), 100);
   waitForAutoRunButtonAndReattachObserver();
+  setTimeout(() => injectRelatedLinks(), 300);
 }
 
 function waitForAutoRunButtonAndReattachObserver() {
@@ -164,6 +166,7 @@ function attachCanvasWatchers(viewerNode) {
       setActiveThumb(annonaActiveThumbIndex + 1);
       waitForAutoRunButtonAndReattachObserver();
       attachReloadButtonListener();
+      setTimeout(() => injectRelatedLinks(), 300);
     });
   }, { viewerNode });
 
@@ -172,6 +175,7 @@ function attachCanvasWatchers(viewerNode) {
       setActiveThumb(annonaActiveThumbIndex - 1);
       waitForAutoRunButtonAndReattachObserver();
       attachReloadButtonListener();
+      setTimeout(() => injectRelatedLinks(), 300);
     });
   }, { viewerNode });
 }
@@ -185,6 +189,7 @@ function attachReloadButtonListener() {
           attachAutorunListener(newViewerNode);
           attachReloadButtonListener();
           waitForAutoRunButtonAndReattachObserver();
+          setTimeout(() => injectRelatedLinks(), 300);
         });
       }, 100);
     });
@@ -340,6 +345,70 @@ function setLanguage() {
   document.documentElement.setAttribute('lang', lang ?? 'en');
 }
 
+function getCanvasIdFromUrl(canvasUrl) {
+  const parts = canvasUrl.split('/canvas/');
+  return parts.length > 1 ? parts[1] : null;
+}
+
+function injectRelatedLinks() {
+  if (!manifestData?.sequences?.[0]?.canvases) {
+    return
+  };
+
+  const canvases = manifestData.sequences[0].canvases;
+
+  canvases.forEach((canvas) => {
+    if (!canvas.related || !canvas['@id']) {
+      return
+    };
+
+    const canvasId = getCanvasIdFromUrl(canvas['@id']);
+    if (!canvasId) {
+      return
+    };
+
+    const annotationSidebarId = `storyboard_canvas_${canvasId}_annotation`;
+
+    const checkAndInject = () => {
+      const annotationSidebar = document.getElementById(annotationSidebarId);
+      const annotationText = annotationSidebar?.querySelector('#annotation_text');
+
+      if (annotationText && !annotationText.querySelector('.related-link')) {
+        const relatedDiv = document.createElement('div');
+        relatedDiv.className = 'related-link';
+
+        const link = document.createElement('a');
+        link.href = canvas.related['@id'];
+        link.textContent = canvas.related.label || 'Related Item';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        relatedDiv.appendChild(link);
+        annotationText.appendChild(relatedDiv);
+
+        return true;
+      }
+      return false;
+    };
+
+    if (checkAndInject()) {
+      return
+    };
+
+    const observer = new MutationObserver(() => {
+      if (checkAndInject()) {
+        observer.disconnect();
+      }
+    });
+
+    const viewerNode = document.querySelector('#storyboard_viewer');
+    if (viewerNode) {
+      observer.observe(viewerNode, { childList: true, subtree: true });
+      setTimeout(() => observer.disconnect(), 5000);
+    }
+  });
+}
+
 (() => {
   // Set same language as parent to apply translations from scss
   setLanguage();
@@ -347,6 +416,7 @@ function setLanguage() {
     try {
       const manifestUrl = getManifestUrlFromQuery();
       const manifest = await fetchManifestFromUrl(manifestUrl);
+      manifestData = manifest;
 
       buildThumbnailSidebarFromManifest(manifest);
       setActiveThumb(0);
@@ -356,6 +426,7 @@ function setLanguage() {
         attachCanvasWatchers(viewerNode);
         attachAutorunListener(viewerNode);
         attachReloadButtonListener();
+        setTimeout(() => injectRelatedLinks(), 500);
       });
     } catch (err) {
       console.error('Error initializing Annona viewer:', err);

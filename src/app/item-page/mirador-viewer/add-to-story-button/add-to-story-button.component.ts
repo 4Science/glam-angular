@@ -140,7 +140,7 @@ export class AddToStoryButtonComponent implements OnInit, OnDestroy {
    * The metadata where to store the item name
    * @private
    */
-  private itemLinkMetadata: string;
+  private relatedItemMetadata: string;
 
   /**
    * The discovery config to use to load the sories
@@ -171,7 +171,7 @@ export class AddToStoryButtonComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.canvasIdMetadata = this.appConfig.storytelling.canvasIdMetadata;
     this.canvasNameMetadata = this.appConfig.storytelling.canvasNameMetadata;
-    this.itemLinkMetadata = this.appConfig.storytelling.itemLinkMetadata;
+    this.relatedItemMetadata = this.appConfig.storytelling.relatedItemMetadata;
     this.pageOptions = new PaginationComponentOptions();
     this.loadStories();
   }
@@ -253,12 +253,13 @@ export class AddToStoryButtonComponent implements OnInit, OnDestroy {
     const canvasIdMetadata = Object.assign(new MetadataValue(), {
       value: this.currentlySelectedCanvasId,
     });
-    const itemLinkMetadata = Object.assign(new MetadataValue(), {
-      value: this.object.firstMetadataValue('dc.identifier.uri'),
+    const relatedItemMetadata = Object.assign(new MetadataValue(), {
+      value: this.dsoNameService.getName(this.object),
+      authority: this.object.uuid,
     });
     const patchOperations: MetadataPatchAddOperation[] = [
       Object.assign(new MetadataPatchAddOperation(this.canvasIdMetadata, canvasIdMetadata)),
-      Object.assign(new MetadataPatchAddOperation(this.itemLinkMetadata, itemLinkMetadata)),
+      Object.assign(new MetadataPatchAddOperation(this.relatedItemMetadata, relatedItemMetadata)),
     ];
 
     bitstream$.pipe(
