@@ -1,10 +1,10 @@
-@if ((iframeViewerUrl$ | async) && isProd) {
+@if (iframeViewerUrl && isProd) {
   <div class="d-flex justify-content-center w-100">
     <span class="h1 py-2">
       {{'story.viewer.play' | translate}}
     </span>
   </div>
-  <iframe title="Annona Viewer" allowtransparency="true" [src]="(iframeViewerUrl$ | async) | dsSafeUrl" id="annona-viewer"></iframe>
+  <iframe title="Annona Viewer" allowtransparency="true" [src]="iframeViewerUrl | dsSafeUrl" id="annona-viewer"></iframe>
 } @else {
   <p class="full-text-op">{{'iiifviewer.not-available.notice' | translate}}</p>
 }

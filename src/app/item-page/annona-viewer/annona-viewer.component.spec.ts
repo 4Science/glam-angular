@@ -37,41 +37,26 @@ describe('AnnonaViewerComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should generate manifest URL correctly', () => {
+  it('should set iframeViewerUrl in browser', () => {
     createComponent('browser');
 
-    const manifestUrl = component.getManifestUrl();
-
-    expect(manifestUrl).toBe(
-      `${environment.rest.baseUrl}/iiif/${mockItem.id}/manifest`,
-    );
+    expect(component.iframeViewerUrl).toBeDefined();
+    expect(component.iframeViewerUrl).toContain('iiif/annona/index.html');
+    expect(component.iframeViewerUrl).toContain(mockItem.id);
+    expect(component.iframeViewerUrl).toContain('manifest=');
   });
 
-  it('should set iframeViewerUrl$ in browser', (done) => {
-    createComponent('browser');
-
-    component.iframeViewerUrl$.subscribe(url => {
-      expect(url).toContain('iiif/annona/index.html');
-      expect(url).toContain(mockItem.id);
-      expect(url).toContain('manifest=');
-      done();
-    });
-  });
-
-  it('should NOT set iframeViewerUrl$ on server', () => {
+  it('should NOT set iframeViewerUrl on server', () => {
     createComponent('server');
 
-    expect(component.iframeViewerUrl$).toBeUndefined();
+    expect(component.iframeViewerUrl).toBeUndefined();
   });
 
-  it('should build full viewer URL correctly', (done) => {
+  it('should build full viewer URL correctly', () => {
     createComponent('browser');
 
-    component.iframeViewerUrl$.subscribe(url => {
-      const expectedManifest = `${environment.rest.baseUrl}/iiif/${mockItem.id}/manifest`;
-      expect(url).toContain(expectedManifest);
-      expect(url).toContain(environment.ui.nameSpace);
-      done();
-    });
+    const expectedManifest = `${environment.rest.baseUrl}/iiif/${mockItem.id}/manifest`;
+    expect(component.iframeViewerUrl).toContain(expectedManifest);
+    expect(component.iframeViewerUrl).toContain(environment.ui.nameSpace);
   });
 });

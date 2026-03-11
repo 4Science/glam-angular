@@ -12,8 +12,21 @@ function setManifestAndReloadViewer(manifestUrl) {
   const storyboard = document.createElement(storyboardTag);
   const annonaContainer = document.querySelector('#annona');
   const existingStoryboard = annonaContainer.querySelector(storyboardTag);
+
+  const params = new URLSearchParams(window.location.search);
+  const isFullScreen = params.get('fullScreen') === 'true';
+
+  // Add fullscreen-mode class to wrapper if in fullscreen
+  const wrapper = document.querySelector('#annonaWrapper');
+  if (wrapper && isFullScreen) {
+    wrapper.classList.add('fullscreen-mode');
+  }
+
+  const fullScreenAttributes = isFullScreen ? "fullpage: 'true'; hide_fullscreenbutton: 'true'; " : "";
+  const stylingAttributes = `startposition: 1; fit: 'fill'; autorun_interval: '10'; ${fullScreenAttributes}annoview: 'sidebyside'; toggleoverlay: true; startenddisplay: 'tags'`;
+
   storyboard.setAttribute('url', manifestUrl);
-  storyboard.setAttribute('styling', "startposition: 1; fit: 'fill'; annoview: 'sidebyside'; toggleoverlay: true; startenddisplay: 'tags'");
+  storyboard.setAttribute('styling', stylingAttributes);
   if (annonaContainer.contains(existingStoryboard)) {
     annonaContainer.removeChild(existingStoryboard);
   }
@@ -36,7 +49,6 @@ function goToCanvasIndex(index) {
   }
 
   setActiveThumb(index);
-  setTimeout(() => attachReloadButtonListener(), 100);
   waitForAutoRunButtonAndReattachObserver();
   setTimeout(() => injectRelatedLinks(), 300);
 }
@@ -165,7 +177,6 @@ function attachCanvasWatchers(viewerNode) {
     btn.addEventListener('click', () => {
       setActiveThumb(annonaActiveThumbIndex + 1);
       waitForAutoRunButtonAndReattachObserver();
-      attachReloadButtonListener();
       setTimeout(() => injectRelatedLinks(), 300);
     });
   }, { viewerNode });
@@ -174,7 +185,6 @@ function attachCanvasWatchers(viewerNode) {
     btn.addEventListener('click', () => {
       setActiveThumb(annonaActiveThumbIndex - 1);
       waitForAutoRunButtonAndReattachObserver();
-      attachReloadButtonListener();
       setTimeout(() => injectRelatedLinks(), 300);
     });
   }, { viewerNode });
@@ -341,8 +351,9 @@ async function fetchManifestFromUrl(url) {
 }
 
 function setLanguage() {
-  const lang = window.parent.document.body.parentNode.lang;
-  document.documentElement.setAttribute('lang', lang ?? 'en');
+  const params = new URLSearchParams(window.location.search);
+  const lang = params.get('lang') || 'en';
+  document.documentElement.setAttribute('lang', lang);
 }
 
 function getCanvasIdFromUrl(canvasUrl) {
@@ -373,18 +384,18 @@ function injectRelatedLinks() {
       const annotationSidebar = document.getElementById(annotationSidebarId);
       const annotationText = annotationSidebar?.querySelector('#annotation_text');
 
-      if (annotationText && !annotationText.querySelector('.related-link')) {
+      if (annotationText && !annotationSidebar.querySelector('.related-link')) {
         const relatedDiv = document.createElement('div');
         relatedDiv.className = 'related-link';
 
         const link = document.createElement('a');
         link.href = canvas.related['@id'];
-        link.textContent = canvas.related.label || 'Related Item';
+        link.textContent = canvas.related.label || canvas.related['@id'];
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
 
         relatedDiv.appendChild(link);
-        annotationText.appendChild(relatedDiv);
+        annotationText.insertAdjacentElement('afterend', relatedDiv);
 
         return true;
       }
@@ -411,8 +422,8 @@ function injectRelatedLinks() {
 
 (() => {
   // Set same language as parent to apply translations from scss
-  setLanguage();
   document.addEventListener('DOMContentLoaded', async () => {
+    setLanguage();
     try {
       const manifestUrl = getManifestUrlFromQuery();
       const manifest = await fetchManifestFromUrl(manifestUrl);
@@ -425,7 +436,6 @@ function injectRelatedLinks() {
       waitForStoryboardViewer((viewerNode) => {
         attachCanvasWatchers(viewerNode);
         attachAutorunListener(viewerNode);
-        attachReloadButtonListener();
         setTimeout(() => injectRelatedLinks(), 500);
       });
     } catch (err) {
@@ -433,4 +443,3 @@ function injectRelatedLinks() {
     }
   });
 })()
-

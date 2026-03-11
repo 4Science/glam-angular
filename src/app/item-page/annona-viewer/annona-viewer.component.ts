@@ -12,14 +12,13 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import {
-  Observable,
-  of,
-} from 'rxjs';
 
-import { environment } from '../../../environments/environment';
 import { Item } from '../../core/shared/item.model';
 import { SafeUrlPipe } from '../../shared/utils/safe-url-pipe';
+import {
+  getAnnonaManifestUrl,
+  getAnnonaViewerUrl,
+} from './annona.utils';
 
 @Component({
   selector: 'ds-annona-viewer',
@@ -40,7 +39,7 @@ export class AnnonaViewerComponent implements OnInit {
   /**
    * The url for the iframe.
    */
-  iframeViewerUrl$: Observable<string>;
+  iframeViewerUrl: string;
 
   /**
    * Whether the app is in prod mode
@@ -55,12 +54,9 @@ export class AnnonaViewerComponent implements OnInit {
   }
 
   ngOnInit() {
-    if (isPlatformBrowser(this.platformId)){
-      this.iframeViewerUrl$ = of( `${environment.ui.nameSpace}${environment.ui.nameSpace.length > 1 ? '/' : ''}iiif/annona/index.html?manifest=${this.getManifestUrl()}`);
+    if (isPlatformBrowser(this.platformId)) {
+      const manifestUrl = getAnnonaManifestUrl(this.item.id);
+      this.iframeViewerUrl = getAnnonaViewerUrl(manifestUrl);
     }
-  }
-
-  getManifestUrl(): string{
-    return `${environment.rest.baseUrl}/iiif/${this.item.id}/manifest`;
   }
 }
