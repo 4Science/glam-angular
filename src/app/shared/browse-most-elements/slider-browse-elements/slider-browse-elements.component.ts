@@ -41,6 +41,7 @@ import { getItemPageRoute } from '../../../item-page/item-page-routing-paths';
 import { BtnDisabledDirective } from '../../btn-disabled.directive';
 import { hasValue } from '../../empty.util';
 import { ThemedTypeBadgeComponent } from '../../object-collection/shared/badges/type-badge/themed-type-badge.component';
+import { StorytellingOverlayComponent } from '../../storytelling-overlay/storytelling-overlay.component';
 import { BackgroundImageDirective } from '../../utils/background-image.directive';
 import { VarDirective } from '../../utils/var.directive';
 import { AbstractBrowseElementsComponent } from '../abstract-browse-elements.component';
@@ -67,6 +68,7 @@ import { AbstractBrowseElementsComponent } from '../abstract-browse-elements.com
     NgbTooltipModule,
     NgTemplateOutlet,
     VarDirective,
+    StorytellingOverlayComponent,
   ],
 })
 export class SliderBrowseElementsComponent extends AbstractBrowseElementsComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {

@@ -1,0 +1,19 @@
+.story-link {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  display: none;
+}
+
+.story-link-container {
+  padding-bottom: 2rem;
+
+  .story-link {
+    display: block;
+  }
+  @media screen and (max-width: map-get($grid-breakpoints, md)) {
+    .fa-greater-than {
+      transform: rotate(90deg);
+    }
+  }
+}

@@ -1,13 +1,6 @@
-import {
-  Component,
-  OnInit,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
-import {
-  getAnnonaManifestUrl,
-  getAnnonaViewerUrl,
-} from '../../../../../../../item-page/annona-viewer/annona.utils';
 import { ComcolPageHeaderComponent } from '../../../../../../../shared/comcol/comcol-page-header/comcol-page-header.component';
 import { RenderingTypeValueModelComponent } from '../rendering-type-value.model';
 
@@ -21,13 +14,7 @@ import { RenderingTypeValueModelComponent } from '../rendering-type-value.model'
   standalone: true,
   imports: [ComcolPageHeaderComponent, TranslateModule],
 })
-export class HeadingComponent extends RenderingTypeValueModelComponent implements OnInit {
-  storyViewerLink: string;
-  readonly storyEntityType: string = 'Story';
+export class HeadingComponent extends RenderingTypeValueModelComponent {
 
-  ngOnInit() {
-    if (this.storyEntityType === this.item?.entityType) {
-      this.storyViewerLink = getAnnonaViewerUrl(getAnnonaManifestUrl(this.item.id), null, true);
-    }
-  }
+
 }

@@ -1,7 +1,9 @@
 import {
   Component,
+  ComponentRef,
   Inject,
   OnInit,
+  ViewContainerRef,
 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
@@ -15,6 +17,7 @@ import { PaginatedList } from '../../../../../../../core/data/paginated-list.mod
 import { LayoutField } from '../../../../../../../core/layout/models/box.model';
 import { Bitstream } from '../../../../../../../core/shared/bitstream.model';
 import { Item } from '../../../../../../../core/shared/item.model';
+import { StorytellingOverlayComponent } from '../../../../../../../shared/storytelling-overlay/storytelling-overlay.component';
 import { BitstreamRenderingModelComponent } from '../bitstream-rendering-model';
 
 
@@ -42,6 +45,7 @@ export class BackgroundComponent extends BitstreamRenderingModelComponent implem
     @Inject('tabNameProvider') public tabNameProvider: string,
     protected bitstreamDataService: BitstreamDataService,
     protected translateService: TranslateService,
+    private viewContainerRef: ViewContainerRef,
   ) {
     super(fieldProvider, itemProvider, renderingSubTypeProvider, tabNameProvider, bitstreamDataService, translateService);
   }
@@ -71,8 +75,41 @@ export class BackgroundComponent extends BitstreamRenderingModelComponent implem
         element.style.backgroundRepeat = 'no-repeat';
         element.style.backgroundPositionY = bitstreams[0]?.firstMetadataValue('bitstream.cover-image.y-position') || 'center';
         element.style.minHeight = '350px';
+
+        if (this.isStorytelling(element)) {
+          this.addStorytellingOverlay(element);
+        }
       }
     });
+  }
+
+  /**
+   * Check if the component is in storytelling mode
+   * @param element The background container element
+   * @returns true if in storytelling mode
+   */
+  private isStorytelling(element: HTMLElement): boolean {
+    if (element.classList.contains('story-image')) {
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Add the storytelling overlay
+   * @param element The background container element
+   */
+  private addStorytellingOverlay(element: HTMLElement): void {
+    const componentRef: ComponentRef<StorytellingOverlayComponent> =
+      this.viewContainerRef.createComponent(StorytellingOverlayComponent);
+
+    componentRef.instance.item = this.item;
+    componentRef.instance.borderRadius = false;
+    componentRef.changeDetectorRef.detectChanges();
+
+    element.style.position = 'relative';
+
+    element.appendChild(componentRef.location.nativeElement);
   }
 
   /**
