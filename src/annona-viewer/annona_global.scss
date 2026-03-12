@@ -51,6 +51,16 @@
 
 body {
   overflow-y: hidden;
+
+  // Set button size variables based on screen size
+  --ds-annona-active-button-size: var(--ds-annona--button-icon-size);
+  --ds-annona-active-button-font-size: var(--ds-annona--button-icon-font-size);
+
+  @media screen and (max-width: map-get($grid-breakpoints, md)),
+         screen and (max-height: map-get($grid-breakpoints, md)) and (orientation: landscape) {
+    --ds-annona-active-button-size: var(--ds-annona--button-icon-size-mobile);
+    --ds-annona-active-button-font-size: var(--ds-annona--button-icon-font-size-mobile);
+  }
 }
 
 #annonaWrapper.sidebar-hidden #toggleSidebarButton {
@@ -85,46 +95,9 @@ body {
     width: 100vw;
 
     #annotation_text {
-      max-height: calc(80% - var(--ds-annona-related-link-max-height));
+      max-height: calc(100% - var(--ds-annona-related-link-max-height));
       border-bottom: 1px solid var(--ds-annona-icon-bg);
       padding: 8px;
-    }
-
-    #previousPageButton, #nextPageButton {
-      bottom: var(--ds-annona-icon-size);
-      top: unset;
-      height: var(--ds-annona-icon-size);
-      width: var(--ds-annona-icon-size);
-      border-radius: 50%;
-      background-color: var(--ds-annona-icon-bg);
-      font-size: 1rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #000;
-
-      .fas {
-        -webkit-text-stroke-color: unset;
-        -webkit-text-stroke-width: unset;
-      }
-
-      &.pageinactive {
-        display: none;
-      }
-    }
-
-    #previousPageButton {
-      left: 1rem;
-      .fas {
-        margin-right: 2px;
-      }
-    }
-
-    #nextPageButton {
-      left: calc(20% - var(--ds-annona-icon-size) - 1rem);
-      .fas {
-        margin-left: 2px;
-      }
     }
   }
 
@@ -222,27 +195,74 @@ body {
     .sidebyside {
       padding-top: unset;
     }
+    // Full screen button
+    #autorunButton, #overlayButton, #previousPageButton, #nextPageButton {
+      position: fixed;
+      height: var(--ds-annona-active-button-size);
+      width: var(--ds-annona-active-button-size);
+      border-radius: 50% !important;
+      z-index: 9999999999;
+      left: 20%;
+      background-color: var(--ds-annona-icon-bg) !important;
+      color: #000 !important;
+      transition: left 0.3s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: var(--ds-annona-active-button-font-size) !important;
+
+      &:hover {
+        background-color: var(--ds-annona-icon-bg-hover) !important;
+      }
+    }
+
+    #autorunButton {
+      top: var(--ds-annona--button-starting-top-postion);
+    }
+    #overlayButton {
+      top: calc(var(--ds-annona--button-starting-top-postion) + var(--ds-annona-active-button-size) + var(--ds-annona--button-vertical-spacing));
+    }
+
+    #previousPageButton {
+      top: calc(var(--ds-annona--button-starting-top-postion) + calc(2 * (var(--ds-annona-active-button-size) + var(--ds-annona--button-vertical-spacing))));
+    }
+
+    #nextPageButton {
+      top: calc(var(--ds-annona--button-starting-top-postion) + calc(3 * (var(--ds-annona-active-button-size) + var(--ds-annona--button-vertical-spacing))));
+    }
+
+    #previousPageButton, #nextPageButton {
+      .fas {
+        -webkit-text-stroke-color: unset;
+        -webkit-text-stroke-width: unset;
+      }
+
+      &.pageinactive {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+    }
+
+    .toolbarButton {
+      .toolbartext {
+        margin-left: unset;
+        left: unset;
+
+        &:after {
+          left: 50%;
+        }
+      }
+    }
+
+    .toolbarButton:hover:not(:active) {
+      .toolbartext {
+        -webkit-transition-delay: 1s;
+        transition-delay: 1s;
+      }
+    }
 
     #header_toolbar {
       height: 0 !important;
-      #autorunButton, #overlayButton {
-        position: fixed;
-        height: var(--ds-annona-icon-size);
-        width: var(--ds-annona-icon-size);
-        border-radius: 50%;
-        z-index: 9999999999;
-        left: 20%;
-        background-color: var(--ds-annona-icon-bg);
-        color: #000;
-        transition: left 0.3s ease;
-      }
-
-      #autorunButton {
-        top: 10%;
-      }
-      #overlayButton {
-        top: 15%;
-      }
     }
     #close_button {
       display: none;
@@ -301,18 +321,6 @@ body {
       }
     }
 
-    // Adjust prev/next button positioning in fullscreen mode when sidebar is open
-    .rangefullpage {
-      #previousPageButton {
-        left: 1rem;
-        transition: left 0.3s ease;
-      }
-
-      #nextPageButton {
-        left: calc(20% - var(--ds-annona-icon-size) - 1rem - (var(--ds-thumbnail-max-width) * 0.2));
-        transition: left 0.3s ease;
-      }
-    }
 
     &.sidebar-hidden {
       #toggleSidebarButton {
@@ -333,13 +341,7 @@ body {
 
       // Adjust button positions when sidebar is hidden
       .rangefullpage {
-        #nextPageButton {
-          left: calc(20% - var(--ds-annona-icon-size) - 1rem);
-        }
-      }
-
-      #header_toolbar {
-        #autorunButton, #overlayButton {
+        #autorunButton, #overlayButton, #nextPageButton, #previousPageButton {
           left: 22%;
         }
       }

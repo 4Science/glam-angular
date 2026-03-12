@@ -50,7 +50,10 @@ function goToCanvasIndex(index) {
 
   setActiveThumb(index);
   waitForAutoRunButtonAndReattachObserver();
-  setTimeout(() => injectRelatedLinks(), 300);
+  setTimeout(() => {
+    injectRelatedLinks();
+    translateButtonTooltips();
+  }, 300);
 }
 
 function waitForAutoRunButtonAndReattachObserver() {
@@ -96,6 +99,7 @@ function buildThumbnailSidebarFromManifest(manifest) {
       goToCanvasIndex(index, manifest);
       setActiveThumb(index);
       waitForAutoRunButtonAndReattachObserver();
+      setTimeout(() => translateButtonTooltips(), 300);
     });
 
     sidebar.appendChild(div);
@@ -177,7 +181,10 @@ function attachCanvasWatchers(viewerNode) {
     btn.addEventListener('click', () => {
       setActiveThumb(annonaActiveThumbIndex + 1);
       waitForAutoRunButtonAndReattachObserver();
-      setTimeout(() => injectRelatedLinks(), 300);
+      setTimeout(() => {
+        injectRelatedLinks();
+        translateButtonTooltips();
+      }, 300);
     });
   }, { viewerNode });
 
@@ -185,7 +192,10 @@ function attachCanvasWatchers(viewerNode) {
     btn.addEventListener('click', () => {
       setActiveThumb(annonaActiveThumbIndex - 1);
       waitForAutoRunButtonAndReattachObserver();
-      setTimeout(() => injectRelatedLinks(), 300);
+      setTimeout(() => {
+        injectRelatedLinks();
+        translateButtonTooltips();
+      }, 300);
     });
   }, { viewerNode });
 }
@@ -200,6 +210,7 @@ function attachReloadButtonListener() {
           attachReloadButtonListener();
           waitForAutoRunButtonAndReattachObserver();
           setTimeout(() => injectRelatedLinks(), 300);
+          waitForButtonsAndTranslate();
         });
       }, 100);
     });
@@ -356,6 +367,70 @@ function setLanguage() {
   document.documentElement.setAttribute('lang', lang);
 }
 
+function translateButtonTooltips() {
+  const lang = document.documentElement.lang;
+
+  // Translation map for button toolbar text
+  const translationMap = new Map([
+    ['it', {
+      '#autorunButton': 'Riproduzione automatica',
+      '#overlayButton': 'Attiva/Disattiva sovrapposizioni',
+      '#previousPageButton': 'Pagina precedente',
+      '#nextPageButton': 'Pagina successiva'
+    }],
+  ]);
+
+  const translations = translationMap.get(lang);
+
+  if (!translations) {
+    return;
+  }
+
+  Object.entries(translations).forEach(([selector, text]) => {
+    const button = document.querySelector(selector);
+    if (button) {
+      const toolbarTextSpan = button.querySelector('.toolbartext');
+      if (toolbarTextSpan) {
+        toolbarTextSpan.textContent = text;
+      }
+    }
+  });
+}
+
+function waitForButtonsAndTranslate() {
+  const viewerNode = document.querySelector('#storyboard_viewer');
+  if (!viewerNode) {
+    return;
+  }
+
+  const checkAndTranslate = () => {
+    const allButtonsPresent = [
+      '#autorunButton',
+      '#overlayButton',
+      '#previousPageButton',
+      '#nextPageButton'
+    ].every(selector => document.querySelector(selector));
+
+    if (allButtonsPresent) {
+      translateButtonTooltips();
+      return true;
+    }
+    return false;
+  };
+
+  if (checkAndTranslate()) {
+    return;
+  }
+
+  const observer = new MutationObserver((mutations, obs) => {
+    if (checkAndTranslate()) {
+      obs.disconnect();
+    }
+  });
+
+  observer.observe(viewerNode, { childList: true, subtree: true });
+}
+
 function getCanvasIdFromUrl(canvasUrl) {
   const parts = canvasUrl.split('/canvas/');
   return parts.length > 1 ? parts[1] : null;
@@ -437,6 +512,7 @@ function injectRelatedLinks() {
         attachCanvasWatchers(viewerNode);
         attachAutorunListener(viewerNode);
         setTimeout(() => injectRelatedLinks(), 500);
+        waitForButtonsAndTranslate();
       });
     } catch (err) {
       console.error('Error initializing Annona viewer:', err);
