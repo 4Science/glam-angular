@@ -374,7 +374,7 @@ function translateButtonTooltips() {
   const translationMap = new Map([
     ['it', {
       '#autorunButton': 'Riproduzione automatica',
-      '#overlayButton': 'Attiva/Disattiva sovrapposizioni',
+      '#overlayButton': 'Mostra/Nascondi contorni',
       '#previousPageButton': 'Pagina precedente',
       '#nextPageButton': 'Pagina successiva'
     }],

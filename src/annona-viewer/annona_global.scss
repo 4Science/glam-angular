@@ -451,7 +451,7 @@ body {
 
     #overlayButton span {
       .fa-toggle-off { @include icon-text("\f06e", ""); }
-      .fa-toggle-on { @include icon-text("\f070", "l"); }
+      .fa-toggle-on { @include icon-text("\f070", ""); }
     }
 
     #fullscreenButton span {
