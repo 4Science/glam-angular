@@ -101,7 +101,7 @@ body {
     }
   }
 
-  .multifullpage {
+  .multifullpage, .fullpage {
     .sidebyside {
       .annotation {
         max-height: unset;
@@ -185,7 +185,7 @@ body {
       font-size: 30px !important;
     }
 
-    .multifullpage:not(.bottom_menu_container)  {
+    .multifullpage:not(.bottom_menu_container), .fullpage:not(.bottom_menu_container)  {
       .openseadragon-container {
         height: 100% !important;
         background-color: #000 !important;
@@ -202,7 +202,8 @@ body {
       width: var(--ds-annona-active-button-size);
       border-radius: 50% !important;
       z-index: 9999999999;
-      left: 20%;
+      // sibstract 20% of thumbnail sidebar width, as main sidebar is 20% of the main content that get shifted
+      left: calc(20% + 1rem - 20*(var(--ds-thumbnail-max-width)/100));
       background-color: var(--ds-annona-icon-bg) !important;
       color: #000 !important;
       transition: left 0.3s ease;
@@ -310,7 +311,7 @@ body {
       }
     }
 
-    .multifullpage {
+    .multifullpage, .fullpage {
       width: calc(100vw - var(--ds-thumbnail-max-width));
       transition: width 0.3s ease;
       background-color: #fff;
@@ -327,6 +328,10 @@ body {
         right: 0;
       }
 
+      #autorunButton, #overlayButton, #previousPageButton, #nextPageButton {
+        left: calc(20% + 1rem);
+      }
+
       #thumbSidebar {
         transform: translateX(100%);
 
@@ -335,16 +340,10 @@ body {
         }
       }
 
-      .multifullpage {
+      .multifullpage, .fullpage {
         width: 100vw;
       }
 
-      // Adjust button positions when sidebar is hidden
-      .rangefullpage {
-        #autorunButton, #overlayButton, #nextPageButton, #previousPageButton {
-          left: 22%;
-        }
-      }
     }
   }
 
