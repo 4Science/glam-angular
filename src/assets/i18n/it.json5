@@ -11515,6 +11515,12 @@
   // "search.view-switch.show-timeline": "Show timeline",
   "search.view-switch.show-timeline": "Mostra linea temporale",
 
+  // "timeline.label": "Timeline View",
+  "timeline.label": "Visualizzazione cronologica",
+
+  // "geospatial.map.label": "Geospatial Map Filters",
+  "geospatial.map.label": "Filtri su mappa",
+
   // "social.component.title": "Social Share",
   // TODO New key - Add a translation
   "social.component.title": "Social Share",

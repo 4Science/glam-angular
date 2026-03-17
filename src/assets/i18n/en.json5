@@ -7168,6 +7168,10 @@
 
   "search.view-switch.group-label": "Select view mode",
 
+  "timeline.label": "Timeline View",
+
+  "geospatial.map.label": "Geospatial Map Filters",
+
   "selectable-list-item-control.deselect": "Deselect item",
 
   "selectable-list-item-control.select": "Select item",
