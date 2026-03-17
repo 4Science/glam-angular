@@ -1770,6 +1770,26 @@
   // "artwork.page.titleprefix": "Artworks",
   "artwork.page.titleprefix": "Opere d’Arte",
 
+  // "story.button.add" : "Add to story",
+  "story.button.add": "Aggiungi ad una Storia",
+
+  // "story.listelement.badge": "Story",
+  "story.listelement.badge": "Storia",
+
+  // "story.page.titleprefix": "Story:",
+  "story.page.titleprefix": "Storia:",
+
+  // "story.page.titleprefix": "Story:",
+  "story.page.titleprefix": "Storia:",
+
+  // "story.viewer.play": "Play the story",
+  "story.viewer.play": "Naviga la storia",
+
+  // "submission.sections.submit.progressbar.describe.story": "Story Description",
+  "submission.sections.submit.progressbar.describe.story": "Descrizione Storia",
+
+  // "submission.sections.submit.progressbar.describe.story_id": "Canvas IDs",
+  "submission.sections.submit.progressbar.describe.story_id": "Canvas IDs",
 
   // "audiovideo.page.titleprefix": "Audio/Video",
   "audiovideo.page.titleprefix": "Materiale Audiovisivo",
@@ -3604,6 +3624,9 @@
 
   // "context-menu.actions.audit-item.btn": "Audit",
   "context-menu.actions.audit-item.btn": "Revisione",
+
+  // "context-menu.actions.annotate-story.btn": "Annotate Story",
+  "context-menu.actions.annotate-story.btn": "Annota Storia",
 
   // "context-menu.actions.bulk-import.btn": "Import into collection",
   "context-menu.actions.bulk-import.btn": "Importa nella collection",
@@ -5828,6 +5851,8 @@
   // "home.advanced-top-section.discovery.journalfondsHomePage": "Journal Fonds",
   "home.advanced-top-section.discovery.journalfondsHomePage": "Periodici",
 
+  // "home.advanced-top-section.storytelling": "Stories",
+  "home.advanced-top-section.storytelling": "Le Storie",
 
   // "info.accessibility-settings.breadcrumbs": "Accessibility settings",
   // TODO New key - Add a translation
@@ -7972,6 +7997,15 @@
   // TODO New key - Add a translation
   "journalvolume.search.results.head": "Journal Volume Search Results",
 
+  // "iiif.canvas.add.to.story.success": "Canvas succesfully added to te story \"{{storyName}}\"",
+  "iiif.canvas.add.to.story.success": "Canvas aggiunto con successo alla storia \"{{storyName}}\"",
+
+  // "iiif.canvas.add.to.story.error": "Something went wrong while adding the canvas to the story. Please try again later.",
+  "iiif.canvas.add.to.story.error": "Si è verificato un errore durante l'aggiunta del canvas alla storia. Si prega di riprovare più tardi.",
+
+  // "iiif.canvas.add.to.story.warning": "Canvas already added to the Story.",
+  "iiif.canvas.add.to.story.warning": "Canvas già aggiunto alla Storia.",
+
   // "iiifsearchable.listelement.badge": "Document Media",
   "iiifsearchable.listelement.badge": "Allegati",
 
@@ -7989,6 +8023,9 @@
 
   // "iiifviewer.fullscreen.notice": "Use full screen for better viewing.",
   "iiifviewer.fullscreen.notice": "Usa lo schermo intero per una migliore visualizzazione.",
+
+  // "iiifviewer.not-available.notice": "The Annona viewer is not currently available. Please try again later.",
+  "iiifviewer.not-available.notice": "Il visualizzatore Annona non è attualmente disponibile. Riprova più tardi.",
 
   // "iiifviewer.page.back": "Back to item's page",
   "iiifviewer.page.back": "Torna alla pagina dell'item",
@@ -17290,7 +17327,7 @@
   // "layout.tab.header.Person.relations": "Relations",
   "layout.tab.header.Person.relations": "Relazioni",
   // "layout.tab.header.Person.personannotations":"Annotations"
-  "layout.tab.header.Person.personannotations": "Annotazioni",
+  "layout.tab.header.Person.personannotations": "Citato in",
 
   // "layout.tab.header.OrgUnit.maininformation": "Information",
   "layout.tab.header.OrgUnit.maininformation": "Informazioni",
@@ -17411,7 +17448,7 @@
   // "layout.tab.header.Picture.relations": "Relations",
   "layout.tab.header.Picture.relations": "Relazioni",
   // "layout.tab.header.Picture.pictureannotations":"Annotations"
-  "layout.tab.header.Picture.pictureannotations": "Annotazioni",
+  "layout.tab.header.Picture.pictureannotations": "Citato in",
 
   // "layout.tab.header.Publication.relations": "Relations",
   "layout.tab.header.Publication.relations": "Relazioni",
@@ -17424,17 +17461,17 @@
   // "layout.tab.header.ScientificMaterial.relations": "Relations",
   "layout.tab.header.ScientificMaterial.relations": "Relazioni",
   // "layout.tab.header.ScientificMaterial.scientificmaterialannotations":"Annotations"
-  "layout.tab.header.ScientificMaterial.scientificmaterialannotations": "Annotazioni",
+  "layout.tab.header.ScientificMaterial.scientificmaterialannotations": "Citato in",
 
   // "layout.tab.header.Coin.relations": "Relations",
   "layout.tab.header.Coin.relations": "Relazioni",
   // "layout.tab.header.Coin.coinannotations":"Annotations"
-  "layout.tab.header.Coin.coinannotations": "Annotazioni",
+  "layout.tab.header.Coin.coinannotations": "Citato in",
 
   // "layout.tab.header.Artwork.relations": "Relations",
   "layout.tab.header.Artwork.relations": "Relazioni",
   // "layout.tab.header.Artwork.artworkannotations":"Annotations"
-  "layout.tab.header.Artwork.artworkannotations": "Annotazioni",
+  "layout.tab.header.Artwork.artworkannotations": "Citato in",
 
   // "layout.tab.header.MusicalLibrettos.relations": "Relations",
   "layout.tab.header.MusicalLibrettos.relations": "Relazioni",
@@ -17523,7 +17560,7 @@
   // "layout.box.header.Event.relationpath": "Paths",
   "layout.box.header.Event.relationpath": "Percorsi",
   // "layout.tab.header.Event.eventannotations":"Annotations"
-  "layout.tab.header.Event.eventannotations": "Annotazioni",
+  "layout.tab.header.Event.eventannotations": "Citato in",
 
   // "layout.box.header.Publication.details": "Details",
   "layout.box.header.Publication.details": "Informazioni di Dettaglio",
@@ -17566,7 +17603,7 @@
   // "layout.box.header.Place.relationpath": "Paths",
   "layout.box.header.Place.relationpath": "Percorsi",
   // "layout.tab.header.Place.placeannotations":"Annotations"
-  "layout.tab.header.Place.placeannotations": "Annotazioni",
+  "layout.tab.header.Place.placeannotations": "Citato in",
 
   // "layout.box.header.Family.familydescription": "Description",
   "layout.box.header.Family.familydescription": "Descrizione",
@@ -17579,7 +17616,7 @@
   // "layout.box.header.Family.relationpath": "Paths",
   "layout.box.header.Family.relationpath": "Percorsi",
   // "layout.tab.header.Family.familyannotations":"Annotations"
-  "layout.tab.header.Family.familyannotations": "Annotazioni",
+  "layout.tab.header.Family.familyannotations": "Citato in",
 
   // "layout.box.header.JournalFonds.journalfondsdescription": "Description",
   "layout.box.header.JournalFonds.journalfondsdescription": "Descrizione",
@@ -17621,7 +17658,7 @@
   // "layout.box.header.ArchivalMaterial.relationplace": "Places",
   "layout.box.header.ArchivalMaterial.relationplace": "Luoghi",
   // "layout.tab.header.ArchivalMaterial.archivalmaterialannotations":"Annotations"
-  "layout.tab.header.ArchivalMaterial.archivalmaterialannotations": "Annotazioni",
+  "layout.tab.header.ArchivalMaterial.archivalmaterialannotations": "Citato in",
 
   // "layout.box.header.WebAnnotation.relationsubject": "Subject",
   "layout.box.header.WebAnnotation.relationsubject": "Soggetto",
@@ -17717,7 +17754,7 @@
   // "layout.box.header.Publication.relationhaspart": "Contains",
   "layout.box.header.Publication.relationhaspart": "Contiene",
   // "layout.tab.header.Publication.publicationannotations":"Annotations"
-  "layout.tab.header.Publication.publicationannotations": "Annotazioni",
+  "layout.tab.header.Publication.publicationannotations": "Citato in",
 
   // "layout.box.header.AudioVideo.details": "Details",
   "layout.box.header.AudioVideo.details": "Informazioni di Dettaglio",
@@ -17808,7 +17845,7 @@
   // "layout.box.header.AudioVideo.relationaggregation": "Aggregation",
   "layout.box.header.AudioVideo.relationaggregation": "Aggregazioni",
   // "layout.tab.header.AudioVideo.audiovideoannotations":"Annotations"
-  "layout.tab.header.AudioVideo.audiovideoannotations": "Annotazioni",
+  "layout.tab.header.AudioVideo.audiovideoannotations": "Citato in",
   // "layout.box.header.Opera.relationotherlinks": "Other Links",
   // TODO New key - Add a translation
   "layout.box.header.Opera.relationotherlinks": "Other Links",
@@ -17892,7 +17929,7 @@
   // "layout.box.header.MusicalLibrettos.relationproject": "Project",
   "layout.box.header.MusicalLibrettos.relationproject": "Progetti",
   // "layout.tab.header.MusicalLibrettos.musicallibrettosannotations":"Annotations"
-  "layout.tab.header.MusicalLibrettos.musicallibrettosannotations": "Annotazioni",
+  "layout.tab.header.MusicalLibrettos.musicallibrettosannotations": "Citato in",
 
 
   // Layout - Autogenerated i18n keys: metadata

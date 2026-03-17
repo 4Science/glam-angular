@@ -20,8 +20,10 @@ import { RemoteData } from '../core/data/remote-data';
 import { Item } from '../core/shared/item.model';
 import { CrisLayoutComponent } from '../cris-layout/cris-layout.component';
 import { ThemedItemAlertsComponent } from '../item-page/alerts/themed-item-alerts.component';
+import { AnnonaViewerComponent } from '../item-page/annona-viewer/annona-viewer.component';
 import { fadeInOut } from '../shared/animations/fade';
 import { ThemedLoadingComponent } from '../shared/loading/themed-loading.component';
+import { VarDirective } from '../shared/utils/var.directive';
 
 /**
  * This component is the entry point for the page that renders items.
@@ -40,6 +42,8 @@ import { ThemedLoadingComponent } from '../shared/loading/themed-loading.compone
     AsyncPipe,
     TranslateModule,
     RouterOutlet,
+    AnnonaViewerComponent,
+    VarDirective,
   ],
 })
 export class CrisItemPageComponent implements OnInit {
@@ -50,6 +54,7 @@ export class CrisItemPageComponent implements OnInit {
   isAdmin$: Observable<boolean>;
 
   itemRD$: Observable<RemoteData<Item>>;
+
 
   constructor(
     private authorizationService: AuthorizationDataService,

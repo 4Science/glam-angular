@@ -51,6 +51,7 @@ describe('AdvancedTopSectionComponent', () => {
     componentType: 'advanced-top-component',
     numberOfItems: 8,
     template: TopSectionTemplateType.SLIDER,
+    bundle: 'ORIGINAL',
   };
   beforeEach(async(() => {
     TestBed.configureTestingModule({

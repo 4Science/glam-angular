@@ -41,6 +41,8 @@ import { environment } from '../../../environments/environment';
 import { BitstreamDataService } from '../../core/data/bitstream-data.service';
 import { BundleDataService } from '../../core/data/bundle-data.service';
 import { ConfigurationDataService } from '../../core/data/configuration-data.service';
+import { AuthorizationDataService } from '../../core/data/feature-authorization/authorization-data.service';
+import { FeatureID } from '../../core/data/feature-authorization/feature-id';
 import { DspaceRestService } from '../../core/dspace-rest/dspace-rest.service';
 import {
   NativeWindowRef,
@@ -54,6 +56,7 @@ import {
 } from '../../shared/host-window.service';
 import { SafeUrlPipe } from '../../shared/utils/safe-url-pipe';
 import { VarDirective } from '../../shared/utils/var.directive';
+import { AddToStoryButtonComponent } from './add-to-story-button/add-to-story-button.component';
 import { MiradorViewerService } from './mirador-viewer.service';
 
 const IFRAME_UPDATE_URL_MESSAGE = 'update-url';
@@ -76,6 +79,7 @@ interface IFrameMessageData {
     NgIf,
     SafeUrlPipe,
     VarDirective,
+    AddToStoryButtonComponent,
   ],
   standalone: true,
 })
@@ -123,6 +127,10 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
    */
   notMobile = false;
 
+  isAdmin$: Observable<boolean>;
+
+  isStory: boolean;
+
   viewerMessage = 'Sorry, the Mirador viewer is not currently available in development mode.';
 
   private downloadConfigKey: string;
@@ -142,6 +150,7 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
     private restService: DspaceRestService,
     private route: ActivatedRoute,
     private router: Router,
+    private authorizationService: AuthorizationDataService,
     @Inject(APP_CONFIG) private appConfig: AppConfig,
     @Inject(PLATFORM_ID) private platformId: any,
     @Inject(NativeWindowService) protected _window: NativeWindowRef,
@@ -201,6 +210,8 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
      * Initializes the iframe url observable.
      */
     if (isPlatformBrowser(this.platformId)) {
+      this.isStory = this.object.entityType === 'Story';
+      this.isAdmin$ = this.authorizationService.isAuthorized(FeatureID.AdministratorOf);
       this._window.nativeWindow.addEventListener('message', this.iframeMessageListener);
 
       this.downloadConfigKey = this.appConfig.mirador.downloadMetadataConfig;
@@ -229,10 +240,14 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
       } else {
         // Set the multi property based on the image count in IIIF-eligible bundles.
         // Any count greater than 1 sets the value to 'true'.
-        this.iframeViewerUrl = this.viewerService.getImageCount(
-          this.object,
-          this.bitstreamDataService,
-          this.bundleDataService,
+        this.iframeViewerUrl = (
+          this.isStory ?
+            of(this.getStoryCanvasesCount()) :
+            this.viewerService.getImageCount(
+              this.object,
+              this.bitstreamDataService,
+              this.bundleDataService,
+            )
         ).pipe(
           switchMap(c => combineLatest([of(c), this.isDownloadEnabled$()])),
           map(([c, downloadEnabled]) => {
@@ -249,6 +264,13 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
       }
     }
 
+  }
+
+  /**
+   * Get number of canvas in story
+   */
+  getStoryCanvasesCount(): number {
+    return this.object.allMetadataValues(this.appConfig.storytelling.canvasIdMetadata).length;
   }
 
   /**

@@ -68,6 +68,7 @@ const DIST_FOLDER = join(process.cwd(), 'dist/browser');
 const IIIF_VIEWER = join(process.cwd(), 'dist/iiif');
 
 const miradorHtml = join(IIIF_VIEWER, '/mirador/index.html');
+const annonaHtml = join(IIIF_VIEWER, '/annona/index.html');
 
 const indexHtml = join(DIST_FOLDER, 'index.html');
 
@@ -233,6 +234,16 @@ export function app() {
       }
     });
   });
+
+  /** return annona viewer */
+  server.get('/iiif/annona/index.html', (req, res) => {
+    res.sendFile(annonaHtml, (err) => {
+      if (err) {
+        res.status(500).send('Internal Server Error');
+      }
+    });
+  });
+
 
   /**
    * Checking server status

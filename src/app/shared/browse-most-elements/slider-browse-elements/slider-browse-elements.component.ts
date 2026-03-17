@@ -16,7 +16,10 @@ import {
   OnInit,
   ViewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  Router,
+  RouterLink,
+} from '@angular/router';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
@@ -34,9 +37,11 @@ import { Item } from 'src/app/core/shared/item.model';
 
 import { BitstreamImagesService } from '../../../core/services/bitstream-images.service';
 import { DSpaceObject } from '../../../core/shared/dspace-object.model';
+import { getItemPageRoute } from '../../../item-page/item-page-routing-paths';
 import { BtnDisabledDirective } from '../../btn-disabled.directive';
 import { hasValue } from '../../empty.util';
 import { ThemedTypeBadgeComponent } from '../../object-collection/shared/badges/type-badge/themed-type-badge.component';
+import { StorytellingOverlayComponent } from '../../storytelling-overlay/storytelling-overlay.component';
 import { BackgroundImageDirective } from '../../utils/background-image.directive';
 import { VarDirective } from '../../utils/var.directive';
 import { AbstractBrowseElementsComponent } from '../abstract-browse-elements.component';
@@ -63,6 +68,7 @@ import { AbstractBrowseElementsComponent } from '../abstract-browse-elements.com
     NgbTooltipModule,
     NgTemplateOutlet,
     VarDirective,
+    StorytellingOverlayComponent,
   ],
 })
 export class SliderBrowseElementsComponent extends AbstractBrowseElementsComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
@@ -93,12 +99,14 @@ export class SliderBrowseElementsComponent extends AbstractBrowseElementsCompone
 
   @ViewChild('sliderWrapper') sliderWrapperElementRef: ElementRef;
 
+  private router = inject(Router);
+
   ngOnInit() {
     super.ngOnInit();
 
     if (isPlatformBrowser(this.platformId)) {
       this.itemToImageHrefMap$ = this.searchResultArray$.pipe(
-        switchMap((res) => this.bitstreamImagesService.getItemToImageMap(res as Item[])),
+        switchMap((res) => this.bitstreamImagesService.getItemToImageMap(res as Item[], this.topSection.bundle)),
       );
 
       this.selectedSearchResultArray$ = combineLatest([
@@ -127,6 +135,13 @@ export class SliderBrowseElementsComponent extends AbstractBrowseElementsCompone
 
   prev() {
     this.firstItemBS.next(this.firstItemBS.value - this.itemsPerPageBS.value);
+  }
+
+  navigateToItem(isStorytelling: boolean, item: DSpaceObject) {
+    if (!isStorytelling) {
+      return;
+    }
+    this.router.navigate([getItemPageRoute(item as Item)]);
   }
 
   ngOnChanges() {

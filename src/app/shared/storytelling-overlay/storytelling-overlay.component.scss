@@ -1,0 +1,33 @@
+:host {
+  .transparent-overlay {
+    position: absolute;
+    inset: 0;
+
+    &.clickable {
+      cursor: pointer;
+    }
+
+    svg {
+      position: absolute;
+
+      rect {
+        fill: var(--ds-storytelling-overlay-color);
+        fill-opacity: var(--ds-storytelling-overlay-opacity);
+      }
+    }
+
+    .book-icon {
+      height: 140px;
+      width: 140px;
+      position: relative;
+      z-index: 1;
+
+      img {
+        width: 100%;
+        height: 100%;
+        filter: opacity(calc(var(--ds-storytelling-overlay-opacity) - 0.2));
+      }
+    }
+  }
+}
+

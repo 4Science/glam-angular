@@ -1097,6 +1097,20 @@
 
   "artwork.page.titleprefix": "Artworks",
 
+  "story.button.add": "Add to story",
+
+  "story.listelement.badge": "Story",
+
+  "story.page.titleprefix": "Story:",
+
+  "story.page.titleprefix": "Story:",
+
+  "story.viewer.play": "Navigate the story",
+
+  "submission.sections.submit.progressbar.describe.story": "Story Description",
+
+  "submission.sections.submit.progressbar.describe.story_id": "Canvas IDs",
+
 
   "audiovideo.page.titleprefix": "Audio/Video",
 
@@ -2287,6 +2301,8 @@
   "context-menu.actions": "Actions",
 
   "context-menu.actions.audit-item.btn": "Audit",
+
+  "context-menu.actions.annotate-story.btn": "Annotate Story",
 
   "context-menu.actions.bulk-import.btn": "Import into collection",
 
@@ -3637,6 +3653,8 @@
 
   "home.advanced-top-section.discovery.journalfondsHomePage": "Journal Fonds",
 
+  "home.advanced-top-section.storytelling": "Stories",
+
   "info.accessibility-settings.breadcrumbs": "Accessibility settings",
 
   "info.accessibility-settings.cookie-warning": "Saving the accessibility settings is currently not possible. Either log in to save the settings in user data, or accept the 'Accessibility Settings' cookie using the 'Cookie Settings' menu at the bottom of the page. Once the cookie has been accepted, you can reload the page to remove this message.",
@@ -4964,6 +4982,12 @@
 
   "journalvolume.search.results.head": "Journal Volume Search Results",
 
+  "iiif.canvas.add.to.story.success": "Canvas succesfully added to te story \"{{storyName}}\"",
+
+  "iiif.canvas.add.to.story.error": "Something went wrong while adding the canvas to the story. Please try again later.",
+
+  "iiif.canvas.add.to.story.warning": "Canvas already added to the Story.",
+
   "iiifsearchable.listelement.badge": "Document Media",
 
   "iiifsearchable.page.titleprefix": "Document: ",
@@ -4975,6 +4999,8 @@
   "iiifsearchable.page.description": "Description: ",
 
   "iiifviewer.fullscreen.notice": "Use full screen for better viewing.",
+
+  "iiifviewer.not-available.notice": "The Annona viewer is not currently available. Please try again later.",
 
   "iiifviewer.page.back": "Back to item's page",
 
@@ -7061,6 +7087,8 @@
   "default.search.results.head": "Search Results",
 
   "site.search.results.head": "Search Results",
+
+  "stories.search.results.head": "Search Results",
 
   "default-relationships.search.results.head": "Search Results",
 
@@ -10496,7 +10524,7 @@
   "layout.tab.header.Person.fonds": "Fonds",
   "layout.tab.header.Person.personexternallinks": "External Links",
   "layout.tab.header.Person.relations": "Relations",
-  "layout.tab.header.Person.personannotations": "Annotations",
+  "layout.tab.header.Person.personannotations": "Cited in",
 
   "layout.tab.header.OrgUnit.maininformation": "Information",
   "layout.tab.header.OrgUnit.publications": "Publications",
@@ -10515,10 +10543,10 @@
   "layout.tab.header.Event.eventpeople": "People",
   "layout.tab.header.Event.eventexternallinks": "External Links",
   "layout.tab.header.Event.relations": "Relations",
-  "layout.tab.header.Event.eventannotations": "Annotations",
+  "layout.tab.header.Event.eventannotations": "Citato in",
 
   "layout.tab.header.Publication.details": "Details",
-  "layout.tab.header.Publication.publicationannotations": "Annotations",
+  "layout.tab.header.Publication.publicationannotations": "Cited in",
 
   "layout.tab.header.Fonds.details": "Fonds Details",
   "layout.tab.header.Fonds.fondscontext": "Explore the fond",
@@ -10535,12 +10563,12 @@
   "layout.tab.header.Place.placeevents": "Place Events",
   "layout.tab.header.Place.placeexternallinks": "External Links",
   "layout.tab.header.Place.relations": "Relations",
-  "layout.tab.header.Place.placeannotations": "Annotations",
+  "layout.tab.header.Place.placeannotations": "Cited in",
 
   "layout.tab.header.Family.details": "Family details",
   "layout.tab.header.Family.familyeditors": "Family Editors",
   "layout.tab.header.Family.relations": "Relations",
-  "layout.tab.header.Family.familyannotations": "Annotations",
+  "layout.tab.header.Family.familyannotations": "Cited in",
 
   "layout.tab.header.JournalFonds.details": "Journal Fonds Details",
   "layout.tab.header.JournalFonds.journalfondscontext": "Journal Fonds Context",
@@ -10554,7 +10582,7 @@
 
   "layout.tab.header.ArchivalMaterial.details": "Details",
   "layout.tab.header.ArchivalMaterial.relations": "Relations",
-  "layout.tab.header.ArchivalMaterial.archivalmaterialannotations": "Annotations",
+  "layout.tab.header.ArchivalMaterial.archivalmaterialannotations": "Cited in",
 
   "layout.tab.header.Aggregation.details": "Aggregation Details",
   "layout.tab.header.Aggregation.aggregationcontext": "Aggregation Context",
@@ -10569,26 +10597,26 @@
 
   "layout.tab.header.Picture.details": "Details",
   "layout.tab.header.Picture.relations": "Relations",
-  "layout.tab.header.Picture.pictureannotations": "Annotations",
+  "layout.tab.header.Picture.pictureannotations": "Cited in",
 
   "layout.tab.header.Publication.relations": "Relations",
 
   "layout.tab.header.AudioVideo.details": "Details",
-  "layout.tab.header.AudioVideo.audiovideoannotations": "Annotations",
+  "layout.tab.header.AudioVideo.audiovideoannotations": "Cited in",
 
   "layout.tab.header.Opera.details": "Details",
 
   "layout.tab.header.ScientificMaterial.relations": "Relations",
-  "layout.tab.header.ScientificMaterial.scientificmaterialannotations": "Annotations",
+  "layout.tab.header.ScientificMaterial.scientificmaterialannotations": "Cited in",
 
   "layout.tab.header.Coin.relations": "Relations",
-  "layout.tab.header.Coin.coinannotations": "Annotations",
+  "layout.tab.header.Coin.coinannotations": "Cited in",
 
   "layout.tab.header.Artwork.relations": "Relations",
-  "layout.tab.header.Artwork.artworkannotations": "Annotations",
+  "layout.tab.header.Artwork.artworkannotations": "Cited in",
 
   "layout.tab.header.MusicalLibrettos.relations": "Relations",
-  "layout.tab.header.MusicalLibrettos.musicallibrettosannotations": "Annotations",
+  "layout.tab.header.MusicalLibrettos.musicallibrettosannotations": "Cited in",
 
   "layout.tab.header.Opera.relations": "Relations",
 

@@ -73,6 +73,7 @@ export interface TopSection extends SectionComponent {
   itemListStyle?: string;
   cardColumnStyle?: string;
   showAllResults: boolean;
+  bundle: string;
 }
 
 export interface GridSection extends SectionComponent {

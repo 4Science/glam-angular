@@ -1,0 +1,531 @@
+@import '../styles/_variables.scss';
+@import '../styles/_mixins.scss';
+@import '../styles/_custom_variables.scss';
+// Theme specific imports
+@import '../../src/themes/glam/styles/_theme_sass_variable_overrides.scss';
+@import '../../src/themes/glam/styles/_theme_css_variable_overrides.scss';
+@import '../../src/themes/glam/styles/_global-styles.scss';
+@import '../../node_modules/bootstrap/scss/bootstrap.scss';
+
+// Mixin for button styles
+@mixin toolbar-button($bg: $primary, $color: white, $radius: 4px, $font-size: 16px, $font-weight: normal) {
+  background-color: $bg;
+  color: $color;
+  border-radius: $radius;
+  border: none;
+  font-size: $font-size;
+  font-weight: $font-weight;
+}
+
+// Mixin for icon with text content
+@mixin icon-text($before: null, $after: null) {
+  &::before {
+    @if $before != null {
+      content: $before;
+    }
+  }
+  &::after {
+    @if $after != null {
+      font-family: Ubuntu, 'sans-serif';
+      font-weight: normal;
+      content: $after;
+
+      // Hide text on mobile, keep only icons
+      @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+        content: '';
+      }
+    }
+  }
+}
+
+// Keyframes for overlay fade-in animation
+@keyframes fadeInOverlay {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+
+body {
+  overflow-y: hidden;
+
+  // Set button size variables based on screen size
+  --ds-annona-active-button-size: var(--ds-annona--button-icon-size);
+  --ds-annona-active-button-font-size: var(--ds-annona--button-icon-font-size);
+
+  @media screen and (max-width: map-get($grid-breakpoints, md)),
+         screen and (max-height: map-get($grid-breakpoints, md)) and (orientation: landscape) {
+    --ds-annona-active-button-size: var(--ds-annona--button-icon-size-mobile);
+    --ds-annona-active-button-font-size: var(--ds-annona--button-icon-font-size-mobile);
+  }
+}
+
+#annonaWrapper.sidebar-hidden #toggleSidebarButton {
+  right: 0px;
+}
+#annonaWrapper.sidebar-hidden #thumbSidebar {
+  transform: translateX(100%);
+
+  // On mobile, don't hide sidebar (it's at bottom)
+  @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+    transform: none;
+  }
+}
+
+#annonaWrapper.sidebar-hidden {
+  #annona {
+    width: 100%;
+  }
+}
+
+
+.annona-viewer-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  padding-top: 0.25rem;
+  padding-left: 8px;
+  padding-right: 8px;
+
+  .rangefullpage {
+    height: 100vh;
+    width: 100vw;
+
+    #annotation_text {
+      max-height: calc(100% - var(--ds-annona-related-link-max-height));
+      border-bottom: 1px solid var(--ds-annona-icon-bg);
+      padding: 8px;
+    }
+  }
+
+  .multifullpage, .fullpage {
+    .sidebyside {
+      .annotation {
+        max-height: unset;
+        height: 100vh;
+      }
+    }
+  }
+
+  // Mobile styles: move sidebar to bottom
+  @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+    flex-direction: column;
+  }
+
+  .storyboard_viewer {
+    padding-bottom: unset;
+  }
+
+  #thumbSidebar {
+    width: var(--ds-thumbnail-max-width);
+    min-width: var(--ds-thumbnail-max-width);
+    overflow-y: auto;
+    padding: 0 8px;
+    max-height: var(--ds-annona-viewer-max-height);
+    transition: transform 0.3s ease;
+
+    .thumb {
+      cursor: pointer;
+      margin-bottom: 10px;
+      border: 2px solid transparent;
+
+      &.active {
+        border-color: #{$info};
+      }
+
+      img {
+        width: 100%;
+        display: block;
+        max-height: calc(var(--ds-thumbnail-max-width)/2);
+        object-position: center;
+        object-fit: cover;
+      }
+    }
+
+    // Mobile: horizontal scrolling at bottom
+    @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+      width: 100%;
+      min-width: 100%;
+      max-height: 120px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: row;
+      padding: 8px;
+      gap: 10px;
+
+      .thumb {
+        flex-shrink: 0;
+        width: var(--ds-thumbnail-max-width);
+        margin-bottom: 0;
+
+        img {
+          height: var(--ds-annona-mobile-thumbnail-max-height);
+          max-height: var(--ds-annona-mobile-thumbnail-max-height);
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  // Fullscreen mode: fixed positioning for sidebar
+  &.fullscreen-mode {
+    padding: 0;
+    .annotation_controls{
+      padding: 8px !important;
+    }
+    #hide_button {
+      display: none;
+    }
+    .annocontrols_button {
+      height: unset !important;
+      font-size: 30px !important;
+    }
+
+    .multifullpage:not(.bottom_menu_container), .fullpage:not(.bottom_menu_container)  {
+      .openseadragon-container {
+        height: 100% !important;
+        background-color: #000 !important;
+      }
+    }
+
+    .sidebyside {
+      padding-top: unset;
+    }
+    // Full screen button
+    #autorunButton, #overlayButton, #previousPageButton, #nextPageButton {
+      position: fixed;
+      height: var(--ds-annona-active-button-size);
+      width: var(--ds-annona-active-button-size);
+      border-radius: 50% !important;
+      z-index: 9999999999;
+      // sibstract 20% of thumbnail sidebar width, as main sidebar is 20% of the main content that get shifted
+      left: calc(20% + 1rem - 20*(var(--ds-thumbnail-max-width)/100));
+      background-color: var(--ds-annona-icon-bg) !important;
+      color: #000 !important;
+      transition: left 0.3s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: var(--ds-annona-active-button-font-size) !important;
+
+      &:hover {
+        background-color: var(--ds-annona-icon-bg-hover) !important;
+      }
+    }
+
+    #autorunButton {
+      top: var(--ds-annona--button-starting-top-postion);
+    }
+    #overlayButton {
+      top: calc(var(--ds-annona--button-starting-top-postion) + var(--ds-annona-active-button-size) + var(--ds-annona--button-vertical-spacing));
+    }
+
+    #previousPageButton {
+      top: calc(var(--ds-annona--button-starting-top-postion) + calc(2 * (var(--ds-annona-active-button-size) + var(--ds-annona--button-vertical-spacing))));
+    }
+
+    #nextPageButton {
+      top: calc(var(--ds-annona--button-starting-top-postion) + calc(3 * (var(--ds-annona-active-button-size) + var(--ds-annona--button-vertical-spacing))));
+    }
+
+    #previousPageButton, #nextPageButton {
+      .fas {
+        -webkit-text-stroke-color: unset;
+        -webkit-text-stroke-width: unset;
+      }
+
+      &.pageinactive {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+    }
+
+    .toolbarButton {
+      .toolbartext {
+        margin-left: unset;
+        left: unset;
+
+        &:after {
+          left: 50%;
+        }
+      }
+    }
+
+    .toolbarButton:hover:not(:active) {
+      .toolbartext {
+        -webkit-transition-delay: 1s;
+        transition-delay: 1s;
+      }
+    }
+
+    #header_toolbar {
+      height: 0 !important;
+    }
+    #close_button {
+      display: none;
+    }
+
+    .storyboard_containers {
+      > div:first-child {
+        display: block !important;
+      }
+    }
+
+
+    #thumbSidebar {
+      background-color: #fff;
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      max-height: 100vh;
+      z-index: 10000;
+      transition: transform 0.3s ease;
+      padding-top: 10px;
+
+      @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: 120px;
+      }
+    }
+
+    #toggleSidebarButton {
+      position: fixed;
+      top: 80px;
+      right: var(--ds-thumbnail-max-width);
+      z-index: 10001;
+      transition: right 0.3s ease;
+
+      @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+        display: none;
+      }
+    }
+
+    .multifullpage, .fullpage {
+      width: calc(100vw - var(--ds-thumbnail-max-width));
+      transition: width 0.3s ease;
+      background-color: #fff;
+      border: unset;
+
+      @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+        width: 100vw;
+      }
+    }
+
+
+    &.sidebar-hidden {
+      #toggleSidebarButton {
+        right: 0;
+      }
+
+      #autorunButton, #overlayButton, #previousPageButton, #nextPageButton {
+        left: calc(20% + 1rem);
+      }
+
+      #thumbSidebar {
+        transform: translateX(100%);
+
+        @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+          transform: translateY(100%);
+        }
+      }
+
+      .multifullpage, .fullpage {
+        width: 100vw;
+      }
+
+    }
+  }
+
+  #toggleSidebarButton {
+    position: absolute;
+    top: 80px;
+    right: calc(var(--ds-thumbnail-max-width) + 8px);
+    width: 40px;
+    height: 60px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: right 0.3s ease, background 0.2s ease;
+    z-index: 1000;
+    box-shadow: none;
+
+    i {
+      color: #{$primary};
+      font-size: 1.25rem;
+    }
+
+    // Hide toggle button on mobile
+    @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+      display: none;
+    }
+  }
+
+  #annona {
+    width: calc(100% - 125px);
+
+    // Mobile: full width since sidebar is at bottom
+    @media screen and (max-width: map-get($grid-breakpoints, sm)) {
+      width: 100%;
+    }
+
+    // Smooth loading animation for overlays
+    .overlay {
+      opacity: 0;
+      animation: fadeInOverlay 0.3s ease-in forwards;
+      animation-delay: 1s; // Wait for canvas to fully render, best guess
+    }
+
+    #annotation_controls {
+      background: #{$primary};
+
+      button {
+        @include toolbar-button;
+      }
+    }
+
+    .related-link {
+      text-align: center;
+      padding: 8px;
+      max-height: var(--ds-annona-related-link-max-height);
+      overflow: hidden;
+      border-bottom: 1px solid var(--ds-annona-icon-bg);
+
+      &::before {
+        content: "Related item";
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #{$body-color};
+      }
+
+      a {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.4;
+      }
+    }
+
+
+    #annotation_text {
+      font-family: Ubuntu, 'sans-serif';
+      font-size: 18px;
+    }
+
+    .inactive {
+      opacity: 0.5;
+    }
+
+    .toolbarButton:not(.pageButton) {
+      @include toolbar-button;
+    }
+
+    // Buttons with icons
+    #autorunButton span {
+      .fa-magic { @include icon-text("\f144", ""); }
+      .fa-stop-circle { @include icon-text(null, ""); }
+    }
+
+    #infoButton span {
+      .fa-file-alt { @include icon-text(null, " Annotations"); }
+      .fa-info-circle { @include icon-text(null, " Info"); }
+      .fa-window-close { @include icon-text(null, " Close info"); }
+    }
+
+    #overlayButton span {
+      .fa-toggle-off { @include icon-text("\f06e", ""); }
+      .fa-toggle-on { @include icon-text("\f070", ""); }
+    }
+
+    #fullscreenButton span {
+      .fa-expand { @include icon-text(null, " Expand"); }
+      .fa-compress { @include icon-text(null, " Compress"); }
+    }
+
+    #zoominButton,
+    #zoomoutButton,
+    #homeButton,
+    #keyboardButton,
+    #settingsButton,
+    #perpageButton,
+    #nextButton,
+    #prevButton,
+    #reloadButton,
+    #infoButton,
+    #settings_button {
+      display: none;
+    }
+
+    .infolink.buttonlink {
+      display: none;
+
+      &.imageinfolink {
+        display: block;
+      }
+    }
+
+    #imageurl {
+      display: none;
+    }
+  }
+
+  .sidebyside {
+    flex-direction: row-reverse;
+    padding-top: 10px;
+
+    .annotation {
+      position: relative;
+      left: unset;
+      overflow: auto;
+      border-bottom: 1px solid #{$primary};
+    }
+  }
+}
+
+
+:lang(it) {
+  .annona-viewer-container {
+    #annona {
+      .related-link::before {
+        content: "Item collegato";
+      }
+
+      #autorunButton span {
+        .fa-magic { @include icon-text("\f144", ""); }
+        .fa-stop-circle { @include icon-text(null, ""); }
+      }
+
+      #fullscreenButton span {
+        .fa-expand { @include icon-text(null, " Espandi"); }
+        .fa-compress { @include icon-text(null, " Comprimi"); }
+      }
+
+      #overlayButton span {
+        .fa-toggle-off { @include icon-text("\f06e", ""); }
+        .fa-toggle-on { @include icon-text("\f070", ""); }
+      }
+
+      #infoButton span {
+        .fa-file-alt { @include icon-text(null, " Annotazioni"); }
+        .fa-window-close { @include icon-text(null, " Chiudi info"); }
+      }
+    }
+  }
+}
+

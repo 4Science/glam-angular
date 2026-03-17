@@ -105,6 +105,7 @@ describe('TopSectionComponent', () => {
       defaultLayoutMode: LayoutModeEnum.LIST,
       showAllResults: true,
       template: TopSectionTemplateType.DEFAULT,
+      bundle: 'ORIGINAL',
     };
 
     fixture.detectChanges();
@@ -150,6 +151,7 @@ describe('TopSectionComponent', () => {
         defaultLayoutMode: LayoutModeEnum.LIST,
         showAllResults: true,
         template: TopSectionTemplateType.DEFAULT,
+        bundle: 'ORIGINAL',
       };
 
       fixture.detectChanges();
