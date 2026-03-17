@@ -4,7 +4,6 @@ import {
   isPlatformServer,
   NgForOf,
   NgIf,
-  NgStyle,
 } from '@angular/common';
 import {
   Component,
@@ -21,10 +20,6 @@ import {
 
 import { SearchManager } from '../../../../../../../app/core/browse/search-manager';
 import { InternalLinkService } from '../../../../../../../app/core/services/internal-link.service';
-import {
-  NativeWindowRef,
-  NativeWindowService,
-} from '../../../../../../../app/core/services/window.service';
 import { CountersSectionComponent as BaseComponent } from '../../../../../../../app/shared/explore/section-component/counters-section/counters-section.component';
 import { ThemedLoadingComponent } from '../../../../../../../app/shared/loading/themed-loading.component';
 
@@ -34,7 +29,6 @@ import { ThemedLoadingComponent } from '../../../../../../../app/shared/loading/
   styleUrls: ['./counters-section.component.scss'],
   standalone: true,
   imports: [
-    NgStyle,
     AsyncPipe,
     ThemedLoadingComponent,
     TranslateModule,
@@ -48,10 +42,9 @@ export class CountersSectionComponent extends BaseComponent implements  OnInit {
     protected internalLinkService: InternalLinkService,
     protected searchManager: SearchManager,
     @Inject(PLATFORM_ID) protected platformId: any,
-    @Inject(NativeWindowService) protected _window: NativeWindowRef,
     @Inject(DOCUMENT) protected _document: Document,
   ) {
-    super(internalLinkService, searchManager, platformId, _window);
+    super(internalLinkService, searchManager, platformId);
   }
 
   ngOnInit() {
