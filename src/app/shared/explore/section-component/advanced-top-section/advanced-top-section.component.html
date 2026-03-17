@@ -1,6 +1,6 @@
 <div>
   <h2 class="h1 font-weight-bold mb-4">
-    {{ 'home.advanced-top-section.' + advancedTopSection.sortField | translate }}
+    {{ ('home.advanced-top-section.' + (hasStoryTellingStyle ? 'storytelling' : advancedTopSection.sortField)) | translate }}
   </h2>
   <div class="d-flex justify-content-center mb-3" *ngIf="advancedTopSection.discoveryConfigurationName?.length > 1">
     <div [ngClass]="(isXs() | async) ? 'btn-group-vertical' : 'btn-group'">

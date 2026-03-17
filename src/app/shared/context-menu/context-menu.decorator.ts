@@ -1,5 +1,6 @@
 import { DSpaceObjectType } from '../../core/shared/dspace-object-type.model';
 import { GenericConstructor } from '../../core/shared/generic-constructor';
+import { AnnotateStoryMenuComponent } from './annotate-story/annotate-story-menu.component';
 import { AuditItemMenuComponent } from './audit-item/audit-item-menu.component';
 import { BulkImportMenuComponent } from './bulk-import/bulk-import-menu.component';
 import { ClaimItemMenuComponent } from './claim-item/claim-item-menu.component';
@@ -71,6 +72,10 @@ contextMenuEntriesMap.set(DSpaceObjectType.ITEM, [
   {
     componentRef: SubscriptionMenuComponent,
     isStandAlone: true,
+  },
+  {
+    componentRef: AnnotateStoryMenuComponent,
+    isStandAlone: false,
   },
 ]);
 contextMenuEntriesMap.set(DSpaceObjectType.COMMUNITY, [

@@ -52,6 +52,7 @@ import { FollowAuthorityMetadata } from './search-follow-metadata.interface';
 import { SearchConfig } from './search-page-config.interface';
 import { SearchResultConfig } from './search-result-config.interface';
 import { ServerConfig } from './server-config.interface';
+import { StorytellingConfig } from './storytelling-config.interface';
 import { SubmissionConfig } from './submission-config.interface';
 import { SuggestionConfig } from './suggestion-config.interfaces';
 import { ThemeConfig } from './theme.config';
@@ -104,6 +105,7 @@ interface AppConfig extends Config {
   advancedAttachmentRendering: AdvancedAttachmentRenderingConfig;
   searchResult: SearchResultConfig;
   mirador: MiradorConfig;
+  storytelling: StorytellingConfig;
   loader: LoaderConfig;
   metaTags: MetaTagsConfig;
   metadataLinkViewPopoverData: MetadataLinkViewPopoverDataConfig;

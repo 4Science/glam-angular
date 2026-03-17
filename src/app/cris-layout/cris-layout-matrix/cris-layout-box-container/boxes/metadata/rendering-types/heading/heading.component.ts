@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { ComcolPageHeaderComponent } from '../../../../../../../shared/comcol/comcol-page-header/comcol-page-header.component';
 import { RenderingTypeValueModelComponent } from '../rendering-type-value.model';
@@ -11,8 +12,9 @@ import { RenderingTypeValueModelComponent } from '../rendering-type-value.model'
   templateUrl: './heading.component.html',
   styleUrls: ['./heading.component.scss'],
   standalone: true,
-  imports: [ComcolPageHeaderComponent],
+  imports: [ComcolPageHeaderComponent, TranslateModule],
 })
 export class HeadingComponent extends RenderingTypeValueModelComponent {
+
 
 }

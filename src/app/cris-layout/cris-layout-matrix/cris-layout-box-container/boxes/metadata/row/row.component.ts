@@ -1,8 +1,13 @@
-import { NgFor } from '@angular/common';
+import {
+  NgFor,
+  UpperCasePipe,
+} from '@angular/common';
 import {
   Component,
   Input,
+  OnInit,
 } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 import {
   CrisLayoutBox,
@@ -11,6 +16,10 @@ import {
   MetadataBoxRow,
 } from '../../../../../../core/layout/models/box.model';
 import { Item } from '../../../../../../core/shared/item.model';
+import {
+  getAnnonaManifestUrl,
+  getAnnonaViewerUrl,
+} from '../../../../../../item-page/annona-viewer/annona.utils';
 import { MetadataContainerComponent } from './metadata-container/metadata-container.component';
 
 /**
@@ -22,9 +31,9 @@ import { MetadataContainerComponent } from './metadata-container/metadata-contai
   templateUrl: './row.component.html',
   styleUrls: ['./row.component.scss'],
   standalone: true,
-  imports: [NgFor, MetadataContainerComponent],
+  imports: [NgFor, MetadataContainerComponent, TranslateModule, UpperCasePipe],
 })
-export class RowComponent {
+export class RowComponent implements OnInit {
 
   /**
    * Current DSpace Item
@@ -38,6 +47,15 @@ export class RowComponent {
    * Current row configuration
    */
   @Input() row: MetadataBoxRow;
+
+  storyViewerLink: string;
+  readonly storyEntityType: string = 'Story';
+
+  ngOnInit() {
+    if (this.storyEntityType === this.item?.entityType) {
+      this.storyViewerLink = getAnnonaViewerUrl(getAnnonaManifestUrl(this.item.id), null, true);
+    }
+  }
 
   trackUpdate(index, field: LayoutField) {
     return field && field.metadata;

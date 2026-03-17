@@ -32,4 +32,35 @@
     }
   }
 
+  .storytelling {
+    .card, .thumbnail-inner-container, .thumbnail-container {
+      border-radius: 10px
+    }
+
+    .text-container {
+      height: 6rem;
+
+      div {
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .card {
+      height: 22rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        a {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .thumbnail-container {
+      position: relative;
+    }
+
+  }
+
 }

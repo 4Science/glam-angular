@@ -102,6 +102,8 @@ export class BrowseMostElementsComponent implements OnInit, OnChanges {
 
   searchQueryParams: Params = {};
 
+  private readonly homePageConfig = 'HomePage';
+
   constructor(private changeDetectorRef: ChangeDetectorRef) {
   }
 
@@ -117,8 +119,13 @@ export class BrowseMostElementsComponent implements OnInit, OnChanges {
   }
 
   setQueryParams(params: PaginatedSearchOptions): void {
+    let config = params?.configuration;
+
+    if (config?.includes(this.homePageConfig)) {
+      config = config.replace(this.homePageConfig, '');
+    }
     this.searchQueryParams = {
-      configuration: params?.configuration,
+      configuration: config,
       view: isEqual(this.topSection.defaultLayoutMode, LayoutModeEnum.LIST)
         ? ViewMode.ListElement
         : ViewMode.GridElement,

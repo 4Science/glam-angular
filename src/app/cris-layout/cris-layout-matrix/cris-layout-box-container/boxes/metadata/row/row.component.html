@@ -3,4 +3,11 @@
                          [box]="box"
                          [item]="item"
                          [field]="field"></ds-metadata-container>
+
+  @if (storyViewerLink) {
+    <a class="story-link font-weight-bold mb-0" [href]="storyViewerLink" target="_blank" rel="noopener noreferrer">
+      {{ 'story.viewer.play' | translate | uppercase }}
+      <i class="fas fa-greater-than"></i>
+    </a>
+  }
 </div>

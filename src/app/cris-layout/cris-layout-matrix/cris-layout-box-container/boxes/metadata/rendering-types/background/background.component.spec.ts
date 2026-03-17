@@ -130,4 +130,44 @@ describe('BackgroundComponent ', () => {
     expect(() => component.retrieveBitstreams()).not.toThrow();
   });
 
+  it('should add storytelling overlay when element has story-image class', () => {
+    const mockBitstream = {
+      _links: { content: { href: 'http://example.com/image.jpg' } },
+      firstMetadataValue: jasmine.createSpy('firstMetadataValue').and.returnValue('center'),
+    } as any;
+
+    spyOn(component, 'getBitstreamsByItem').and.returnValue(of({ page: [mockBitstream] } as PaginatedList<Bitstream>));
+
+    const element = document.createElement('div');
+    element.className = 'bitstream-background-container story-image';
+    document.body.appendChild(element);
+
+    component.retrieveBitstreams();
+
+    const overlay = element.querySelector('ds-storytelling-overlay');
+    expect(overlay).toBeTruthy();
+
+    document.body.removeChild(element);
+  });
+
+  it('should not add storytelling overlay when element does not have story-image class', () => {
+    const mockBitstream = {
+      _links: { content: { href: 'http://example.com/image.jpg' } },
+      firstMetadataValue: jasmine.createSpy('firstMetadataValue').and.returnValue('center'),
+    } as any;
+
+    spyOn(component, 'getBitstreamsByItem').and.returnValue(of({ page: [mockBitstream] } as PaginatedList<Bitstream>));
+
+    const element = document.createElement('div');
+    element.className = 'bitstream-background-container';
+    document.body.appendChild(element);
+
+    component.retrieveBitstreams();
+
+    const overlay = element.querySelector('ds-storytelling-overlay');
+    expect(overlay).toBeFalsy();
+
+    document.body.removeChild(element);
+  });
+
 });

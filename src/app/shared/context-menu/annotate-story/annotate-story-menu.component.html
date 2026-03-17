@@ -1,0 +1,8 @@
+@if (isAuthorized$ | async) {
+  <a class="dropdown-item"
+     [innerHTML]="'context-menu.actions.annotate-story.btn' | translate"
+     [attr.aria-label]="'context-menu.actions.annotate-story.btn' | translate"
+     [routerLink]="miradorRoute">
+  </a>
+}
+

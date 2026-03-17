@@ -1,0 +1,30 @@
+<div class="add-to-story-wrapper"  ngbDropdown>
+  <button ngbDropdownToggle class="btn btn-primary">
+    <i class="icon-book"></i>
+    {{ 'story.button.add' | translate }}
+  </button>
+
+  <div infiniteScroll
+       (scroll)="onScroll($event)"
+       ngbDropdownMenu
+       [infiniteScrollDistance]="5"
+       [infiniteScrollThrottle]="300"
+       [infiniteScrollUpDistance]="1.5"
+       [fromRoot]="true"
+       [scrollWindow]="false"
+       role="menu"
+       class="scrollable-menu">
+    @for (story of (stories$ | async); track story.uuid) {
+      <button class="btn btn-outline-secondary rounded-0 w-100"
+              *ngVar="dsoNameService.getName(story) as storyName"
+              role="menuitem" type="button" [title]="storyName"
+              [dsBtnDisabled]="isLoading || isAddingCanvas"
+              (click)="addCanvasToStory(story)">
+        <span [innerHTML]="storyName"></span>
+      </button>
+    }
+    @if (isLoading) {
+      <p class="w-100 text-center">{{'form.loading' | translate}}</p>
+    }
+  </div>
+</div>
