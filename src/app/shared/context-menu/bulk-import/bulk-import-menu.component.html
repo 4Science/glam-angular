@@ -1,3 +1,6 @@
-<button *ngIf="(isCollectionAdmin$ | async)" class="dropdown-item"
-        [routerLink]="getBulkImportPageRouterLink()" [innerHTML]="'context-menu.actions.bulk-import.btn' | translate">
-</button>
+<a *ngIf="(isCollectionAdmin$ | async)" class="dropdown-item"
+   [routerLink]="getBulkImportPageRouterLink()"
+   [innerHTML]="'context-menu.actions.bulk-import.btn' | translate"
+   [attr.aria-label]="'context-menu.actions.bulk-import.btn' | translate">
+</a>
+

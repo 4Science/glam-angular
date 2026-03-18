@@ -5,7 +5,8 @@
     </ng-container>
     <div ngbDropdown #itemOptions="ngbDropdown" placement="bottom-right"
          class="float-right ml-1" [ngClass]="optionCount === 0 ? 'd-none' : 'd-inline-block'">
-      <button class="btn btn-outline-primary" id="context-menu" ngbDropdownToggle>
+      <button class="btn btn-outline-primary" id="context-menu" ngbDropdownToggle
+              [attr.aria-label]="'context-menu.actions.label' | translate">
         <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
       </button>
       <div id="itemOptionsDropdownMenu" aria-labelledby="context-menu" ngbDropdownMenu>

@@ -6,10 +6,15 @@ import {
   Component,
   EventEmitter,
   Input,
+  OnChanges,
   Output,
+  SimpleChanges,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import {
+  TranslateModule,
+  TranslateService,
+} from '@ngx-translate/core';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import {
   BehaviorSubject,
@@ -76,7 +81,7 @@ export interface SelectionConfig {
 /**
  * Component that represents all results from a search
  */
-export class SearchResultsComponent {
+export class SearchResultsComponent implements OnChanges {
   hasNoValue = hasNoValue;
   /**
    * Currently active filters in url
@@ -205,12 +210,29 @@ export class SearchResultsComponent {
    */
   @Input() customData: any;
 
+  /**
+   * Status announcement for screen readers
+   */
+  searchStatusAnnouncement = '';
+
+  /**
+   * Previous search results state for comparison
+   */
+  private previousSearchResults: RemoteData<PaginatedList<SearchResult<DSpaceObject>>> | null = null;
+
   constructor(
     protected searchConfigService: SearchConfigurationService,
     protected searchService: SearchService,
+    protected translateService: TranslateService,
   ) {
     this.activeFilters$ = this.searchConfigService.getCurrentFilters();
     this.appliedFilters$ = this.searchService.appliedFilters$;
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes.searchResults && this.searchResults) {
+      this.updateSearchStatusAnnouncement();
+    }
   }
 
   /**
@@ -247,6 +269,43 @@ export class SearchResultsComponent {
    */
   emitCustomEvent($event: any) {
     this.customEvent.emit($event);
+  }
+
+  /**
+   * Update the search status announcement for screen readers
+   */
+  private updateSearchStatusAnnouncement(): void {
+    if (!this.searchResults) {
+      return;
+    }
+
+    const hasStateChanged = !this.previousSearchResults ||
+      this.previousSearchResults.isLoading !== this.searchResults.isLoading ||
+      this.previousSearchResults.hasSucceeded !== this.searchResults.hasSucceeded ||
+      this.previousSearchResults.hasFailed !== this.searchResults.hasFailed ||
+      this.previousSearchResults.payload?.totalElements !== this.searchResults.payload?.totalElements;
+
+    if (!hasStateChanged) {
+      return;
+    }
+
+    this.previousSearchResults = this.searchResults;
+
+    if (this.searchResults.isLoading) {
+      this.searchStatusAnnouncement = this.translateService.instant('search.results.status.loading');
+    } else if (this.searchResults.hasFailed) {
+      this.searchStatusAnnouncement = this.translateService.instant('search.results.status.error');
+    } else if (this.searchResults.hasSucceeded) {
+      const totalResults = this.searchResults.payload?.totalElements || 0;
+
+      if (totalResults === 0) {
+        this.searchStatusAnnouncement = this.translateService.instant('search.results.status.no-results');
+      } else if (totalResults === 1) {
+        this.searchStatusAnnouncement = this.translateService.instant('search.results.status.complete.singular');
+      } else {
+        this.searchStatusAnnouncement = this.translateService.instant('search.results.status.complete', { count: totalResults });
+      }
+    }
   }
 
 }

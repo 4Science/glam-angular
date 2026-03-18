@@ -1,3 +1,5 @@
-<button *ngIf="!isSameView(contextMenuObject)" class="dropdown-item" [routerLink]="getItemFullPageRoute(contextMenuObject)"
-        [innerHTML]="'context-menu.actions.show-all-metadata' | translate">
-</button>
+<a *ngIf="!isSameView(contextMenuObject)" class="dropdown-item" [routerLink]="getItemFullPageRoute(contextMenuObject)"
+   [innerHTML]="'context-menu.actions.show-all-metadata' | translate"
+   [attr.aria-label]="'context-menu.actions.show-all-metadata' | translate">
+</a>
+

@@ -2116,9 +2116,9 @@
   // "bitstream-request-a-copy.name.error": "The name is required",
   "bitstream-request-a-copy.name.error": "Tha an t-ainm riatanach",
 
-  // "bitstream-request-a-copy.email.label": "Your email address *",
+  // "bitstream-request-a-copy.email.label": "Your email address",
   // TODO Source message changed - Revise the translation
-  "bitstream-request-a-copy.email.label": "An seòladh post-d agad *",
+  "bitstream-request-a-copy.email.label": "An seòladh post-d agad",
 
   // "bitstream-request-a-copy.email.hint": "This email address is used for sending the file.",
   "bitstream-request-a-copy.email.hint": "Tha an seòladh post-d seo ga chleachdadh airson am faidhle a chur.",
@@ -9983,9 +9983,9 @@
   // TODO New key - Add a translation
   "repository.title": "{{ repositoryName }}",
 
-  // "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  // "repository.title.prefix": "",
   // TODO New key - Add a translation
-  "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  "repository.title.prefix": "",
 
   // "resource-policies.add.button": "Add",
   "resource-policies.add.button": "Cuir-ris",

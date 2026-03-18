@@ -11,7 +11,6 @@ import { HomePageComponent } from './app/home-page/home-page.component';
 import { NavbarComponent } from './app/navbar/navbar.component';
 import { MobileSearchNavbarComponent } from './app/search-navbar/mobile-search-navbar/mobile-search-navbar.component';
 import { SearchNavbarComponent } from './app/search-navbar/search-navbar.component';
-import { AuthNavMenuComponent } from './app/shared/auth-nav-menu/auth-nav-menu.component';
 import { ImagesBrowseElementsComponent } from './app/shared/browse-most-elements/images-browse-elements/images-browse-elements.component';
 import { CarouselComponent } from './app/shared/carousel/carousel.component';
 import { CarouselSectionComponent } from './app/shared/explore/section-component/carousel-section/carousel-section.component';
@@ -38,7 +37,6 @@ const DECLARATIONS = [
   SearchNavbarComponent,
   LangSwitchComponent,
   SearchComponent,
-  AuthNavMenuComponent,
   ImagesBrowseElementsComponent,
   CarouselComponent,
   CarouselSectionComponent,

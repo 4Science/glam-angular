@@ -1,29 +1,39 @@
 <ng-container *ngIf="componentLoader">
 
   <ng-container *ngIf="box?.collapsed;else containerBox">
-      <div #collapse="ngbCollapse" [ngbCollapse]="isBoxCollapsed(box.shortname)">
-        <ng-container *ngComponentOutlet="getComponentRef(); injector: objectInjector;"></ng-container>
-      </div>
-      <p class="d-flex justify-content-center mt-3">
-        <button type="button" class="btn btn-outline-primary btn-sm collapse-btn d-flex"
-          #collapseButton
-          (click)="toggleBoxCollapse(box.shortname)" [attr.aria-expanded]="!isBoxCollapsed(box.shortname)"
-          aria-controls="collapseExample">
-          <div class="w-25">
-            <span *ngIf="isBoxCollapsed(box.shortname)">
-              <i class="fa-solid fa-angles-down"></i>
-            </span>
-            <span *ngIf="!isBoxCollapsed(box.shortname)">
-              <i class="fa-solid fa-angles-up"></i>
-            </span>
-          </div>
-
-          <span>
-            {{'cris-layout-box-container.collapse.' + box.shortname + (isBoxCollapsed(box.shortname) ? '.show' : '.hide') | translate}}
+    <!-- Collapse trigger button following WAI-ARIA accordion pattern -->
+    <div class="d-flex justify-content-center my-3">
+      <button
+        type="button"
+        class="btn btn-outline-primary btn-sm collapse-btn d-flex"
+        [id]="getBoxTriggerId()"
+        [attr.aria-expanded]="!isBoxCollapsed(box.shortname)"
+        [attr.aria-controls]="getBoxContentId()"
+        (click)="toggleBoxCollapse(box.shortname)">
+        <div class="w-25">
+          <span *ngIf="isBoxCollapsed(box.shortname)">
+            <i class="fa-solid fa-angles-down" aria-hidden="true"></i>
           </span>
+          <span *ngIf="!isBoxCollapsed(box.shortname)">
+            <i class="fa-solid fa-angles-up" aria-hidden="true"></i>
+          </span>
+        </div>
 
-        </button>
-      </p>
+        <span>
+          {{'cris-layout-box-container.collapse.' + box.shortname + (isBoxCollapsed(box.shortname) ? '.show' : '.hide') | translate}}
+        </span>
+      </button>
+    </div>
+
+    <!-- Expandable content region -->
+    <div
+      [id]="getBoxContentId()"
+      role="region"
+      [attr.aria-labelledby]="getBoxTriggerId()"
+      #collapse="ngbCollapse"
+      [ngbCollapse]="isBoxCollapsed(box.shortname)">
+      <ng-container *ngComponentOutlet="getComponentRef(); injector: objectInjector;"></ng-container>
+    </div>
   </ng-container>
 
   <ng-template #containerBox>
@@ -31,15 +41,14 @@
       <ngb-accordion #accordionRef [activeIds]="activeIds">
         <ngb-panel id="{{box.shortname}}">
           <ng-template ngbPanelTitle>
-            <span class="float-left" [innerHTML]="getBoxHeader()" tabindex="0"></span>
+            <span class="float-left" [innerHTML]="getBoxHeader()" tabindex="0" [id]="getBoxHeaderId()"></span>
             <div class="d-inline-block float-right">
               <a class="close"
-                tabindex="0"
-                role="button"
                 [attr.aria-label]="(accordionRef.isExpanded(box.shortname) ? 'cris-layout.toggle.aria.close' : 'cris-layout.toggle.aria.open') | translate: {sectionHeader: getBoxHeader()}"
+                [attr.aria-labelledby]="getBoxHeaderId()"
                 [title]="(accordionRef.isExpanded(box.shortname) ? 'cris-layout.toggle.close' : 'cris-layout.toggle.open') | translate">
-                <span *ngIf="accordionRef.isExpanded(box.shortname)" class="fas fa-chevron-up fa-fw"></span>
-                <span *ngIf="!accordionRef.isExpanded(box.shortname)" class="fas fa-chevron-down fa-fw"></span>
+                <span *ngIf="accordionRef.isExpanded(box.shortname)" class="fas fa-chevron-up fa-fw" aria-hidden="true"></span>
+                <span *ngIf="!accordionRef.isExpanded(box.shortname)" class="fas fa-chevron-down fa-fw" aria-hidden="true"></span>
               </a>
             </div>
           </ng-template>

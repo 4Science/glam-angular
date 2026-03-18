@@ -186,6 +186,58 @@ export class SearchChartsComponent implements OnInit {
   }
 
   /**
+   * Handle keyboard navigation for individual tab buttons
+   * @param event KeyboardEvent
+   * @param currentFilter Current filter
+   * @param filters Array of all filters
+   * @param visibilityList Array indicating which filters are visible
+   */
+  onTabKeydown(event: KeyboardEvent, currentFilter: SearchFilterConfig, filters: SearchFilterConfig[], visibilityList: boolean[]) {
+    if (!filters || !visibilityList) {return;}
+
+    const visibleFilters = filters.filter((_, index) => visibilityList[index]);
+    const currentIndex = visibleFilters.findIndex(f => f.name === currentFilter.name);
+
+    let targetIndex: number;
+
+    switch (event.key) {
+      case 'ArrowRight':
+      case 'ArrowDown':
+        event.preventDefault();
+        targetIndex = currentIndex + 1;
+        if (targetIndex >= visibleFilters.length) {
+          targetIndex = 0; // Wrap to first tab
+        }
+        break;
+      case 'ArrowLeft':
+      case 'ArrowUp':
+        event.preventDefault();
+        targetIndex = currentIndex - 1;
+        if (targetIndex < 0) {
+          targetIndex = visibleFilters.length - 1; // Wrap to last tab
+        }
+        break;
+      case 'Home':
+        event.preventDefault();
+        targetIndex = 0;
+        break;
+      default:
+        return;
+    }
+
+    const targetFilter = visibleFilters[targetIndex];
+    if (targetFilter) {
+      this.changeChartType(targetFilter);
+      this.cdr.detectChanges();
+      const targetTab = document.getElementById(`tab-${targetFilter.name}`);
+      if (targetTab) {
+        targetTab.focus();
+      }
+    }
+  }
+
+
+  /**
    * To Toggle the Chart
    */
   toggleChart() {

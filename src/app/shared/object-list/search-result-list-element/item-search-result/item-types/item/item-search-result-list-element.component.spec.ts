@@ -446,7 +446,7 @@ describe('ItemSearchResultListElementComponent', () => {
     });
 
     it('should show highlighted title', () => {
-      const titleField = fixture.debugElement.query(By.css('.item-list-title'));
+      const titleField = fixture.debugElement.query(By.css('.item-list-title h2'));
       expect(titleField.nativeNode.innerHTML).toEqual('This is just another <em>title</em>');
     });
   });
@@ -458,7 +458,7 @@ describe('ItemSearchResultListElementComponent', () => {
     });
 
     it('should show highlighted title', () => {
-      const titleField = fixture.debugElement.query(By.css('.item-list-title'));
+      const titleField = fixture.debugElement.query(By.css('.item-list-title h2'));
       expect(titleField.nativeNode.innerHTML).toEqual('<em>Michel</em>');
     });
   });
@@ -470,7 +470,7 @@ describe('ItemSearchResultListElementComponent', () => {
     });
 
     it('should show highlighted title', () => {
-      const titleField = fixture.debugElement.query(By.css('.item-list-title'));
+      const titleField = fixture.debugElement.query(By.css('.item-list-title h2'));
       expect(titleField.nativeNode.innerHTML).toEqual('<em>Science</em>');
     });
   });

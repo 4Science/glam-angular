@@ -7,7 +7,10 @@ import {
   ElementRef,
   OnInit,
 } from '@angular/core';
-import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
+import {
+  NgbDropdownModule,
+  NgbTooltipModule,
+} from '@ng-bootstrap/ng-bootstrap';
 import {
   TranslateModule,
   TranslateService,
@@ -23,7 +26,7 @@ import { BrowserOnlyDirective } from '../utils/browser-only.directive';
   styleUrls: ['lang-switch.component.scss'],
   templateUrl: 'lang-switch.component.html',
   standalone: true,
-  imports: [NgIf, NgbDropdownModule, NgFor, TranslateModule, BrowserOnlyDirective],
+  imports: [NgIf, NgbDropdownModule, NgFor, TranslateModule, BrowserOnlyDirective, NgbTooltipModule],
 })
 
 /**

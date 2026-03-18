@@ -1,4 +1,4 @@
-<div class="navbar-nav mr-auto" *ngIf="(isMobile$ | async) === false; else mobileButtons" data-test="auth-nav">
+<div class="navbar-nav mr-auto" data-test="auth-nav">
   <div *ngIf="(isAuthenticated$ | async) === false && showAuth$ | async"
        class="nav-item"
        (click)="$event.stopPropagation();">
@@ -41,20 +41,5 @@
     </div>
   </div>
 </div>
-<ng-template #mobileButtons>
-  <div data-test="auth-nav">
-    <a *ngIf="(isAuthenticated$ | async) === false" routerLink="/login" routerLinkActive="active" class="loginLink px-0.5"
-       role="link"
-       tabindex="0">
-      {{ 'nav.login' | translate }}<span class="sr-only">(current)</span>
-    </a>
-    <a *ngIf="(isAuthenticated$ | async)" role="link" [attr.aria-label]="'nav.logout' |translate"
-       [title]="'nav.logout' | translate" routerLink="/logout" routerLinkActive="active" class="logoutLink px-1"
-       tabindex="0">
-      <i class="fas fa-sign-out-alt fa-lg fa-fw"></i>
-      <span class="sr-only">(current)</span>
-    </a>
-  </div>
-</ng-template>
 
 <!-- Do not use ul/li in this menu as it breaks e2e accessibility tests -->

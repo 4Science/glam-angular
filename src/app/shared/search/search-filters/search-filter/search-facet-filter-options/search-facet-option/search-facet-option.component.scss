@@ -15,3 +15,13 @@ a {
 .filter-checkbox {
     height: fit-content;
 }
+
+.facet-checkbox {
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.2rem;
+    background-color: white;
+    display: inline-block;
+    flex: 0 0 auto;
+}

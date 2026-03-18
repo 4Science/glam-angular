@@ -11,20 +11,39 @@
           <i class="fa fa-chart-line mr-2"></i> {{"search.filters.applied.charts.show.hide" | translate}}</button>
       </div>
       <div *ngIf="!collapseChart && selectedFilter && (chartsVisibilityList$ | async)?.length > 0" @shrinkInOut data-test="search-charts">
-        <ul class="nav nav-pills mb-2" *ngVar="(chartsVisibilityList$ | async) as visibilityByIndex">
-          <ng-container *ngFor="let filter of (filters | async)?.payload; trackBy: trackUpdate; let i = index">
-            <li class="nav-item mr-3" *ngIf="visibilityByIndex[i]"
-                (click)="changeChartType(filter)">
-              <a class="nav-link" [ngClass]="{'active' : selectedFilter.name === filter.name}" data-test="search-charts-tab">
-                {{'search.filters.applied.charts.' + filter.name + '.tab' | translate}}
-              </a>
-            </li>
-          </ng-container>
-        </ul>
-        <ds-search-chart [filter]="selectedFilter"
-                         [inPlaceSearch]="inPlaceSearch"
-                         [refreshFilters]="refreshFilters"
-                         [scope]="scope"></ds-search-chart>
+        <div *ngVar="(chartsVisibilityList$ | async) as visibilityByIndex">
+          <div *ngVar="(filters | async)?.payload as filtersPayload">
+            <div class="mb-2"
+                 role="tablist"
+                 [attr.aria-label]="'search.filters.applied.charts.tablist.label' | translate">
+
+              <ng-container *ngFor="let filter of filtersPayload; trackBy: trackUpdate; let i = index">
+                <button *ngIf="visibilityByIndex[i]"
+                        class="btn mr-3"
+                        [id]="'tab-' + filter.name"
+                        role="tab"
+                        [attr.aria-selected]="selectedFilter?.name === filter.name"
+                        [attr.aria-controls]="'tabpanel-' + filter.name"
+                        [attr.tabindex]="selectedFilter?.name === filter.name ? '0' : '-1'"
+                        [ngClass]="{'btn-primary': selectedFilter?.name === filter.name, 'btn-outline-primary': selectedFilter?.name !== filter.name}"
+                        (click)="changeChartType(filter)"
+                        (keydown)="onTabKeydown($event, filter, filtersPayload, visibilityByIndex)"
+                        data-test="search-charts-tab">
+                  {{'search.filters.applied.charts.' + filter.name + '.tab' | translate}}
+                </button>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+
+        <div [id]="'tabpanel-' + selectedFilter.name"
+             role="tabpanel"
+             [attr.aria-labelledby]="'tab-' + selectedFilter.name">
+          <ds-search-chart [filter]="selectedFilter"
+                           [inPlaceSearch]="inPlaceSearch"
+                           [refreshFilters]="refreshFilters"
+                           [scope]="scope"></ds-search-chart>
+        </div>
       </div>
     </div>
   </div>
