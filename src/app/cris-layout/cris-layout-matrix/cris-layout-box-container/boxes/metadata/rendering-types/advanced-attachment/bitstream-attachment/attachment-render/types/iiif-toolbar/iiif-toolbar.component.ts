@@ -85,7 +85,8 @@ export class IIIFToolbarComponent implements OnInit {
 
   ngOnInit(): void {
     this.manifestUrl = environment.rest.baseUrl + '/iiif/' + this.item.id + '/manifest';
-    this.isAuthorized$ = this.authorizationService.isAuthorized(FeatureID.CanDownload, this.getObjectUrl());
+    // Use CanView for Mirador viewer and manifest access (viewing functionality)
+    this.isAuthorized$ = this.authorizationService.isAuthorized(FeatureID.CanView, this.getObjectUrl());
     this.iiifEnabled = this.isIIIFEnabled();
     this.queryParams = this.getQueryParams();
   }

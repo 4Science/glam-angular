@@ -11,6 +11,7 @@ import {
 import { of as observableOf } from 'rxjs';
 
 import { AuthorizationDataService } from '../../../../../../../../../../../core/data/feature-authorization/authorization-data.service';
+import { FeatureID } from '../../../../../../../../../../../core/data/feature-authorization/feature-id';
 import { buildPaginatedList } from '../../../../../../../../../../../core/data/paginated-list.model';
 import { Bitstream } from '../../../../../../../../../../../core/shared/bitstream.model';
 import { Item } from '../../../../../../../../../../../core/shared/item.model';
@@ -29,6 +30,7 @@ describe('IiifToolbarComponent', () => {
   let fixture: ComponentFixture<IIIFToolbarComponent>;
 
   let translateService: TranslateService;
+  let authorizationService: AuthorizationDataService;
 
   const mockBitstream: Bitstream = MockBitstream1;
 
@@ -81,10 +83,14 @@ describe('IiifToolbarComponent', () => {
     component.item = mockItem;
     component.bitstream = mockBitstream;
     component.getObjectUrl = () => 'https://test-url.com';
-    fixture.detectChanges();
 
+    authorizationService = TestBed.inject(AuthorizationDataService);
     translateService = (component as any).translate;
+
+    spyOn(authorizationService, 'isAuthorized').and.returnValue(observableOf(true));
     spyOn(translateService, 'get').and.returnValue(observableOf('translated-message'));
+
+    fixture.detectChanges();
   });
 
   it('should create', () => {
@@ -116,5 +122,23 @@ describe('IiifToolbarComponent', () => {
     };
     component.ngOnInit();
     expect(component.queryParams).toEqual(expectedQueryParams);
+  });
+
+  it('should use CanView authorization feature for IIIF/Mirador functionality', () => {
+    const objectUrl = 'https://test-url.com';
+    component.getObjectUrl = () => objectUrl;
+
+    component.ngOnInit();
+
+    expect(authorizationService.isAuthorized).toHaveBeenCalledWith(FeatureID.CanView, objectUrl);
+  });
+
+  it('should not use CanDownload authorization feature', () => {
+    component.ngOnInit();
+
+    expect(authorizationService.isAuthorized).not.toHaveBeenCalledWith(
+      FeatureID.CanDownload,
+      jasmine.any(String),
+    );
   });
 });
