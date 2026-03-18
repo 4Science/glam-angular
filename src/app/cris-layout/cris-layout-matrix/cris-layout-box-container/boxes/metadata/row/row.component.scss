@@ -11,7 +11,7 @@
   .story-link {
     display: block;
   }
-  @media screen and (max-width: map-get($grid-breakpoints, md)) {
+  @media screen and (max-width: map-get($grid-breakpoints, lg)) {
     .fa-greater-than {
       transform: rotate(90deg);
     }

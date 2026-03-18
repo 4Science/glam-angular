@@ -211,9 +211,12 @@ body {
       justify-content: center;
       align-items: center;
       font-size: var(--ds-annona-active-button-font-size) !important;
+      opacity: var(--ds-storytelling-button-opacity);
 
       &:hover {
         background-color: var(--ds-annona-icon-bg-hover) !important;
+        opacity: 1;
+        border: 1px solid #000 !important;
       }
     }
 
@@ -239,7 +242,7 @@ body {
       }
 
       &.pageinactive {
-        opacity: 0.5;
+        opacity: 0.4;
         pointer-events: none;
       }
     }

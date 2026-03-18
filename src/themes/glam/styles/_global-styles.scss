@@ -158,5 +158,17 @@ ds-expandable-admin-sidebar-section {
 
 // Storytelling
 .story-image {
-  min-height: 600px !important;
+  min-height: var(--ds-storytelling-image-height) !important;
+  @media screen and (max-width: map-get($grid-breakpoints, lg)) {
+    min-height: var(--ds-storytelling-image-height-small);
+  }
+}
+
+.story-description {
+  max-height: var(--ds-storytelling-description-height);
+  @media screen and (max-width: map-get($grid-breakpoints, lg)) {
+    max-height: var(--ds-storytelling-description-height-small);
+    -webkit-line-clamp: 8;
+    margin-bottom: 4rem;
+  }
 }
