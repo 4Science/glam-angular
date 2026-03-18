@@ -46,8 +46,6 @@
   // Storytelling
   --ds-annona-viewer-max-height: 660px;
   --ds-annona-viewer-max-height-mobile: 820px;
-  --ds-storytelling-overlay-color: #DDE1E6;
-  --ds-storytelling-overlay-opacity: 0.8;
   --ds-annona-mobile-thumbnail-max-height: 95px;
   --ds-annona--button-icon-size: 4rem;
   --ds-annona--button-icon-font-size: 26px;
@@ -58,5 +56,12 @@
   --ds-annona-icon-bg: #{$gray-300};
   --ds-annona-icon-bg-hover: #fff;
   --ds-annona-related-link-max-height: 115px;
+  --ds-storytelling-overlay-color: #DDE1E6;
+  --ds-storytelling-overlay-opacity: 0.8;
+  --ds-storytelling-button-opacity: 0.7;
+  --ds-storytelling-description-height: 350px;
+  --ds-storytelling-description-height-small: 200px;
+  --ds-storytelling-image-height: 625px;
+  --ds-storytelling-image-height-small: 475px;
 }
 

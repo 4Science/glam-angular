@@ -104,7 +104,6 @@ export class BackgroundComponent extends BitstreamRenderingModelComponent implem
       this.viewContainerRef.createComponent(StorytellingOverlayComponent);
 
     componentRef.instance.item = this.item;
-    componentRef.instance.borderRadius = false;
     componentRef.changeDetectorRef.detectChanges();
 
     element.style.position = 'relative';
