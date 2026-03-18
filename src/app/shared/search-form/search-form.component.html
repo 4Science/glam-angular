@@ -1,17 +1,23 @@
 <form #form="ngForm" (ngSubmit)="onSubmit(form.value)" action="/search">
-    <div class="form-group input-group flex-nowrap text-nowrap">
-        <div *ngIf="showScopeSelector" class="input-group-prepend">
+    <div class="form-group">
+        <div *ngIf="showScopeSelector" class="mb-1">
+            <label id="scope-selector-label" class="form-label mb-1 small">{{ 'search.form.scope.selector.label' | translate }}</label>
+        </div>
+        <div class="input-group flex-nowrap text-nowrap">
+            <div *ngIf="showScopeSelector" class="input-group-prepend">
                 <button class="scope-button btn btn-outline-secondary text-truncate"
                         [ngbTooltip]="dsoNameService.getName(selectedScope | async)" type="button"
+                        [attr.aria-labelledby]="'scope-selector-label'"
                         (click)="openScopeModal()" role="button" tabindex="0">
                   {{dsoNameService.getName(selectedScope | async) || ('search.form.scope.all' | translate)}}
                 </button>
-        </div>
+            </div>
             <input type="text" [(ngModel)]="query" name="query" class="form-control"
                    [attr.aria-label]="searchPlaceholder" [attr.data-test]="'search-box' | dsBrowserOnly"
                    [placeholder]="searchPlaceholder" id="query">
-        <span class="input-group-append">
-            <button type="submit" class="search-button btn btn-{{brandColor}}" [attr.data-test]="'search-button' | dsBrowserOnly" role="button" tabindex="0"><i class="fas fa-search"></i> {{ ('search.form.search' | translate) }}</button>
-    </span>
+            <span class="input-group-append">
+                <button type="submit" class="search-button btn btn-{{brandColor}}" [attr.data-test]="'search-button' | dsBrowserOnly" role="button" tabindex="0"><i class="fas fa-search"></i> {{ ('search.form.search' | translate) }}</button>
+            </span>
+        </div>
     </div>
 </form>

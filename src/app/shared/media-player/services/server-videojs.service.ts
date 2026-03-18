@@ -5,14 +5,18 @@ export class ServerVideojsService implements VideojsService {
   /**
    * Return an instance of videojs player for video media
    */
-  initAudioPlayer(): any {
+  initAudioPlayer(_element?: HTMLElement, _mediaItem?: any, _language?: string): any {
     return null;
   }
 
   /**
    * Return an instance of videojs player for video media
    */
-  initVideoPlayer(): any {
+  initVideoPlayer(_element?: HTMLElement, _mediaItem?: any, _language?: string): any {
     return null;
+  }
+
+  loadLanguage(_language?: string): Promise<void> {
+    return Promise.resolve();
   }
 }

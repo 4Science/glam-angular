@@ -1,3 +1,11 @@
 ds-error{
     color:red;
 }
+
+.form-control,
+input[type="text"],
+input[type="email"],
+textarea {
+  border-color: $gray-600 !important;
+}
+

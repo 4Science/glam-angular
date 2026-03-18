@@ -1,4 +1,5 @@
 <button *ngIf="(isCollectionAdmin$ | async)" class="dropdown-item"
         [innerHTML]="'context-menu.actions.export-item.btn' | translate"
+        [attr.aria-label]="'context-menu.actions.export-item.btn' | translate"
         (click)="$event.preventDefault();exportCollection();">
 </button>

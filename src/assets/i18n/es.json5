@@ -1985,8 +1985,8 @@
   // "bitstream-request-a-copy.name.error": "The name is required",
   "bitstream-request-a-copy.name.error": "Se requiere un Nombre",
 
-  // "bitstream-request-a-copy.email.label": "Your email address *",
-  "bitstream-request-a-copy.email.label": "Su dirección de correo electrónico *",
+  // "bitstream-request-a-copy.email.label": "Your email address",
+  "bitstream-request-a-copy.email.label": "Su dirección de correo electrónico",
 
   // "bitstream-request-a-copy.email.hint": "This email address is used for sending the file.",
   "bitstream-request-a-copy.email.hint": "Se enviará el fichero a esta dirección de correo electrónico.",
@@ -10293,9 +10293,9 @@
   // TODO Source message changed - Revise the translation
   "repository.title": "Repositorio DSpace",
 
-  // "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  // "repository.title.prefix": "",
   // TODO New key - Add a translation
-  "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  "repository.title.prefix": "",
 
   // "resource-policies.add.button": "Add",
   "resource-policies.add.button": "Agregar",

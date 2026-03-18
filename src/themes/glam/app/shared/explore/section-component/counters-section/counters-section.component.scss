@@ -22,5 +22,44 @@
     min-height: 120px;
     min-width: 160px;
     padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+
+    &:not(.counter-container-disabled) {
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--bs-gray-100);
+        text-decoration: none;
+      }
+
+      &:focus {
+        outline: 2px solid var(--bs-primary);
+        outline-offset: 2px;
+        text-decoration: none;
+      }
+
+      &:focus:not(:focus-visible) {
+        outline: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--bs-primary);
+        outline-offset: 2px;
+        text-decoration: none;
+      }
+    }
+
+    &.counter-container-disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
   }
 }
+

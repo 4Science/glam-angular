@@ -2101,9 +2101,9 @@
   // "bitstream-request-a-copy.name.error": "The name is required",
   "bitstream-request-a-copy.name.error": "নাম প্রয়োজন",
 
-  // "bitstream-request-a-copy.email.label": "Your email address *",
+  // "bitstream-request-a-copy.email.label": "Your email address",
   // TODO Source message changed - Revise the translation
-  "bitstream-request-a-copy.email.label": "আপনার ইমেইল ঠিকানা *",
+  "bitstream-request-a-copy.email.label": "আপনার ইমেইল ঠিকানা",
 
   // "bitstream-request-a-copy.email.hint": "This email address is used for sending the file.",
   "bitstream-request-a-copy.email.hint": "এই ইমেল ঠিকানা ফাইল পাঠানোর জন্য ব্যবহার করা হয়।",
@@ -9919,9 +9919,9 @@
   // TODO New key - Add a translation
   "repository.title": "{{ repositoryName }}",
 
-  // "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  // "repository.title.prefix": "",
   // TODO New key - Add a translation
-  "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  "repository.title.prefix": "",
 
   // "resource-policies.add.button": "Add",
   "resource-policies.add.button": "যোগ করুন",

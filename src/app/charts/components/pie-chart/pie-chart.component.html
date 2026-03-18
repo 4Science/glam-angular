@@ -1,12 +1,37 @@
 <div #chartContainer class="w-100">
-  <ngx-charts-pie-chart
-    [view]="view?.length === 0 ? [chartContainer.offsetWidth] : view"
-    [results]="(chartData | async)"
-    [animations]="animations"
-    [legend]="legend"
-    [legendTitle]="legendTitle"
-    [legendPosition]="legendPosition"
-    [labels]="showLabels"
-    (select)="onSelect($event)">
-  </ngx-charts-pie-chart>
-</div>
+    <!-- Accessible table alternative for screen readers -->
+    <div class="sr-only">
+      <ng-container *ngIf="(chartData | async) as data">
+        <table>
+          <caption>{{ legendTitle || ('chart.accessibility.pie.caption' | translate) }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'chart.accessibility.table.category' | translate }}</th>
+              <th scope="col">{{ 'chart.accessibility.table.value' | translate }}</th>
+              <th scope="col">{{ 'chart.accessibility.table.percentage' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of data">
+              <td>{{ item.name }}</td>
+              <td>{{ item.value }}</td>
+              <td>{{ calculatePercentage(item, data) }}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </ng-container>
+    </div>
+
+    <ngx-charts-pie-chart
+      aria-hidden="true"
+      [view]="view?.length === 0 ? [chartContainer.offsetWidth] : view"
+      [results]="(chartData | async)"
+      [animations]="animations"
+      [legend]="legend"
+      [legendTitle]="legendTitle"
+      [legendPosition]="legendPosition"
+      [labels]="showLabels"
+      (select)="onSelect($event)">
+    </ngx-charts-pie-chart>
+  </div>
+

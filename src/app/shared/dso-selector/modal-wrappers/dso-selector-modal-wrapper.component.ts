@@ -1,7 +1,15 @@
 import {
+  FocusTrap,
+  FocusTrapFactory,
+} from '@angular/cdk/a11y';
+import {
+  AfterViewInit,
   Component,
+  ElementRef,
   EventEmitter,
+  inject,
   Input,
+  OnDestroy,
   OnInit,
   Output,
 } from '@angular/core';
@@ -40,7 +48,7 @@ export enum SelectorActionType {
   template: '',
   standalone: true,
 })
-export abstract class DSOSelectorModalWrapperComponent implements OnInit {
+export abstract class DSOSelectorModalWrapperComponent implements OnInit, AfterViewInit, OnDestroy {
 
   /**
    * The discovery configuration.
@@ -88,7 +96,21 @@ export abstract class DSOSelectorModalWrapperComponent implements OnInit {
    */
   @Output() select: EventEmitter<DSpaceObject> = new EventEmitter<DSpaceObject>();
 
-  constructor(protected activeModal: NgbActiveModal, protected route: ActivatedRoute) {
+  /**
+   * Focus trap instance for managing focus within the modal
+   */
+  private focusTrap: FocusTrap | null = null;
+
+  /**
+   * Injected dependencies for focus trapping
+   */
+  private focusTrapFactory = inject(FocusTrapFactory);
+  private elementRef = inject(ElementRef);
+
+  constructor(
+    protected activeModal: NgbActiveModal,
+    protected route: ActivatedRoute,
+  ) {
   }
 
   /**
@@ -102,6 +124,93 @@ export abstract class DSOSelectorModalWrapperComponent implements OnInit {
     if (hasValue(matchingRoute)) {
       this.dsoRD = matchingRoute.data.dso;
     }
+  }
+
+  /**
+   * Set up focus trap after view initialization
+   */
+  ngAfterViewInit(): void {
+    // Find the modal element by traversing up the DOM tree
+    const modalElement = this.findModalElement();
+    if (modalElement) {
+      this.focusTrap = this.focusTrapFactory.create(modalElement);
+      this.focusTrap.focusInitialElement();
+      // Also make underlying elements inert
+      this.setBackgroundElementsInert(true);
+    }
+  }
+
+  /**
+   * Clean up focus trap when component is destroyed
+   */
+  ngOnDestroy(): void {
+    if (this.focusTrap) {
+      this.focusTrap.destroy();
+      // Restore background elements
+      this.setBackgroundElementsInert(false);
+    }
+  }
+
+  /**
+   * Find the modal element in the DOM tree
+   */
+  private findModalElement(): HTMLElement | null {
+    let element = this.elementRef.nativeElement;
+    while (element && element.parentElement) {
+      if (element.classList.contains('modal-content') ||
+          element.classList.contains('modal') ||
+          element.closest('.modal-content')) {
+        const modalElement = element.closest('.modal-content') || element.closest('.modal') || element;
+        return modalElement as HTMLElement;
+      }
+      element = element.parentElement;
+    }
+    return null;
+  }
+
+  /**
+   * Set background elements as inert to prevent focus navigation
+   */
+  private setBackgroundElementsInert(inert: boolean): void {
+    const body = document.body;
+
+    if (inert) {
+      // Find all focusable elements outside the modal and make them inert
+      const focusableElements = body.querySelectorAll(
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+
+      focusableElements.forEach(el => {
+        const element = el as HTMLElement;
+        if (!this.isElementInModal(element)) {
+          element.setAttribute('data-original-tabindex', element.getAttribute('tabindex') || '');
+          element.setAttribute('tabindex', '-1');
+          element.setAttribute('aria-hidden', 'true');
+        }
+      });
+    } else {
+      // Restore original tabindex and aria-hidden attributes
+      const inertElements = body.querySelectorAll('[data-original-tabindex]');
+      inertElements.forEach(el => {
+        const element = el as HTMLElement;
+        const originalTabindex = element.getAttribute('data-original-tabindex');
+        element.removeAttribute('data-original-tabindex');
+        element.removeAttribute('aria-hidden');
+
+        if (originalTabindex) {
+          element.setAttribute('tabindex', originalTabindex);
+        } else {
+          element.removeAttribute('tabindex');
+        }
+      });
+    }
+  }
+
+  /**
+   * Check if an element is inside the modal
+   */
+  private isElementInModal(element: Element): boolean {
+    return !!element.closest('.modal-content') || !!element.closest('.modal');
   }
 
   findRouteData(predicate: (value: ActivatedRouteSnapshot, index?: number, obj?: ActivatedRouteSnapshot[]) => unknown, ...routes: ActivatedRouteSnapshot[]) {

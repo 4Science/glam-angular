@@ -2039,8 +2039,8 @@
   // "bitstream-request-a-copy.name.error": "The name is required",
   "bitstream-request-a-copy.name.error": "Ime je obavezno",
 
-  // "bitstream-request-a-copy.email.label": "Your email address *",
-  "bitstream-request-a-copy.email.label": "Vaša email adresa *",
+  // "bitstream-request-a-copy.email.label": "Your email address",
+  "bitstream-request-a-copy.email.label": "Vaša email adresa",
 
   // "bitstream-request-a-copy.email.hint": "This email address is used for sending the file.",
   "bitstream-request-a-copy.email.hint": "Ova e-mail adresa se koristi za slanje fajla.",
@@ -9593,9 +9593,9 @@
   // TODO Source message changed - Revise the translation
   "repository.title": "DSpace Repozitorijum",
 
-  // "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  // "repository.title.prefix": "",
   // TODO New key - Add a translation
-  "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  "repository.title.prefix": "",
 
   // "resource-policies.add.button": "Add",
   "resource-policies.add.button": "Dodati",

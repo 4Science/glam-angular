@@ -1,3 +1,7 @@
+<div class="sr-only" role="status" aria-live="polite">
+  {{ searchStatusAnnouncement }}
+</div>
+
 @if ((activeFilters$ | async).length > 0 && (appliedFilters$ | async).length === 0) {
   <div class="row">
     <div class="col-12">

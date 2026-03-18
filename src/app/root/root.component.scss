@@ -14,3 +14,15 @@
     top: 0;
   }
 }
+.sr-only:focus {
+  position: absolute !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 8px 16px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  background: #000 !important;
+  color: #fff !important;
+}

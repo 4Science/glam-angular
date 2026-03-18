@@ -11,6 +11,8 @@ export class BrowserVideojsService implements VideojsService {
 
   plugin = Wavesurfer;
 
+  private loadedLanguages = new Set<string>();
+
   /**
    * The config object for audio player
    * @private
@@ -51,10 +53,38 @@ export class BrowserVideojsService implements VideojsService {
   };
 
   /**
-   * Return an instance of videojs player for video media
+   * Ensure the videojs language pack is loaded for the given language.
    */
-  initAudioPlayer(element: HTMLElement, mediaItem: MediaViewerItem): any {
-    const audioPlayer: any = videojs(element, this.configAudio, () => {
+  async loadLanguage(language?: string): Promise<void> {
+    const normalizedLanguage = this.normalizeLanguage(language);
+    if (!normalizedLanguage || normalizedLanguage === 'en' || this.loadedLanguages.has(normalizedLanguage)) {
+      return;
+    }
+
+    this.ensureVideojsGlobal();
+
+    try {
+      await import(`video.js/dist/lang/${normalizedLanguage}.js`);
+      this.loadedLanguages.add(normalizedLanguage);
+    } catch (error) {
+      const baseLanguage = normalizedLanguage.split('-')[0];
+      if (baseLanguage && baseLanguage !== normalizedLanguage && !this.loadedLanguages.has(baseLanguage)) {
+        try {
+          await import(`video.js/dist/lang/${baseLanguage}.js`);
+          this.loadedLanguages.add(baseLanguage);
+        } catch (fallbackError) {
+          // Leave fallback to videojs default language.
+        }
+      }
+    }
+  }
+
+  /**
+   * Return an instance of videojs player for audio media
+   */
+  initAudioPlayer(element: HTMLElement, mediaItem: MediaViewerItem, language?: string): any {
+    const audioOptions = language ? { ...this.configAudio, language: this.normalizeLanguage(language) } : this.configAudio;
+    const audioPlayer: any = videojs(element, audioOptions, () => {
       audioPlayer.src({
         src: mediaItem?.manifestUrl,
         type: 'application/dash+xml',
@@ -68,8 +98,9 @@ export class BrowserVideojsService implements VideojsService {
   /**
    * Return an instance of videojs player for video media
    */
-  initVideoPlayer(element: HTMLElement, mediaItem: MediaViewerItem): any {
-    const videoPlayer = videojs(element, this.configVideo, () => {
+  initVideoPlayer(element: HTMLElement, mediaItem: MediaViewerItem, language?: string): any {
+    const videoOptions = language ? { ...this.configVideo, language: this.normalizeLanguage(language) } : this.configVideo;
+    const videoPlayer = videojs(element, videoOptions, () => {
       videoPlayer.src({ src: mediaItem?.manifestUrl, type: 'application/dash+xml' });
     });
 
@@ -80,6 +111,17 @@ export class BrowserVideojsService implements VideojsService {
     });
 
     return videoPlayer;
+  }
+
+  private normalizeLanguage(language?: string): string {
+    return language?.toLowerCase().replace('_', '-') || 'en';
+  }
+
+  private ensureVideojsGlobal(): void {
+    const globalObject: any = typeof globalThis !== 'undefined' ? globalThis : window;
+    if (!globalObject.videojs) {
+      globalObject.videojs = videojs;
+    }
   }
 
 }

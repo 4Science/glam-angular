@@ -1,6 +1,7 @@
 import {
   AsyncPipe,
   NgClass,
+  NgFor,
   NgIf,
 } from '@angular/common';
 import {
@@ -27,6 +28,7 @@ import { AbstractChartComponent } from '../abstract-chart/abstract-chart.compone
   standalone: true,
   imports: [
     NgIf,
+    NgFor,
     BarChartModule,
     NgClass,
     AsyncPipe,

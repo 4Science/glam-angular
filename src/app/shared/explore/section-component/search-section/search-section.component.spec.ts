@@ -121,23 +121,24 @@ describe('SearchSectionComponent', () => {
     const formRows = fixture.debugElement.queryAll(By.css('[data-test="form-row"]'));
     expect(formRows.length).toEqual(3);
 
-    for (const formRow of formRows) {
-      const filterSelect = formRow.query(By.css('#filter'));
+    for (let i = 0; i < formRows.length; i++) {
+      const formRow = formRows[i];
+      const filterSelect = formRow.query(By.css(`[id="filter-${i}"]`));
       expect(filterSelect).not.toBeNull();
       const filterOptions = filterSelect.children;
       expect(filterOptions.length).toEqual(3);
       expect(filterOptions.map((el) => el.nativeElement.value)).toEqual(['all','author','subject']);
 
-      const queryInput = formRow.query(By.css('#query'));
+      const queryInput = formRow.query(By.css(`[id="query-${i}"]`));
       expect(queryInput).not.toBeNull();
       expect(queryInput.nativeElement.value).toEqual('');
 
-      const isLastRow = formRows.indexOf(formRow) === 2;
+      const isLastRow = i === 2;
       if ( isLastRow ) {
         expect(formRow.query(By.css('#addButton'))).not.toBeNull();
-        expect(formRow.query(By.css('#operation'))).toBeNull();
+        expect(formRow.query(By.css(`[id="operation-${i}"]`))).toBeNull();
       } else {
-        const operationSelect = formRow.query(By.css('#operation'));
+        const operationSelect = formRow.query(By.css(`[id="operation-${i}"]`));
         expect(operationSelect).not.toBeNull();
         const operationOptions = operationSelect.children;
         expect(operationOptions.length).toEqual(3);
@@ -167,9 +168,9 @@ describe('SearchSectionComponent', () => {
 
     beforeEach(() => {
       const firstFormRow = fixture.debugElement.queryAll(By.css('[data-test="form-row"]'))[0];
-      const filterSelect = firstFormRow.query(By.css('#filter'));
+      const filterSelect = firstFormRow.query(By.css('[id="filter-0"]'));
       filterSelect.nativeElement.value = 'author';
-      const queryInput = firstFormRow.query(By.css('#query'));
+      const queryInput = firstFormRow.query(By.css('[id="query-0"]'));
       queryInput.nativeElement.value = 'Adam';
       fixture.detectChanges();
     });
@@ -184,9 +185,9 @@ describe('SearchSectionComponent', () => {
       const formRows = fixture.debugElement.queryAll(By.css('[data-test="form-row"]'));
       expect(formRows.length).toEqual(3);
       const firstFormRow = fixture.debugElement.queryAll(By.css('[data-test="form-row"]'))[0];
-      const filterSelect = firstFormRow.query(By.css('#filter'));
+      const filterSelect = firstFormRow.query(By.css('[id="filter-0"]'));
       expect(filterSelect.nativeElement.value).toEqual('all');
-      const queryInput = firstFormRow.query(By.css('#query'));
+      const queryInput = firstFormRow.query(By.css('[id="query-0"]'));
       expect(queryInput.nativeElement.value).toEqual('');
     });
   });
@@ -195,18 +196,18 @@ describe('SearchSectionComponent', () => {
 
     beforeEach(() => {
       const firstFormRow = fixture.debugElement.queryAll(By.css('[data-test="form-row"]'))[0];
-      const filterSelect = firstFormRow.query(By.css('#filter')).nativeElement;
+      const filterSelect = firstFormRow.query(By.css('[id="filter-0"]')).nativeElement;
       filterSelect.value = 'author';
       filterSelect.dispatchEvent(new Event('change'));
-      const firstQueryInput = firstFormRow.query(By.css('#query')).nativeElement;
+      const firstQueryInput = firstFormRow.query(By.css('[id="query-0"]')).nativeElement;
       firstQueryInput.value = 'Adam';
       firstQueryInput.dispatchEvent(new Event('input'));
-      const operationInput = firstFormRow.query(By.css('#operation')).nativeElement;
+      const operationInput = firstFormRow.query(By.css('[id="operation-0"]')).nativeElement;
       operationInput.value = 'OR';
       operationInput.dispatchEvent(new Event('change'));
       const secondFormRow = fixture.debugElement.queryAll(By.css('[data-test="form-row"]'))[1];
 
-      const secondQueryInput = secondFormRow.query(By.css('#query')).nativeElement;
+      const secondQueryInput = secondFormRow.query(By.css('[id="query-1"]')).nativeElement;
       secondQueryInput.value = 'test';
       secondQueryInput.dispatchEvent(new Event('input'));
       fixture.detectChanges();

@@ -4,12 +4,7 @@
   <span *ngIf="role"> ({{ role }})</span>
 </div>
 <ng-template class="d-flex" #linkToAuthority let-metadataView="metadataView">
-  <span [dsStickyPopover]="popContent"
-        [openDelay]="100"
-        [animation]="true"
-        [autoClose]="true"
-        container="body"
-        triggers="mouseenter">
+  <span>
     <a rel="noopener noreferrer" data-test="linkToAuthority"
       [routerLink]="[relatedDsoRoute]">
       <span dsEntityIcon
@@ -42,7 +37,7 @@
   <span data-test="textWithoutIcon">{{normalizeValue(metadataView.value)}}</span>
 </ng-template>
 
-<ng-template #popContent>
-  <ds-metadata-link-view-popover [item]="relatedItem"></ds-metadata-link-view-popover>
-</ng-template>
+<!--<ng-template #popContent>-->
+<!--  <ds-metadata-link-view-popover [item]="relatedItem"></ds-metadata-link-view-popover>-->
+<!--</ng-template>-->
 

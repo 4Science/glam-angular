@@ -28,3 +28,17 @@
                               (selectItem)="setNewMediaItem($event)"></ds-media-player-playlist>
   </div>
 </div>
+@if ((currentItem$ | async)?.bitstream.firstMetadataValue('dc.description'); as description) {
+  <div class="description-wrapper w-100">
+    <ngb-accordion #mediaDescriptionAccordion="ngbAccordion" class="w-100"
+                   [attr.aria-label]="('media-viewer.description' | translate)">
+      <ngb-panel title="{{'media-viewer.description' | translate}}" id="description-panel">
+        <ng-template ngbPanelContent>
+          <div role="region">
+            {{ description }}
+          </div>
+        </ng-template>
+      </ngb-panel>
+    </ngb-accordion>
+  </div>
+}

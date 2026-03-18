@@ -3,9 +3,12 @@ import {
   NgIf,
 } from '@angular/common';
 import {
+  AfterViewInit,
   Component,
+  ElementRef,
   Inject,
   OnInit,
+  ViewChild,
 } from '@angular/core';
 import {
   FormsModule,
@@ -21,7 +24,10 @@ import {
 } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import {
+  map,
+  tap,
+} from 'rxjs/operators';
 
 import {
   getForgotPasswordRoute,
@@ -58,7 +64,12 @@ import { BrowserOnlyPipe } from '../../../utils/browser-only.pipe';
   standalone: true,
   imports: [FormsModule, ReactiveFormsModule, NgIf, RouterLink, AsyncPipe, TranslateModule, BrowserOnlyPipe, BtnDisabledDirective],
 })
-export class LogInPasswordComponent implements OnInit {
+export class LogInPasswordComponent implements OnInit, AfterViewInit {
+
+  /**
+   * Reference to the email input field for focus management
+   */
+  @ViewChild('emailInput', { static: false }) emailInput: ElementRef<HTMLInputElement>;
 
   /**
    * The authentication method data.
@@ -101,6 +112,11 @@ export class LogInPasswordComponent implements OnInit {
    */
   public canRegister$: Observable<boolean>;
 
+  /**
+   * Unique ID for error message to ensure proper semantic connection
+   */
+  public errorMessageId = `login-error-${Math.random().toString(36).substr(2, 9)}`;
+
 
   constructor(
     @Inject('authMethodProvider') public injectedAuthMethodModel: AuthMethod,
@@ -133,6 +149,11 @@ export class LogInPasswordComponent implements OnInit {
       this.hasError = (isNotEmpty(error));
       return error;
     }),
+    tap((error) => {
+      if (this.hasError && error && this.emailInput?.nativeElement) {
+        this.emailInput.nativeElement.focus();
+      }
+    }),
     );
 
     // set error
@@ -145,6 +166,15 @@ export class LogInPasswordComponent implements OnInit {
     );
 
     this.canRegister$ = this.authorizationService.isAuthorized(FeatureID.EPersonRegistration);
+  }
+
+  /**
+   * After view initialization, set focus to first input field
+   */
+  public ngAfterViewInit() {
+    if (this.emailInput?.nativeElement) {
+      this.emailInput.nativeElement.focus();
+    }
   }
 
   getRegisterRoute() {

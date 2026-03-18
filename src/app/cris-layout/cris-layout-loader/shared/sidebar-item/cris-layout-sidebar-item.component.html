@@ -1,16 +1,30 @@
 <div class="sidebar-section h-100" [ngClass]="{ 'active' : !!tab && !!activeTab && (tab.isActive || tab.id === activeTab.id), 'expanded': expanded, 'vertical': layout === 'vertical', 'horizontal': layout === 'horizontal' }">
     <div class="icon-wrapper" *ngIf="!tab.children || tab.children.length === 0 ">
         <a class="nav-item shortcut-icon"
+           id="tab-{{tab.id}}"
+           role="tab"
            href="javascript:void(0);"
            [innerHTML]="getTabHeader(tab)"
            [ngClass]="{ 'px-4 justify-content-between' : layout === 'vertical' }"
            [routerLink]="itemBaseUrl + tab.shortname"
            [title]="getTabHeader(tab)"
+           aria-controls="cris-layout-matrix"
+           [attr.aria-selected]="!!tab && !!activeTab && (tab.isActive || tab.id === activeTab.id) ? 'true' : 'false'"
+           [attr.tabindex]="!!tab && !!activeTab && (tab.isActive || tab.id === activeTab.id) ? '0' : '-1'"
+           (keydown)="onTabKeydown($event)"
            (click)="$event.stopPropagation();$event.preventDefault();selectTab(tab)">
         </a>
     </div>
     <div *ngIf="!!tab.children && tab.children.length > 0 " class="sidebar-collapsible h-100">
-        <a class="nav-item shortcut-icon" href="javascript:;" [ngClass]="{ 'px-4 justify-content-between' : layout === 'vertical' }"
+        <a class="nav-item shortcut-icon"
+           id="tab-{{tab.id}}"
+           role="tab"
+           href="javascript:;"
+           [ngClass]="{ 'px-4 justify-content-between' : layout === 'vertical' }"
+           aria-controls="cris-layout-matrix"
+           [attr.aria-selected]="!!tab && !!activeTab && (tab.isActive || tab.id === activeTab.id) ? 'true' : 'false'"
+           [attr.tabindex]="!!tab && !!activeTab && (tab.isActive || tab.id === activeTab.id) ? '0' : '-1'"
+           (keydown)="onTabKeydown($event)"
             (click)="$event.preventDefault();toggleSection($event)">
             <span id="sidebarName-{{tab.id}}" class="section-header-text" [innerHTML]="getTabHeader(tab)">
             </span>
@@ -21,12 +35,19 @@
             <i *ngIf="layout === 'horizontal'" class="fas fa-chevron-right fa-pull-right" [@rotateNavbar]="expanded ? 'expanded' : 'collapsed'"
                 [title]="getTabHeader(tab)"></i>
         </a>
-        <ul class="sidebar-sub-level-items list-unstyled" @slide *ngIf="expanded">
+        <ul class="sidebar-sub-level-items list-unstyled" role="tabpanel" id="tabpanel-{{tab.id}}"
+            [attr.aria-labelledby]="'tab-' + tab.id" @slide *ngIf="expanded">
             <li *ngFor="let subTab of tab.children" [ngClass]="{'active' : !!subTab && !!activeTab && subTab.id === activeTab.id}">
                 <a class="nav-item shortcut-icon"
+                   id="tab-{{subTab.id}}"
+                   role="tab"
                    href="javascript:void(0);"
                    [ngClass]="{ 'px-4 justify-content-between' : layout === 'vertical' }"
                    [routerLink]="itemBaseUrl + subTab.shortname"
+                   aria-controls="cris-layout-matrix"
+                   [attr.aria-selected]="!!subTab && !!activeTab && subTab.id === activeTab.id ? 'true' : 'false'"
+                   [attr.tabindex]="!!subTab && !!activeTab && subTab.id === activeTab.id ? '0' : '-1'"
+                   (keydown)="onTabKeydown($event)"
                    (click)="$event.stopPropagation();$event.preventDefault();selectTab(subTab)">
                   <span id="sidebarName-{{subTab.id}}"
                         class="pl-3 section-header-text"

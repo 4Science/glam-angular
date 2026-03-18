@@ -170,4 +170,25 @@ export class CrisLayoutBoxContainerComponent implements OnInit {
   toggleBoxCollapse(shortname: string) {
     this.isCollapsibleMap.set(shortname, !this.isCollapsibleMap.get(shortname));
   }
+
+  /**
+   * Generate a unique ID for the collapse trigger button following WAI-ARIA pattern
+   */
+  getBoxTriggerId(): string {
+    return `box-trigger-${this.box.shortname}`;
+  }
+
+  /**
+   * Generate a unique ID for the expandable content region
+   */
+  getBoxContentId(): string {
+    return `box-content-${this.box.shortname}`;
+  }
+
+  /**
+   * Generate a unique ID for the box header title
+   */
+  getBoxHeaderId(): string {
+    return `box-header-${this.box.shortname}`;
+  }
 }

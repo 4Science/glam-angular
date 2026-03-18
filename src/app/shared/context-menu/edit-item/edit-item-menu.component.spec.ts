@@ -90,7 +90,7 @@ describe('EditItemMenuComponent', () => {
     });
 
     it('should render a button', () => {
-      const link = fixture.debugElement.query(By.css('button'));
+      const link = fixture.debugElement.query(By.css('a'));
       expect(link).not.toBeNull();
     });
   });
@@ -110,7 +110,7 @@ describe('EditItemMenuComponent', () => {
     });
 
     it('should render a button', () => {
-      const link = fixture.debugElement.query(By.css('button'));
+      const link = fixture.debugElement.query(By.css('a'));
       expect(link).toBeNull();
     });
 

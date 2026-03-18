@@ -487,3 +487,8 @@ ngb-accordion {
     @include ellipsis-y($i);
   }
 }
+
+// Increase border contrast to meet accessibility standards
+.form-control {
+  border-color: $gray-800;
+}

@@ -3,12 +3,17 @@ import { MediaViewerItem } from '../../../core/shared/media-viewer-item.model';
 export interface VideojsService {
 
   /**
-   * Return an instance of videojs player for video media
+   * Ensure the videojs language pack is loaded for the given language.
    */
-  initAudioPlayer(element: HTMLElement, mediaItem: MediaViewerItem): any;
+  loadLanguage(language?: string): Promise<void>;
 
   /**
    * Return an instance of videojs player for video media
    */
-  initVideoPlayer(element: HTMLElement, mediaItem: MediaViewerItem): any;
+  initAudioPlayer(element: HTMLElement, mediaItem: MediaViewerItem, language?: string): any;
+
+  /**
+   * Return an instance of videojs player for video media
+   */
+  initVideoPlayer(element: HTMLElement, mediaItem: MediaViewerItem, language?: string): any;
 }

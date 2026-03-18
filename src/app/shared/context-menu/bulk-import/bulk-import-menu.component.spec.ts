@@ -81,7 +81,7 @@ describe('BulkImportMenuComponent', () => {
     });
 
     it('should render a button', () => {
-      const link = fixture.debugElement.query(By.css('button'));
+      const link = fixture.debugElement.query(By.css('a'));
       expect(link).not.toBeNull();
     });
 
@@ -94,7 +94,7 @@ describe('BulkImportMenuComponent', () => {
     });
 
     it('should not render a link', () => {
-      const link = fixture.debugElement.query(By.css('button'));
+      const link = fixture.debugElement.query(By.css('a'));
       expect(link).toBeNull();
     });
   });

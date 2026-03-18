@@ -15,9 +15,15 @@ import {
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
+import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
+import {
+  TranslateModule,
+  TranslateService,
+} from '@ngx-translate/core';
 import {
   BehaviorSubject,
   Observable,
+  Subscription,
 } from 'rxjs';
 
 import { MediaViewerItem } from '../../core/shared/media-viewer-item.model';
@@ -38,6 +44,8 @@ import { VideojsService } from './services/videojs.service';
     NgIf,
     MediaSelectionBarComponent,
     MediaPlayerPlaylistComponent,
+    NgbAccordionModule,
+    TranslateModule,
   ],
   standalone: true,
 })
@@ -109,11 +117,24 @@ export class MediaPlayerComponent implements OnInit, OnDestroy {
    */
   isLoadingOnChange: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
+  /**
+   * Current UI language for videojs localization.
+   */
+  private currentLanguage: string;
+
+  /**
+   * Subscription to language changes.
+   */
+  private languageChangeSubscription: Subscription;
+
   constructor(@Inject(DOCUMENT) private _document: Document,
-              @Inject(PLATFORM_ID) protected platformId: string) {
+              @Inject(PLATFORM_ID) protected platformId: string,
+              private translate: TranslateService) {
   }
 
   ngOnInit() {
+    this.currentLanguage = this.resolveLanguage();
+    this.listenForLanguageChanges();
     this.videoPlayer = false;
     this.audioPlayer = false;
     console.log('startUUID - Pl' , this.startUUID);
@@ -183,25 +204,33 @@ export class MediaPlayerComponent implements OnInit, OnDestroy {
       this.isVideoPlayerInitialized$.next(true);
       // stop audio player when switching from audio to video
       this.disposeAudioPlayer();
-      setTimeout(() => {
-        this.videoPlayer = this.videojsService.initVideoPlayer(
-          this._document.getElementById('video_player'),
-          this.currentItem$?.value,
-        );
-        this.resizeMediaPlaylist();
-      }, 100);
+      this.ensureVideojsLanguage().finally(() => {
+        setTimeout(() => {
+          this.videoPlayer = this.videojsService.initVideoPlayer(
+            this._document.getElementById('video_player'),
+            this.currentItem$?.value,
+            this.currentLanguage,
+          );
+          this.updatePlayerLanguage(this.currentLanguage);
+          this.resizeMediaPlaylist();
+        }, 100);
+      });
 
     } else {
       this.isAudioPlayerInitialized$.next(true);
       // stop audio player when switching from video to audio
       this.disposeVideoPlayer();
-      setTimeout(() => {
-        this.audioPlayer = this.videojsService.initAudioPlayer(
-          this._document.getElementById('audio_player'),
-          this.currentItem$?.value,
-        );
-        this.resizeMediaPlaylist();
-      }, 100);
+      this.ensureVideojsLanguage().finally(() => {
+        setTimeout(() => {
+          this.audioPlayer = this.videojsService.initAudioPlayer(
+            this._document.getElementById('audio_player'),
+            this.currentItem$?.value,
+            this.currentLanguage,
+          );
+          this.updatePlayerLanguage(this.currentLanguage);
+          this.resizeMediaPlaylist();
+        }, 100);
+      });
 
     }
   }
@@ -255,6 +284,7 @@ export class MediaPlayerComponent implements OnInit, OnDestroy {
    * Dispose player on destroy
    */
   ngOnDestroy() {
+    this.languageChangeSubscription?.unsubscribe();
     this.currentItem$.next(null);
     this.disposeAudioPlayer();
     this.disposeVideoPlayer();
@@ -288,6 +318,42 @@ export class MediaPlayerComponent implements OnInit, OnDestroy {
   private resizeMediaPlaylist(): void {
     if (hasValue(this.playlistContainerRef?.nativeElement)) {
       this.playlistContainerRef.nativeElement.style.height = `${this.videoContainerRef.nativeElement.getBoundingClientRect().height}px`;
+    }
+  }
+
+  /**
+   * Keep the player language in sync with the current UI language.
+   */
+  private listenForLanguageChanges(): void {
+    this.languageChangeSubscription = this.translate.onLangChange.subscribe((event) => {
+      this.currentLanguage = event?.lang || this.resolveLanguage();
+      this.ensureVideojsLanguage().finally(() => this.updatePlayerLanguage(this.currentLanguage));
+    });
+  }
+
+  private ensureVideojsLanguage(): Promise<void> {
+    if (!this.videojsService?.loadLanguage) {
+      return Promise.resolve();
+    }
+    return this.videojsService.loadLanguage(this.currentLanguage);
+  }
+
+  /**
+   * Resolve a usable language value for videojs.
+   */
+  private resolveLanguage(): string {
+    return this.translate.currentLang || this.translate.defaultLang || 'en';
+  }
+
+  /**
+   * Apply language to any initialized players.
+   */
+  private updatePlayerLanguage(language: string): void {
+    if (this.videoPlayer?.language) {
+      this.videoPlayer.language(language);
+    }
+    if (this.audioPlayer?.language) {
+      this.audioPlayer.language(language);
     }
   }
 }

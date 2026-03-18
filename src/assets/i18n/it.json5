@@ -83,6 +83,9 @@
   // "access-status.unknown.listelement.badge": "Unknown",
   "access-status.unknown.listelement.badge": "Sconosciuto",
 
+  // "breadcrumbs.aria-label": "Navigation path",
+  "breadcrumbs.aria-label": "Percorso di navigazione",
+
   // "admin.curation-tasks.breadcrumbs": "System curation tasks",
   "admin.curation-tasks.breadcrumbs": "Curation task del sistema",
 
@@ -1951,8 +1954,8 @@
   // "bitstream.edit.form.coverImageYPosition.bottom": "Bottom",
   "bitstream.edit.form.coverImageYPosition.bottom": "In fondo",
 
-  // "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\".",
-  "bitstream.edit.form.description.hint": "Facoltativamente, fornire una breve descrizione del file, ad esempio \"<i>Articolo principale</i>\" o \"<i>Dati dell'esperimento </i>\".",
+  // "bitstream.edit.form.description.hint": "Optionally, provide a brief description of the file, for example \"<i>Main article</i>\" or \"<i>Experiment data readings</i>\". If this is a media file, this description will be shown below the media player.",
+  "bitstream.edit.form.description.hint": "Facoltativamente, fornire una breve descrizione del file, ad esempio \"<i>Articolo principale</i>\" o \"<i>Dati dell'esperimento </i>\". Se questo è un file multimediale, la descrizione sarà mostrata sotto il media player.",
 
   // "bitstream.edit.form.description.label": "Description",
   "bitstream.edit.form.description.label": "Descrizione",
@@ -2065,9 +2068,9 @@
   // "bitstream-request-a-copy.name.error": "The name is required",
   "bitstream-request-a-copy.name.error": "Il nome è obbligatorio",
 
-  // "bitstream-request-a-copy.email.label": "Your email address *",
+  // "bitstream-request-a-copy.email.label": "Your email address",
   // TODO Source message changed - Revise the translation
-  "bitstream-request-a-copy.email.label": "Il tuo indirizzo e-mail *",
+  "bitstream-request-a-copy.email.label": "Il tuo indirizzo e-mail",
 
   // "bitstream-request-a-copy.email.hint": "This email address is used for sending the file.",
   "bitstream-request-a-copy.email.hint": "Questo indirizzo e-mail viene utilizzato per l'invio del file.",
@@ -2669,6 +2672,9 @@
   // TODO New key - Add a translation
   "pagination.page-number-bar": "Control bar for page navigation, relative to element with ID: ",
 
+  // "pagination.navigation.aria-label": "Page navigation",
+  "pagination.navigation.aria-label": "Navigazione pagine numerate",
+
   // "browse.startsWith": ", starting with {{ startsWith }}",
   "browse.startsWith": ", a partire da {{ startsWith }}",
 
@@ -2810,6 +2816,21 @@
 
   // "chart.load-more": "Load more results",
   "chart.load-more": "Carica più risultati",
+
+  // "chart.accessibility.pie.caption": "Pie chart data",
+  "chart.accessibility.pie.caption": "Dati del grafico a torta",
+  // "chart.accessibility.bar.caption": "Bar chart data",
+  "chart.accessibility.bar.caption": "Dati del grafico a barre",
+  // "chart.accessibility.line.caption": "Line chart data",
+  "chart.accessibility.line.caption": "Dati del grafico a linee",
+  // "chart.accessibility.table.category": "Category",
+  "chart.accessibility.table.category": "Categoria",
+  // "chart.accessibility.table.value": "Value",
+  "chart.accessibility.table.value": "Valore",
+  // "chart.accessibility.table.percentage": "Percentage",
+  "chart.accessibility.table.percentage": "Percentuale",
+  // "chart.accessibility.table.series": "Series",
+  "chart.accessibility.table.series": "Serie",
 
   // "claimed-approved-search-result-list-element.title": "Approved",
   "claimed-approved-search-result-list-element.title": "Approvato",
@@ -4148,6 +4169,9 @@
   // TODO New key - Add a translation
   "cris-layout.advanced-attachment.view-pdf": "Open PDF",
 
+  // "cris-layout.advanced-attachment.show-checksum-info": "Show checksum information",
+  "cris-layout.advanced-attachment.show-checksum-info": "Mostra informazioni checksum",
+
   // "cris-layout.attachment.viewMore": "View more",
   // TODO Source message changed - Revise the translation
   "cris-layout.attachment.viewMore": "Vedi altro",
@@ -5103,6 +5127,27 @@
   // "explore.search-section.reset-button": "Reset",
   "explore.search-section.reset-button": "Annulla",
 
+  // "explore.search-section.filter.label": "Filter",
+  "explore.search-section.filter.label": "Filtro",
+
+  // "explore.search-section.query.label": "Search terms",
+  "explore.search-section.query.label": "Termini di ricerca",
+
+  // "explore.search-section.operation.label": "Operation",
+  "explore.search-section.operation.label": "Operazione",
+
+  // "explore.search-section.add-filter.label": "Add filter",
+  "explore.search-section.add-filter.label": "Aggiungi filtro",
+
+  // "explore.search-section.add-search-row.aria-label": "Add search row",
+  "explore.search-section.add-search-row.aria-label": "Aggiungi riga di ricerca",
+
+  // "explore.search-section.advanced-search.label": "Advanced search fields",
+  "explore.search-section.advanced-search.label": "Campi di ricerca avanzata",
+
+  // "explore.search-section.search-condition.label": "Search condition",
+  "explore.search-section.search-condition.label": "Condizione di ricerca",
+
   // "explore.infrastructure.breadcrumbs": "Infrastructure",
   "explore.infrastructure.breadcrumbs": "Infrastrutture",
 
@@ -5126,6 +5171,12 @@
 
   // "explore.researcherprofiles.breadcrumbs": "People",
   "explore.researcherprofiles.breadcrumbs": "Ricercatori",
+
+  // "carousel.stop.movements": "Stop carousel movements",
+  "carousel.stop.movements": "Ferma i movimenti del carosello",
+
+  // "carousel.resume.movements": "Resume carousel movements",
+  "carousel.resume.movements": "Riprendi movimenti del carosello",
 
   // "browse.metadata.rsoTitle.breadcrumbs": "Browse by Title",
   // TODO New key - Add a translation
@@ -8790,6 +8841,9 @@
   // "nav.main.description": "Main navigation bar",
   "nav.main.description": "Barra di navigazione principale",
 
+  // "nav.details.description": "Show details",
+  "nav.details.description": "Visualizza dettagli",
+
   // "nav.mydspace": "MyDSpace",
   "nav.mydspace": "MyDSpace",
 
@@ -8826,8 +8880,7 @@
   "nav.user.description": "Barra del profilo utente",
 
   // "listelement.badge.dso-type": "Item type:",
-  // TODO New key - Add a translation
-  "listelement.badge.dso-type": "Item type:",
+  "listelement.badge.dso-type": "Tipo di elemento:",
 
   // "none.listelement.badge": "Item",
   "none.listelement.badge": "Item",
@@ -9869,12 +9922,21 @@
   // "media-viewer.previous": "Previous",
   "media-viewer.previous": "Precedente",
 
+  // "media-viewer.next-slide": "Next slide",
+  "media-viewer.next-slide": "Slide successiva",
+
+  // "media-viewer.previous-slide": "Previous slide",
+  "media-viewer.previous-slide": "Slide precedente",
+
   // "media-viewer.playlist": "Playlist",
   "media-viewer.playlist": "Playlist",
 
   // "media-viewer.play": "Play",
   // TODO New key - Add a translation
   "media-viewer.play": "Play",
+
+  // "media-viewer.description": "Media description",
+  "media-viewer.description": "Descrizione del media",
 
   // "suggestion.loading": "Loading ...",
   // TODO New key - Add a translation
@@ -10228,8 +10290,11 @@
   // "repository.title": "{{ repositoryName }}",
   "repository.title": "{{ repositoryName }}",
 
-  // "repository.title.prefix": "{{ repositoryName }} Angular :: ",
-  "repository.title.prefix": "{{ repositoryName }} Angular :: ",
+  // "repository.title.prefix": "",
+  "repository.title.prefix": "",
+
+  // "repository.title.suffix": " :: {{ repositoryName }}",
+  "repository.title.suffix": " :: {{ repositoryName }}",
 
   // "resource-policies.add.button": "Add",
   "resource-policies.add.button": "Aggiungi",
@@ -10690,6 +10755,8 @@
 
   // "search.filters.applied.charts.show.hide": "Show/Hide",
   "search.filters.applied.charts.show.hide": "Mostra/Nascondi",
+
+  "search.filters.applied.charts.tablist.label": "Opzioni di visualizzazione grafici",
 
 
 
@@ -11332,6 +11399,9 @@
   // TODO Source message changed - Revise the translation
   "search.form.scope.all": "Tutto DSpace-GLAM",
 
+  // "search.form.scope.selector.label": "Search Scope",
+  "search.form.scope.selector.label": "Ambito di ricerca",
+
   // "search.results.head": "Search Results",
   "search.results.head": "Risultati della ricerca",
 
@@ -11445,9 +11515,18 @@
   // "search.view-switch.show-timeline": "Show timeline",
   "search.view-switch.show-timeline": "Mostra linea temporale",
 
+  // "timeline.label": "Timeline View",
+  "timeline.label": "Visualizzazione cronologica",
+
+  // "geospatial.map.label": "Geospatial Map Filters",
+  "geospatial.map.label": "Filtri su mappa",
+
   // "social.component.title": "Social Share",
   // TODO New key - Add a translation
   "social.component.title": "Social Share",
+
+  // "search.view-switch.group-label": "Select view mode",
+  "search.view-switch.group-label": "Seleziona modalità di visualizzazione",
 
   // "selectable-list-item-control.deselect": "Deselect item",
   // TODO New key - Add a translation
@@ -14119,6 +14198,9 @@
 
   // "vocabulary-treeview.load-more": "Load more",
   "vocabulary-treeview.load-more": "Carica di più",
+
+  // "vocabulary-treeview.go-to-item": "Go to {{ itemName }}",
+  "vocabulary-treeview.go-to-item": "Vai a {{ itemName }}",
 
   // "vocabulary-treeview.search.form.reset": "Reset",
   "vocabulary-treeview.search.form.reset": "Cancella",
@@ -16921,6 +17003,12 @@
   // "search-facet-option.update.announcement": "The page will be reloaded. Filter {{ filter }} is selected.",
   // TODO New key - Add a translation
   "search-facet-option.update.announcement": "The page will be reloaded. Filter {{ filter }} is selected.",
+
+  // "search-facet-option.aria.remove": "Remove filter {{ filter }}",
+  "search-facet-option.aria.remove": "Rimuovi filtro {{ filter }}",
+
+  // "search-facet-option.aria.add": "Add filter {{ filter }}",
+  "search-facet-option.aria.add": "Aggiungi filtro {{ filter }}",
 
   // "live-region.ordering.instructions": "Press spacebar to reorder {{ itemName }}.",
   // TODO New key - Add a translation

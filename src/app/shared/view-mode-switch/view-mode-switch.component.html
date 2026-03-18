@@ -1,6 +1,10 @@
-<div class="btn-group" data-toggle="buttons">
+<div class="btn-group"
+     role="radiogroup"
+     [attr.aria-label]="'search.view-switch.group-label' | translate"
+     data-toggle="buttons">
     <button *ngIf="isToShow(viewModeEnum.ListElement)"
-            [attr.aria-current]="currentMode === viewModeEnum.ListElement"
+            role="radio"
+            [attr.aria-checked]="currentMode === viewModeEnum.ListElement"
             [attr.aria-label]="'search.view-switch.show-list' | translate"
        routerLink="."
        [queryParams]="{view: 'list'}"
@@ -14,7 +18,8 @@
        <i class="fas fa-list"></i>
     </button>
     <button *ngIf="isToShow(viewModeEnum.GridElement)"
-            [attr.aria-current]="currentMode === viewModeEnum.GridElement"
+            role="radio"
+            [attr.aria-checked]="currentMode === viewModeEnum.GridElement"
             [attr.aria-label]="'search.view-switch.show-grid' | translate"
        routerLink="."
        [queryParams]="{view: 'grid'}"
@@ -28,8 +33,9 @@
        <i class="fas fa-th-large"></i>
     </button>
     <button *ngIf="isToShow(viewModeEnum.DetailedListElement)"
-          [attr.aria-current]="currentMode === viewModeEnum.DetailedListElement"
-          [attr.aria-label]="'search.view-switch.show-detail' | translate"
+            role="radio"
+            [attr.aria-checked]="currentMode === viewModeEnum.DetailedListElement"
+            [attr.aria-label]="'search.view-switch.show-detail' | translate"
        routerLink="."
        [queryParams]="{view: 'detailed'}"
        queryParamsHandling="merge"

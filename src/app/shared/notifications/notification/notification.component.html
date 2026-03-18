@@ -1,5 +1,4 @@
-<div class="notification alert {{notification.type}} alert-dismissible m-3 shadow" role="alert"
-     [@enterLeave]="animate">
+<div class="notification alert {{notification.type}} alert-dismissible m-3 shadow">
 
   <div class="notification-progress-loader position-absolute w-100" *ngIf="showProgressBar">
     <span [ngStyle]="{'width': progressWidth + '%'}" class="h-100 float-left"></span>
@@ -29,7 +28,8 @@
             <ng-container *ngTemplateOutlet="title"></ng-container>
           </div>
           <ng-template #regularTitle>
-            <div class="notification-title pl-1">{{(title | async)}}</div>
+            <div class="notification-title pl-1"
+                 [attr.role]="notification.type === notificationTypes.Error ? 'alert' : 'status'">{{(title | async)}}</div>
           </ng-template>
         </strong>
       </div>
@@ -39,7 +39,8 @@
           <ng-container *ngTemplateOutlet="content"></ng-container>
         </div>
         <ng-template #regularContent>
-          <div class="notification-content pl-1">{{(content | async)}}</div>
+          <div class="notification-content pl-1"
+               [attr.role]="notification.type === notificationTypes.Error ? 'alert' : 'status'">{{(content | async)}}</div>
         </ng-template>
       </div>
 
@@ -48,7 +49,8 @@
           <ng-container *ngTemplateOutlet="content"></ng-container>
         </div>
         <ng-template #regularHtml>
-          <div class="notification-html pl-1" [innerHTML]="content"></div>
+          <div class="notification-html pl-1" [innerHTML]="content"
+               [attr.role]="notification.type === notificationTypes.Error ? 'alert' : 'status'"></div>
         </ng-template>
       </div>
     </div>

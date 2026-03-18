@@ -10,6 +10,7 @@ import {
 } from '@angular/common';
 import {
   Component,
+  ElementRef,
   Inject,
   inject,
   Input,
@@ -144,6 +145,7 @@ export class CarouselComponent implements OnInit {
    * reference to the carousel
    */
   @ViewChild('carousel', { static: false }) carousel: NgbCarousel;
+  @ViewChild('carousel', { read: ElementRef, static: false }) carouselElement: ElementRef<HTMLElement>;
 
   isLoading$ = new BehaviorSubject(true);
 
@@ -180,6 +182,8 @@ export class CarouselComponent implements OnInit {
   carouselInterval = 6000;
 
   carouselHeight: string;
+
+  private pendingArrowFocus: 'prev' | 'next' | null = null;
 
   constructor(
     protected bitstreamDataService: BitstreamDataService,
@@ -254,10 +258,20 @@ export class CarouselComponent implements OnInit {
     this.paused = !this.paused;
   }
 
+  onArrowClick(direction: 'prev' | 'next') {
+    this.pendingArrowFocus = direction;
+  }
+
   /**
    * function to call on slide
    */
   onSlide(slideEvent: NgbSlideEvent) {
+    if (slideEvent.source === NgbSlideEventSource.ARROW_LEFT) {
+      this.pendingArrowFocus = 'prev';
+    } else if (slideEvent.source === NgbSlideEventSource.ARROW_RIGHT) {
+      this.pendingArrowFocus = 'next';
+    }
+
     if (this.unpauseOnArrow && slideEvent.paused &&
       (slideEvent.source === NgbSlideEventSource.ARROW_LEFT || slideEvent.source === NgbSlideEventSource.ARROW_RIGHT)) {
       this.togglePaused();
@@ -277,6 +291,33 @@ export class CarouselComponent implements OnInit {
       this.currentSliderPage = currentPage;
       this.loadNextPageBitstreams();
     }
+  }
+
+  onSlid(slideEvent: NgbSlideEvent) {
+    if (!this.isBrowser || !this.pendingArrowFocus) {
+      return;
+    }
+
+    const direction = this.pendingArrowFocus;
+    this.pendingArrowFocus = null;
+    this.focusArrowAfterSlide(direction);
+  }
+
+  private focusArrowAfterSlide(direction: 'prev' | 'next') {
+    const carouselElement = this.carouselElement?.nativeElement;
+    if (!carouselElement || !this._window?.nativeWindow) {
+      return;
+    }
+
+    this._window.nativeWindow.setTimeout(() => {
+      this._window.nativeWindow.requestAnimationFrame(() => {
+        const selector = `.carousel-item.active [data-carousel-arrow="${direction}"]`;
+        const arrow = carouselElement.querySelector<HTMLElement>(selector);
+        if (arrow) {
+          arrow.focus({ preventScroll: true });
+        }
+      });
+    }, 0);
   }
 
   /**
@@ -374,3 +415,4 @@ export class CarouselComponent implements OnInit {
 
 
 }
+
