@@ -11343,9 +11343,11 @@
   "layout.field.label.MusicalLibrettos.[dc.relation.project]": "Project",
   "layout.field.label.MusicalLibrettos.BITSTREAM": "File / Documentation",
 
-  "layout.field.label.WebAnnotation.[dc.description.abstract]": "Abstract",
+  "layout.field.label.WebAnnotation.[dc.description.abstract]": "Annotation text",
   "layout.field.label.WebAnnotation.[glam.annotation.type]": "Annotation Type",
   "layout.field.label.WebAnnotation.[glam.subject.annotation]": "Subject",
+  "layout.field.label.WebAnnotation.[glam.item]": "Annotated Document",
+  "layout.field.label.WebAnnotation.[dc.relation.relatedDocument]": "Cites",
 
   "layout.field.label.Manuscript.[dc.contributor.author]": "Author",
   "layout.field.label.Manuscript.[dc.date.issued]": "Date",

@@ -18982,12 +18982,17 @@
   // "layout.field.label.MusicalLibrettos.BITSTREAM": "File / Documentation",
   "layout.field.label.MusicalLibrettos.BITSTREAM": "File / Documentazione",
 
-  // "layout.field.label.WebAnnotation.[dc.description.abstract]": "Abstract",
-  "layout.field.label.WebAnnotation.[dc.description.abstract]": "Abstract",
+  // "layout.field.label.WebAnnotation.[dc.description.abstract]": "Annotation text",
+  "layout.field.label.WebAnnotation.[dc.description.abstract]": "Testo dell’annotazione",
   // "layout.field.label.WebAnnotation.[glam.annotation.type]": "Annotation Type",
   "layout.field.label.WebAnnotation.[glam.annotation.type]": "Tipo annotazione",
   // "layout.field.label.WebAnnotation.[glam.subject.annotation]": "Subject",
   "layout.field.label.WebAnnotation.[glam.subject.annotation]": "Soggetto",
+  //"layout.field.label.WebAnnotation.[glam.item]": "Annotated Document",
+  "layout.field.label.WebAnnotation.[glam.item]": "Documento annotato",
+  //"layout.field.label.WebAnnotation.[dc.relation.relatedDocument]": "Cites",
+  "layout.field.label.WebAnnotation.[dc.relation.relatedDocument]": "Cita",
+
 
   // "layout.field.label.Manuscript.[dc.contributor.author]": "Author",
   "layout.field.label.Manuscript.[dc.contributor.author]": "Autore",
