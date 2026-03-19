@@ -10724,8 +10724,8 @@
   "layout.box.header.WebAnnotation.relationpath": "Path",
   "layout.box.header.WebAnnotation.relationaggregation": "Aggregation",
   "layout.box.header.WebAnnotation.relationfamily": "Family",
-  "layout.box.header.WebAnnotation.relationitem": "Item",
-  "layout.box.header.WebAnnotation.relationdocument": "Document",
+  "layout.box.header.WebAnnotation.relationitem": "Annotated Document",
+  "layout.box.header.WebAnnotation.relationdocument": "Cites",
   "layout.box.header.WebAnnotation.relationannotation": "Annotation",
 
   "layout.box.header.Aggregation.aggregationdescription": "Description",

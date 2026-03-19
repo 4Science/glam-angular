@@ -17681,9 +17681,9 @@
   // "layout.box.header.WebAnnotation.relationfamily": "Family",
   "layout.box.header.WebAnnotation.relationfamily": "Famiglia",
   // "layout.box.header.WebAnnotation.relationitem": "Item",
-  "layout.box.header.WebAnnotation.relationitem": "Item",
+  "layout.box.header.WebAnnotation.relationitem": "Documento annotato",
   // "layout.box.header.WebAnnotation.relationdocument": "Document",
-  "layout.box.header.WebAnnotation.relationdocument": "Documento collegato",
+  "layout.box.header.WebAnnotation.relationdocument": "Cita",
   // "layout.box.header.WebAnnotation.relationannotation": "Annotation",
   "layout.box.header.WebAnnotation.relationannotation": "Annotazione collegata",
 
