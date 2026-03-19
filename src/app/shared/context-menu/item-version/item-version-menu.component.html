@@ -1,4 +1,6 @@
-<button *ngIf="(canShow$ | async)" class="dropdown-item" (click)="createNewVersion()">
+<button *ngIf="(canShow$ | async)" class="dropdown-item"
+        (click)="createNewVersion()"
+        [attr.aria-label]="'item.page.version.create' | translate">
   <span [innerHtml]="'item.page.version.create' | translate">
   </span>
 </button>

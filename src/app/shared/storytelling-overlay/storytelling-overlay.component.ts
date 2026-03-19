@@ -27,11 +27,6 @@ export class StorytellingOverlayComponent {
   @Input() item?: Item;
 
   /**
-   * Whether to apply border radius to the overlay rect elements. Default is true.
-   */
-  @Input() borderRadius = true;
-
-  /**
    * Navigate to the story viewer for the given item
    */
   navigateToStory(): void {

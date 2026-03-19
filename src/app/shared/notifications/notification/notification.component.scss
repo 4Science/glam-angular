@@ -6,7 +6,13 @@
 
 .close {
   outline: none !important;
-  opacity: 0.8;
+  color: #333333 !important;
+  opacity: 1 !important;
+}
+
+.close:hover {
+  color: #000000 !important;
+  opacity: 1 !important;
 }
 
 .notification-icon {

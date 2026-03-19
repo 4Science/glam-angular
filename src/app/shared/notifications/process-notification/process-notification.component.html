@@ -1,5 +1,4 @@
-<div class="notification alert {{(notificationType$ | async)}} alert-dismissible m-3 shadow" role="alert"
-     [@enterLeave]="animate">
+<div class="notification alert {{(notificationType$ | async)}} alert-dismissible m-3 shadow" role="alert">
 
     <button *ngIf="notification.options.clickToClose"
             (click)="remove()"

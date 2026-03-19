@@ -37,7 +37,7 @@ describe('StorytellingOverlayComponent', () => {
     const compiled = fixture.nativeElement;
     const svg = compiled.querySelector('svg');
     expect(svg).toBeTruthy();
-    expect(svg.getAttribute('viewbox')).toBe('0 0 100 100');
+    expect(svg.getAttribute('viewBox')).toBe('0 0 100 100');
     expect(svg.getAttribute('width')).toBe('100%');
     expect(svg.getAttribute('height')).toBe('100%');
   });

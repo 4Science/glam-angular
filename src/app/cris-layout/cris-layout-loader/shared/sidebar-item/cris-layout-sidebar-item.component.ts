@@ -128,4 +128,35 @@ export class CrisLayoutSidebarItemComponent implements OnInit {
     this.tabSelectedChange.emit(tab);
   }
 
+  onTabKeydown(event: KeyboardEvent): void {
+    const key = event.key;
+    if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'ArrowUp' && key !== 'ArrowDown') {
+      return;
+    }
+
+    const target = event.target as HTMLElement | null;
+    if (!target) {
+      return;
+    }
+
+    const tablist = target.closest('[role="tablist"]') as HTMLElement | null;
+    if (!tablist) {
+      return;
+    }
+
+    const tabs = Array.from(tablist.querySelectorAll<HTMLElement>('[role="tab"]'))
+      .filter((tabEl) => !tabEl.hasAttribute('disabled'));
+    const currentIndex = tabs.indexOf(target);
+    if (currentIndex < 0 || tabs.length === 0) {
+      return;
+    }
+
+    const isNext = key === 'ArrowRight' || key === 'ArrowDown';
+    const nextIndex = isNext
+      ? (currentIndex + 1) % tabs.length
+      : (currentIndex - 1 + tabs.length) % tabs.length;
+
+    event.preventDefault();
+    tabs[nextIndex].focus();
+  }
 }

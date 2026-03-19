@@ -88,7 +88,6 @@ import {
 import { isNotEmpty } from '../../empty.util';
 import { ThemedFileDownloadLinkComponent } from '../../file-download-link/themed-file-download-link.component';
 import { FileSizePipe } from '../../utils/file-size-pipe';
-import { NotificationAnimationsStatus } from '../models/notification-animations-type';
 import { IProcessNotification } from '../models/process-notification.model';
 import { NotificationsService } from '../notifications.service';
 
@@ -145,11 +144,6 @@ export class ProcessNotificationComponent implements OnInit, OnDestroy {
   public titleIsTemplate = false;
 
   /**
-   * Animation of the notification.
-   */
-  public animate: string;
-
-  /**
    * Subscription for timer.
    */
   private sub: Subscription;
@@ -186,7 +180,6 @@ export class ProcessNotificationComponent implements OnInit, OnDestroy {
    * On init, start check process, and insert notifications information.
    */
   ngOnInit(): void {
-    this.animate = this.notification.options.animate + NotificationAnimationsStatus.In;
     this.pollUntilProcessFinished();
     this.html = this.notification.html;
     this.contentType(this.notification.title, 'title');
@@ -260,15 +253,7 @@ export class ProcessNotificationComponent implements OnInit, OnDestroy {
    * Remove notification from view using notification service.
    */
   public remove() {
-
-    if (this.animate) {
-      this.setAnimationOut();
-      setTimeout(() => {
-        this.notificationService.remove(this.notification);
-      }, 1000);
-    } else {
-      this.notificationService.remove(this.notification);
-    }
+    this.notificationService.remove(this.notification);
 
     if (this.sub) {
       this.sub.unsubscribe();
@@ -303,13 +288,5 @@ export class ProcessNotificationComponent implements OnInit, OnDestroy {
     }
 
     this[key + 'IsTemplate'] = item instanceof TemplateRef;
-  }
-
-  /**
-   * Animation of notification on close.
-   */
-  private setAnimationOut() {
-    this.animate = this.notification.options.animate + NotificationAnimationsStatus.Out;
-    this.cdr.detectChanges();
   }
 }

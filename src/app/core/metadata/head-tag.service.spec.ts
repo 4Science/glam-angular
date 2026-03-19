@@ -237,6 +237,8 @@ describe('HeadTagService', () => {
         return of('Translated Route Title');
       } else if (key.includes('repository.title.prefix')) {
         return of('DSpace :: ');
+      } else if (key.includes('repository.title.suffix')) {
+        return of(' :: DSpace');
       } else {
         return of(key);
       }
@@ -252,7 +254,7 @@ describe('HeadTagService', () => {
     tick();
     expect(title.setTitle).toHaveBeenCalledTimes(3);
     expect((title.setTitle as jasmine.Spy).calls.argsFor(0)).toEqual(['Test PowerPoint Document']);
-    expect((title.setTitle as jasmine.Spy).calls.argsFor(1)).toEqual(['DSpace :: Translated Route Title']);
+    expect((title.setTitle as jasmine.Spy).calls.argsFor(1)).toEqual(['DSpace :: Translated Route Title :: DSpace']);
     expect((title.setTitle as jasmine.Spy).calls.argsFor(2)).toEqual(['Test PowerPoint Document']);
   }));
 
@@ -263,6 +265,8 @@ describe('HeadTagService', () => {
         return of('Dummy Title');
       } else if (key.includes('repository.title.prefix')) {
         return of('DSpace :: ');
+      } else if (key.includes('repository.title.suffix')) {
+        return of(' :: DSpace');
       } else {
         return of(key);
       }
@@ -277,10 +281,10 @@ describe('HeadTagService', () => {
       },
     });
     tick();
-    expect(title.setTitle).toHaveBeenCalledWith('DSpace :: Dummy Title');
+    expect(title.setTitle).toHaveBeenCalledWith('DSpace :: Dummy Title :: DSpace');
     expect(meta.updateTag).toHaveBeenCalledWith({
       name: 'title',
-      content: 'DSpace :: Dummy Title',
+      content: 'DSpace :: Dummy Title :: DSpace',
     });
     expect(meta.updateTag).toHaveBeenCalledWith({
       name: 'description',

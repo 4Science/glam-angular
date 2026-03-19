@@ -32,7 +32,7 @@
   <cdk-tree *ngIf="((loading | async) !== true) && dataSource.data.length !== 0" [dataSource]="dataSource" [treeControl]="treeControl">
     <!-- Leaf node -->
     <cdk-tree-node *cdkTreeNodeDef="let node" cdkTreeNodePadding class="d-flex">
-      <span aria-hidden="true" type="button" class="btn btn-default px-2 mr-1" cdkTreeNodeToggle>
+      <span aria-hidden="true" class="btn btn-default px-2 mr-1" cdkTreeNodeToggle>
         <i class="fas fa-fw fa-angle-right invisible"></i>
       </span>
           <label *ngIf="multiSelect" class="d-flex align-items-center m-0 p-0 form-check"
@@ -46,7 +46,6 @@
                    [(ngModel)]="node.isSelected"
                    [checked]="node.isSelected"
                    (change)="onSelect(node.item)"
-                   role="checkbox"
                    tabindex="0"
             >
             <span>{{node.item.display}}</span>
@@ -61,29 +60,55 @@
                   dsEntityIcon
                   [iconPosition]="iconPosition"
                   [entityType]="node.item?.otherInformation?.nodeType ?? 'default'"
-                  [fallbackOnDefault]="true"
-                  role="button"
-                  tabindex="0">
+                  [fallbackOnDefault]="true">
             <span>{{node.item.display}}</span>
           </button>
-          <a *ngIf="metadataValidItemAuthorityCheck(node.item.otherInformation.id)" [routerLink]="['/items/' + node.item.otherInformation.id]">
-            <i class="fa fa-search"></i>
-          </a>
+          <button *ngIf="metadataValidItemAuthorityCheck(node.item.otherInformation.id)"
+                  type="button"
+                  class="btn btn-link btn-sm"
+                  [routerLink]="['/items/' + node.item.otherInformation.id]"
+                  [attr.aria-label]="'vocabulary-treeview.go-to-item' | translate: { itemName: node.item.display }">
+            <i class="fa fa-search" aria-hidden="true"></i>
+          </button>
     </cdk-tree-node>
 
     <!-- expandable node -->
-    <cdk-tree-node *cdkTreeNodeDef="let node; when: hasChildren" cdkTreeNodePadding class="d-flex">
-        <button type="button" class="btn btn-default px-2 mr-1" cdkTreeNodeToggle
-                [attr.aria-label]="'toggle ' + node.name"
+    <cdk-tree-node *cdkTreeNodeDef="let node; when: hasChildren" cdkTreeNodePadding class="d-flex flex-wrap">
+        <!-- Trigger button con chevron, icona e testo -->
+        <button *ngIf="!multiSelect"
+                type="button"
+                class="btn btn-outline-link btn-sm text-left d-flex align-items-center"
+                [attr.id]="'accordion-trigger-' + node.item.id"
+                [attr.aria-expanded]="treeControl.isExpanded(node)"
+                [attr.aria-controls]="'accordion-section-' + node.item.id"
+                [class.text-success]="node.isSelected"
+                [ngbTooltip]="node.item?.otherInformation?.note"
+                [openDelay]="500"
+                container="body"
                 (click)="loadChildren(node)"
                 (keydown.enter)="loadChildren(node)"
                 (keydown.space)="loadChildren(node)"
-                role="button"
-                tabindex="0">
-          <i class="fas fa-fw {{treeControl.isExpanded(node) ? 'fa-angle-down' : 'fa-angle-right'}}"></i>
+                cdkTreeNodeToggle
+                dsEntityIcon
+                [iconPosition]="iconPosition"
+                [entityType]="node.item?.otherInformation?.nodeType ?? 'default'"
+                [fallbackOnDefault]="true">
+          <i class="fas fa-fw mr-1 {{treeControl.isExpanded(node) ? 'fa-angle-down' : 'fa-angle-right'}}" aria-hidden="true"></i>
+          <span>{{node.item.display}}</span>
         </button>
 
-          <label *ngIf="multiSelect" class="d-flex align-items-center m-0 p-0 form-check"
+        <div *ngIf="multiSelect" class="d-flex align-items-center">
+          <button type="button"
+                  class="btn btn-default px-2 mr-1"
+                  [attr.aria-expanded]="treeControl.isExpanded(node)"
+                  [attr.aria-controls]="'accordion-section-' + node.item.id"
+                  (click)="loadChildren(node)"
+                  (keydown.enter)="loadChildren(node)"
+                  (keydown.space)="loadChildren(node)"
+                  cdkTreeNodeToggle>
+            <i class="fas fa-fw {{treeControl.isExpanded(node) ? 'fa-angle-down' : 'fa-angle-right'}}" aria-hidden="true"></i>
+          </button>
+          <label class="d-flex align-items-center m-0 p-0 form-check"
                 [class.text-success]="node.isSelected"
                 [ngbTooltip]="node.item?.otherInformation?.note"
                 [openDelay]="500"
@@ -93,31 +118,27 @@
                    [(ngModel)]="node.isSelected"
                    [checked]="node.isSelected"
                    (change)="onSelect(node.item)"
-                   role="checkbox"
                    tabindex="0"
             >
-            <span>{{node.item.display}}</span>
+            <span [attr.id]="'accordion-label-' + node.item.id">{{node.item.display}}</span>
           </label>
-          <button *ngIf="!multiSelect" class="btn btn-outline-link btn-sm text-left"
-                  cdkTreeNodeToggle
-                  [attr.aria-label]="'toggle ' + node.name"
-                  [class.text-success]="node.isSelected"
-                  [dsBtnDisabled]="!node.item?.selectable"
-                  [ngbTooltip]="node.item?.otherInformation?.note"
-                  [openDelay]="500"
-                  container="body"
-                  (click)="publicModeOnly ? loadChildren(node) : onSelect(node.item)"
-                  dsEntityIcon
-                  [iconPosition]="iconPosition"
-                  [entityType]="node.item?.otherInformation?.nodeType ?? 'default'"
-                  [fallbackOnDefault]="true"
-                  role="button"
-                  tabindex="0">
-            <span>{{node.item.display}}</span>
-          </button>
-          <a *ngIf="metadataValidItemAuthorityCheck(node.item.otherInformation.id)" [routerLink]="['/items/' + node.item.otherInformation.id]">
-            <i class="fa fa-search"></i>
-          </a>
+        </div>
+
+        <button *ngIf="metadataValidItemAuthorityCheck(node.item.otherInformation.id)"
+             type="button"
+             class="btn btn-link btn-sm"
+             [routerLink]="['/items/' + node.item.otherInformation.id]"
+             [attr.aria-label]="'vocabulary-treeview.go-to-item' | translate: { itemName: node.item.display }">
+          <i class="fa fa-search" aria-hidden="true"></i>
+        </button>
+
+        <div *ngIf="treeControl.isExpanded(node)"
+             role="region"
+             [attr.id]="'accordion-section-' + node.item.id"
+             [attr.aria-labelledby]="multiSelect ? ('accordion-label-' + node.item.id) : ('accordion-trigger-' + node.item.id)"
+             class="w-100">
+          <ng-container cdkTreeNodeOutlet></ng-container>
+        </div>
     </cdk-tree-node>
 
     <cdk-tree-node *cdkTreeNodeDef="let node; when: isLoadMore" cdkTreeNodePadding>

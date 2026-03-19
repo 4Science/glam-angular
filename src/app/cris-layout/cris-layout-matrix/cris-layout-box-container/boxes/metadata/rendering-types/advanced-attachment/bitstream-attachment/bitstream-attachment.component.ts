@@ -12,7 +12,6 @@ import {
   ActivatedRoute,
   Router,
 } from '@angular/router';
-import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import {
   TranslateModule,
   TranslateService,
@@ -55,7 +54,6 @@ import { AttachmentRenderingType } from './attachment-type.decorator';
     TitleCasePipe,
     TranslateModule,
     FileSizePipe,
-    NgbTooltipModule,
   ],
 })
 
@@ -107,6 +105,11 @@ export class BitstreamAttachmentComponent extends BitstreamRenderingModelCompone
 
   thumbnail$: BehaviorSubject<RemoteData<Bitstream>> = new BehaviorSubject<RemoteData<Bitstream>>(null);
 
+  /**
+   * Controls tooltip visibility
+   */
+  tooltipVisible = false;
+
   constructor(
     @Inject('fieldProvider') public fieldProvider: LayoutField,
     @Inject('itemProvider') public itemProvider: Item,
@@ -130,5 +133,27 @@ export class BitstreamAttachmentComponent extends BitstreamRenderingModelCompone
     this.bitstreamFormat$ = this.getFormat(this.attachment);
     this.bitstreamSize = this.getSize(this.attachment);
     this.checksumInfo = this.getChecksum(this.attachment);
+  }
+
+  /**
+   * Show the tooltip
+   */
+  showTooltip(): void {
+    this.tooltipVisible = true;
+  }
+
+  /**
+   * Hide the tooltip
+   */
+  hideTooltip(): void {
+    this.tooltipVisible = false;
+  }
+
+  /**
+   * Toggle the tooltip visibility
+   */
+  toggleTooltip(event: Event): void {
+    event.preventDefault();
+    this.tooltipVisible = !this.tooltipVisible;
   }
 }

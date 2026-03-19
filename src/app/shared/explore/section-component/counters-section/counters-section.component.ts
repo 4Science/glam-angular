@@ -26,13 +26,8 @@ import { InternalLinkService } from 'src/app/core/services/internal-link.service
 
 import { SearchManager } from '../../../../core/browse/search-manager';
 import { SectionComponent } from '../../../../core/layout/models/section.model';
-import {
-  NativeWindowRef,
-  NativeWindowService,
-} from '../../../../core/services/window.service';
 import { DSpaceObject } from '../../../../core/shared/dspace-object.model';
 import { getFirstSucceededRemoteDataPayload } from '../../../../core/shared/operators';
-import { hasValue } from '../../../empty.util';
 import { ThemedLoadingComponent } from '../../../loading/themed-loading.component';
 import { PaginationComponentOptions } from '../../../pagination/pagination-component-options.model';
 import { PaginatedSearchOptions } from '../../../search/models/paginated-search-options.model';
@@ -62,7 +57,6 @@ export class CountersSectionComponent implements OnInit {
   @Input()
     countersSection: CountersSection;
 
-  counterData: CounterData[] = [];
   counterData$: Observable<CounterData[]>;
   isLoading$ = new BehaviorSubject(true);
 
@@ -73,7 +67,6 @@ export class CountersSectionComponent implements OnInit {
     protected internalLinkService: InternalLinkService,
     protected searchService: SearchManager,
     @Inject(PLATFORM_ID) protected platformId: any,
-    @Inject(NativeWindowService) protected _window: NativeWindowRef,
   ) {
 
   }
@@ -108,12 +101,6 @@ export class CountersSectionComponent implements OnInit {
           }),
         )));
     this.counterData$.subscribe(() => this.isLoading$.next(false));
-  }
-
-  goToLink(link: string) {
-    if (hasValue(link)) {
-      this._window.nativeWindow.location.href = link;
-    }
   }
 }
 

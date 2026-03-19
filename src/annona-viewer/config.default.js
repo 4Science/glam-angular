@@ -23,7 +23,7 @@ function setManifestAndReloadViewer(manifestUrl) {
   }
 
   const fullScreenAttributes = isFullScreen ? "fullpage: 'true'; hide_fullscreenbutton: 'true'; " : "";
-  const stylingAttributes = `startposition: 1; fit: 'fill'; autorun_interval: '10'; ${fullScreenAttributes}annoview: 'sidebyside'; toggleoverlay: true; startenddisplay: 'tags'`;
+  const stylingAttributes = `startposition: 1; fit: 'fill'; autorun_interval: '5'; ${fullScreenAttributes}annoview: 'sidebyside'; toggleoverlay: true; startenddisplay: 'tags'`;
 
   storyboard.setAttribute('url', manifestUrl);
   storyboard.setAttribute('styling', stylingAttributes);
@@ -375,8 +375,16 @@ function translateButtonTooltips() {
     ['it', {
       '#autorunButton': 'Riproduzione automatica',
       '#overlayButton': 'Mostra/Nascondi contorni',
-      '#previousPageButton': 'Pagina precedente',
-      '#nextPageButton': 'Pagina successiva'
+      '#previousPageButton': 'Immagine precedente',
+      '#nextPageButton': 'Immagine successiva',
+      '#next_button': 'Prossima annotazione',
+      '#prev_button': 'Annotazione precedente',
+    }],
+    ['en', {
+      '#previousPageButton': 'Previous image',
+      '#nextPageButton': 'Next image',
+      '#next_button': 'Next annotation',
+      '#prev_button': 'Previous annotation',
     }],
   ]);
 
@@ -392,6 +400,8 @@ function translateButtonTooltips() {
       const toolbarTextSpan = button.querySelector('.toolbartext');
       if (toolbarTextSpan) {
         toolbarTextSpan.textContent = text;
+      } else {
+        button.setAttribute('title', text);
       }
     }
   });

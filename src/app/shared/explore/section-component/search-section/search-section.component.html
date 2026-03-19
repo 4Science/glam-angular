@@ -1,24 +1,34 @@
 <div>
     <h2 *ngIf="searchSection.displayTitle">{{ 'explore.search-section.' + sectionId + '.title' | translate }}</h2>
     <form *ngIf="searchSection.searchType !== 'basic' || !searchSection.searchType" [formGroup]="searchForm" (ngSubmit)="onSubmit(searchForm.value)">
-        <div formArrayName="queryArray" *ngFor="let queryStatement of queryArray.controls; let i = index; let isLast = last">
-            <div [formGroupName]="i" class="row mb-3 mb-md-0" data-test="form-row">
-              <div class="col-md-4 pb-3">
-                <select name="filter" id="filter" formControlName="filter" class="form-control mr-2">
-                  <option *ngFor="let filter of (filters | async)" [value]="filter">{{'explore.index.' + filter | translate}}</option>
-                </select>
-              </div>
-              <div class="col-md-5 col-xl-6 pb-3">
-                <input type="text" name="query" id="query" formControlName="query" class="form-control mr-2"/>
-              </div>
-              <div class="col-md-3 col-xl-2 pb-3">
-                <select *ngIf="!isLast" name="operation" id="operation" formControlName="operation" class="form-control">
-                  <option *ngFor="let operation of operations" [value]="operation">{{operation}}</option>
-                </select>
-                <button *ngIf="isLast" id="addButton" type="button" class="btn btn-info w-100" (click)="addQueryStatement()">+</button>
-              </div>
+        <fieldset>
+            <legend class="sr-only">{{ 'explore.search-section.advanced-search.label' | translate }}</legend>
+            <div formArrayName="queryArray" *ngFor="let queryStatement of queryArray.controls; let i = index; let isLast = last">
+                <fieldset>
+                    <legend class="sr-only">{{ 'explore.search-section.search-condition.label' | translate }} {{i + 1}}</legend>
+                    <div [formGroupName]="i" class="row mb-3 mb-md-0" data-test="form-row">
+                      <div class="col-md-4 pb-3">
+                        <label [for]="'filter-' + i" [id]="'filter-label-' + i" class="form-label mb-1">{{'explore.search-section.filter.label' | translate}}</label>
+                        <select name="filter" [id]="'filter-' + i" [attr.aria-labelledby]="'filter-label-' + i" formControlName="filter" class="form-control mr-2">
+                          <option *ngFor="let filter of (filters | async)" [value]="filter">{{'explore.index.' + filter | translate}}</option>
+                        </select>
+                      </div>
+                      <div class="col-md-5 col-xl-6 pb-3">
+                        <label [for]="'query-' + i" [id]="'query-label-' + i" class="form-label mb-1">{{'explore.search-section.query.label' | translate}}</label>
+                        <input type="text" name="query" [id]="'query-' + i" [attr.aria-labelledby]="'query-label-' + i" formControlName="query" class="form-control mr-2"/>
+                      </div>
+                      <div class="col-md-3 col-xl-2 pb-3">
+                        <label *ngIf="!isLast" [for]="'operation-' + i" [id]="'operation-label-' + i" class="form-label mb-1">{{'explore.search-section.operation.label' | translate}}</label>
+                        <label *ngIf="isLast" for="addButton" id="addButton-label" class="form-label mb-1">{{'explore.search-section.add-filter.label' | translate}}</label>
+                        <select *ngIf="!isLast" name="operation" [id]="'operation-' + i" [attr.aria-labelledby]="'operation-label-' + i" formControlName="operation" class="form-control">
+                          <option *ngFor="let operation of operations" [value]="operation">{{operation}}</option>
+                        </select>
+                        <button *ngIf="isLast" id="addButton" type="button" aria-labelledby="addButton-label" class="btn btn-info w-100" (click)="addQueryStatement()" [attr.aria-label]="'explore.search-section.add-search-row.aria-label' | translate">+</button>
+                      </div>
+                    </div>
+                </fieldset>
             </div>
-        </div>
+        </fieldset>
         <div class="d-flex justify-content-end" style="gap: 20px;">
           <button type="button" id="resetButton" class="btn btn-outline-primary float-right" (click)="onReset()">
             <i class="fas fa-redo mr-1"></i>

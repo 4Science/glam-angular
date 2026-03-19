@@ -180,10 +180,13 @@ export class HeadTagService {
       const titlePrefix = repositoryName$.pipe(
         switchMap((repositoryName) => this.translate.get('repository.title.prefix', { repositoryName })),
       );
+      const titleSuffix = repositoryName$.pipe(
+        switchMap((repositoryName) => this.translate.get('repository.title.suffix', { repositoryName })),
+      );
       const title = this.translate.get(routeInfo.data.value.title, routeInfo.data.value);
-      combineLatest([titlePrefix, title]).pipe(take(1)).subscribe(([translatedTitlePrefix, translatedTitle]: [string, string]) => {
-        this.addMetaTag('title', translatedTitlePrefix + translatedTitle);
-        this.title.setTitle(translatedTitlePrefix + translatedTitle);
+      combineLatest([titlePrefix, title, titleSuffix]).pipe(take(1)).subscribe(([translatedTitlePrefix, translatedTitle, translatedTitleSuffix]: [string, string, string]) => {
+        this.addMetaTag('title', translatedTitlePrefix + translatedTitle + translatedTitleSuffix);
+        this.title.setTitle(translatedTitlePrefix + translatedTitle + translatedTitleSuffix);
       });
     }
     if (routeInfo.data.value.description) {

@@ -61,7 +61,7 @@ describe('OrcidViewPageMenuComponent', () => {
     });
 
     it('should render a link', () => {
-      const link = fixture.debugElement.query(By.css('button'));
+      const link = fixture.debugElement.query(By.css('a'));
       expect(link).not.toBeNull();
     });
   });
@@ -74,7 +74,7 @@ describe('OrcidViewPageMenuComponent', () => {
     });
 
     it('should not render a link', () => {
-      const link = fixture.debugElement.query(By.css('button'));
+      const link = fixture.debugElement.query(By.css('a'));
       expect(link).toBeNull();
     });
   });
