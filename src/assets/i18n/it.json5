@@ -17681,9 +17681,9 @@
   // "layout.box.header.WebAnnotation.relationfamily": "Family",
   "layout.box.header.WebAnnotation.relationfamily": "Famiglia",
   // "layout.box.header.WebAnnotation.relationitem": "Item",
-  "layout.box.header.WebAnnotation.relationitem": "Item",
+  "layout.box.header.WebAnnotation.relationitem": "Documento annotato",
   // "layout.box.header.WebAnnotation.relationdocument": "Document",
-  "layout.box.header.WebAnnotation.relationdocument": "Documento collegato",
+  "layout.box.header.WebAnnotation.relationdocument": "Cita",
   // "layout.box.header.WebAnnotation.relationannotation": "Annotation",
   "layout.box.header.WebAnnotation.relationannotation": "Annotazione collegata",
 
@@ -19070,12 +19070,17 @@
   // "layout.field.label.MusicalLibrettos.BITSTREAM": "File / Documentation",
   "layout.field.label.MusicalLibrettos.BITSTREAM": "File / Documentazione",
 
-  // "layout.field.label.WebAnnotation.[dc.description.abstract]": "Abstract",
-  "layout.field.label.WebAnnotation.[dc.description.abstract]": "Abstract",
+  // "layout.field.label.WebAnnotation.[dc.description.abstract]": "Annotation text",
+  "layout.field.label.WebAnnotation.[dc.description.abstract]": "Testo dell’annotazione",
   // "layout.field.label.WebAnnotation.[glam.annotation.type]": "Annotation Type",
   "layout.field.label.WebAnnotation.[glam.annotation.type]": "Tipo annotazione",
   // "layout.field.label.WebAnnotation.[glam.subject.annotation]": "Subject",
   "layout.field.label.WebAnnotation.[glam.subject.annotation]": "Soggetto",
+  //"layout.field.label.WebAnnotation.[glam.item]": "Annotated Document",
+  "layout.field.label.WebAnnotation.[glam.item]": "Documento annotato",
+  //"layout.field.label.WebAnnotation.[dc.relation.relatedDocument]": "Cites",
+  "layout.field.label.WebAnnotation.[dc.relation.relatedDocument]": "Cita",
+
 
   // "layout.field.label.Manuscript.[dc.contributor.author]": "Author",
   "layout.field.label.Manuscript.[dc.contributor.author]": "Autore",
