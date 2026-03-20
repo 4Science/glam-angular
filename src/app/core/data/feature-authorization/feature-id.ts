@@ -43,4 +43,5 @@ export enum FeatureID {
   CanCorrectItem = 'canCorrectItem',
   CanViewInWorkflowSinceStatistics = 'canViewInWorkflowSinceStatistics',
   CanCurate = 'canCurateItem',
+  CanView = 'canView',
 }
