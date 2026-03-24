@@ -384,6 +384,9 @@ pipelines:
       - step: *turn-on-staging
     turn-on-test:
       - step: *turn-on-test
+    build-images:
+      - step: *angular-build
+      - step: *build-and-push
   branches:
     'main-glam':
       - step: *preliminary-operation
