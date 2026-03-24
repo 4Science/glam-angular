@@ -17380,14 +17380,14 @@
   "layout.tab.header.Event.relations": "Relazioni",
   //"layout.tab.header.Event.eventannotations": "Annotations",
   "layout.tab.header.Event.eventannotations": "Annotazioni",
- //  "layout.tab.header.Event.eventcitations": "Cited in",
+  //  "layout.tab.header.Event.eventcitations": "Cited in",
   "layout.tab.header.Event.eventcitations": "Citato in",
 
   // "layout.tab.header.Publication.details": "Details",
   "layout.tab.header.Publication.details": "Informazioni di Dettaglio",
   //"layout.tab.header.Publication.publicationannotations": "Annotations",
   "layout.tab.header.Publication.publicationannotations": "Annotazioni",
-//  "layout.tab.header.Publication.publicationcitations": "Cited in",
+  //  "layout.tab.header.Publication.publicationcitations": "Cited in",
   "layout.tab.header.Publication.publicationcitations": "Citato in",
 
   // "layout.tab.header.Fonds.details": "Fonds Details",
@@ -17436,7 +17436,7 @@
   "layout.tab.header.Family.relations": "Relazioni",
   //"layout.tab.header.Family.familyannotations": "Annotations",
   "layout.tab.header.Family.familyannotations": "Annotazioni",
-//  "layout.tab.header.Family.familycitations": "Cited in",
+  //  "layout.tab.header.Family.familycitations": "Cited in",
   "layout.tab.header.Family.familycitations": "Citato in",
 
   // "layout.tab.header.JournalFonds.details": "Journal Fonds Details",
