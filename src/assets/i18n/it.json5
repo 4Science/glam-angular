@@ -17333,7 +17333,9 @@
   // "layout.tab.header.Person.relations": "Relations",
   "layout.tab.header.Person.relations": "Relazioni",
   // "layout.tab.header.Person.personannotations":"Annotations"
-  "layout.tab.header.Person.personannotations": "Citato in",
+  "layout.tab.header.Person.personannotations": "Annotations",
+  // "layout.tab.header.Person.personcitations": "Cited in",
+  "layout.tab.header.Person.personcitations": "Citato in",
 
   // "layout.tab.header.OrgUnit.maininformation": "Information",
   "layout.tab.header.OrgUnit.maininformation": "Informazioni",
@@ -17349,6 +17351,11 @@
   "layout.tab.header.OrgUnit.archivalmaterial": "Materiale Archivistico",
   // "layout.tab.header.OrgUnit.relations": "Relations",
   "layout.tab.header.OrgUnit.relations": "Relazioni",
+  //"layout.tab.header.OrgUnit.orgunitannotations": "Annotations",
+  "layout.tab.header.OrgUnit.orgunitannotations": "Annotazioni",
+  //  "layout.tab.header.OrgUnit.orgunitcitations": "Cited in",
+  "layout.tab.header.OrgUnit.orgunitcitations": "Citato in",
+
 
   // "layout.tab.header.Project.maininformation": "Information",
   "layout.tab.header.Project.maininformation": "Informazioni",
@@ -17356,6 +17363,10 @@
   "layout.tab.header.Project.projectpublications": "Pubblicazioni",
   // "layout.tab.header.Project.relations": "Relations",
   "layout.tab.header.Project.relations": "Relazioni",
+  //"layout.tab.header.Project.projectcitations": "Cited in",
+  "layout.tab.header.Project.projectcitations": "Citato in",
+  //  "layout.tab.header.Project.projectannotations": "Annotations",
+  "layout.tab.header.Project.projectannotations": "Annotazioni",
 
   // "layout.tab.header.Event.details": "Details",
   "layout.tab.header.Event.details": "Informazioni di Dettaglio",
@@ -17367,9 +17378,17 @@
   "layout.tab.header.Event.eventexternallinks": "Collegamenti Esterni",
   // "layout.tab.header.Event.relations": "Relations",
   "layout.tab.header.Event.relations": "Relazioni",
+  //"layout.tab.header.Event.eventannotations": "Annotations",
+  "layout.tab.header.Event.eventannotations": "Annotazioni",
+ //  "layout.tab.header.Event.eventcitations": "Cited in",
+  "layout.tab.header.Event.eventcitations": "Citato in",
 
   // "layout.tab.header.Publication.details": "Details",
   "layout.tab.header.Publication.details": "Informazioni di Dettaglio",
+  //"layout.tab.header.Publication.publicationannotations": "Annotations",
+  "layout.tab.header.Publication.publicationannotations": "Annotazioni",
+//  "layout.tab.header.Publication.publicationcitations": "Cited in",
+  "layout.tab.header.Publication.publicationcitations": "Citato in",
 
   // "layout.tab.header.Fonds.details": "Fonds Details",
   "layout.tab.header.Fonds.details": "Consultazione Analitica",
@@ -17385,6 +17404,10 @@
   "layout.tab.header.Fonds.children": "Livello di Descrizione Inferiore",
   // "layout.tab.header.Fonds.relations": "Relations",
   "layout.tab.header.Fonds.relations": "Relazioni",
+  //"layout.tab.header.Fonds.fondscitations": "Cited in",
+  "layout.tab.header.Fonds.fondscitations": "Citato in",
+  //"layout.tab.header.Fonds.fondsannotations": "Annotations",
+  "layout.tab.header.Fonds.fondsannotations": "Annotazioni",
 
   // "layout.tab.header.Place.details": "Place Details",
   "layout.tab.header.Place.details": "Informazioni di Dettaglio",
@@ -17400,6 +17423,10 @@
   "layout.tab.header.Place.placeexternallinks": "Collegamenti Esterni",
   // "layout.tab.header.Place.relations": "Relations",
   "layout.tab.header.Place.relations": "Relazioni",
+  //"layout.tab.header.Place.placeannotations": "Annotations",
+  "layout.tab.header.Place.placeannotations": "Annotazioni",
+  //  "layout.tab.header.Place.placecitations": "Cited in",
+  "layout.tab.header.Place.placecitations": "Citato in",
 
   // "layout.tab.header.Family.details": "Family details",
   "layout.tab.header.Family.details": "Informazioni di Dettaglio",
@@ -17407,6 +17434,10 @@
   "layout.tab.header.Family.familyeditors": "Compilatore",
   // "layout.tab.header.Family.relations": "Relations",
   "layout.tab.header.Family.relations": "Relazioni",
+  //"layout.tab.header.Family.familyannotations": "Annotations",
+  "layout.tab.header.Family.familyannotations": "Annotazioni",
+//  "layout.tab.header.Family.familycitations": "Cited in",
+  "layout.tab.header.Family.familycitations": "Citato in",
 
   // "layout.tab.header.JournalFonds.details": "Journal Fonds Details",
   "layout.tab.header.JournalFonds.details": "Consultazione Analitica",
@@ -17416,19 +17447,35 @@
   "layout.tab.header.JournalFonds.children": "Livello di descrizione inferiore",
   // "layout.tab.header.JournalFonds.relations": "Relations",
   "layout.tab.header.JournalFonds.relations": "Relazioni",
+  //"layout.tab.header.JournalFonds.journalfondscitations": "Cited in",
+  "layout.tab.header.JournalFonds.journalfondscitations": "Citato in",
+  //"layout.tab.header.JournalFonds.journalfondsannotations": "Annotations",
+  "layout.tab.header.JournalFonds.journalfondsannotations": "Annotazioni",
 
   // "layout.tab.header.News.details": "Details",
   "layout.tab.header.News.details": "Informazioni di Dettaglio",
+  //"layout.tab.header.News.newscitations": "Cited in",
+  "layout.tab.header.News.newscitations": "Citato in",
+  //"layout.tab.header.News.newsannotations": "Annotations",
+  "layout.tab.header.News.newsannotations": "Annotazioni",
 
   // "layout.tab.header.Path.details": "Path Details",
   "layout.tab.header.Path.details": "Informazioni di Dettaglio",
   // "layout.tab.header.Path.relations": "Relations",
   "layout.tab.header.Path.relations": "Relazioni",
+  //"layout.tab.header.Path.pathcitations": "Cited in",
+  "layout.tab.header.Path.pathcitations": "Citato in",
+  //"layout.tab.header.Path.pathannotations": "Annotations",
+  "layout.tab.header.Path.pathannotations": "Annotazioni",
 
   // "layout.tab.header.ArchivalMaterial.details": "Details",
   "layout.tab.header.ArchivalMaterial.details": "Informazioni di Dettaglio",
   // "layout.tab.header.ArchivalMaterial.relations": "Relations",
   "layout.tab.header.ArchivalMaterial.relations": "Relazioni",
+  //"layout.tab.header.ArchivalMaterial.archivalmaterialannotations": "Annotations",
+  "layout.tab.header.ArchivalMaterial.archivalmaterialannotations": "Annotazioni",
+  //"layout.tab.header.ArchivalMaterial.archivalmaterialcitations": "Cited in",
+  "layout.tab.header.ArchivalMaterial.archivalmaterialcitations": "Citato in",
 
   // "layout.tab.header.Aggregation.details": "Aggregation Details",
   "layout.tab.header.Aggregation.details": "Informazioni di Dettaglio",
@@ -17440,55 +17487,100 @@
   "layout.tab.header.Aggregation.children": "Livello di descrizione inferiore",
   // "layout.tab.header.Aggregation.relations": "Relations",
   "layout.tab.header.Aggregation.relations": "Relazioni",
+  //"layout.tab.header.Aggregation.aggregationcitations": "Cited in",
+  "layout.tab.header.Aggregation.aggregationcitations": "Citato in",
+  //"layout.tab.header.Aggregation.aggregationannotations": "Annotations",
+  "layout.tab.header.Aggregation.aggregationannotations": "Annotazioni",
 
   // "layout.tab.header.StaticPage.details": "Details",
   "layout.tab.header.StaticPage.details": "Informazioni di Dettaglio",
+  //"layout.tab.header.StaticPage.staticpagecitations": "Cited in",
+  "layout.tab.header.StaticPage.staticpagecitations": "Citato in",
+  //"layout.tab.header.StaticPage.staticpageannotations": "Annotations",
+  "layout.tab.header.StaticPage.staticpageannotations": "Annotazioni",
 
   // "layout.tab.header.JournalFile.details": "Details",
   "layout.tab.header.JournalFile.details": "Informazioni di Dettaglio",
   // "layout.tab.header.JournalFile.relations": "Relations",
   "layout.tab.header.JournalFile.relations": "Relazioni",
+  //"layout.tab.header.JournalFile.journalfilecitations": "Cited in",
+  "layout.tab.header.JournalFile.journalfilecitations": "Citato in",
+  //"layout.tab.header.JournalFile.journalfileannotations": "Annotations",
+  "layout.tab.header.JournalFile.journalfileannotations": "Annotazioni",
 
   // "layout.tab.header.Picture.details": "Details",
   "layout.tab.header.Picture.details": "Informazioni di Dettaglio",
   // "layout.tab.header.Picture.relations": "Relations",
   "layout.tab.header.Picture.relations": "Relazioni",
   // "layout.tab.header.Picture.pictureannotations":"Annotations"
-  "layout.tab.header.Picture.pictureannotations": "Citato in",
+  //"layout.tab.header.Picture.pictureannotations": "Annotations",
+  "layout.tab.header.Picture.pictureannotations": "Annotazioni",
+  //"layout.tab.header.Picture.picturecitations": "Cited in",
+  "layout.tab.header.Picture.picturecitations": "Citato in",
 
   // "layout.tab.header.Publication.relations": "Relations",
   "layout.tab.header.Publication.relations": "Relazioni",
 
   // "layout.tab.header.AudioVideo.details": "Details",
   "layout.tab.header.AudioVideo.details": "Informazioni di Dettaglio",
+  //"layout.tab.header.AudioVideo.audiovideoannotations": "Annotations",
+  "layout.tab.header.AudioVideo.audiovideoannotations": "Annotazioni",
+  //"layout.tab.header.AudioVideo.audiovideocitations": "Cited in",
+  "layout.tab.header.AudioVideo.audiovideocitations": "Citato in",
   // "layout.tab.header.Opera.details": "Details",
   "layout.tab.header.Opera.details": "Informazioni di Dettaglio",
+  //"layout.tab.header.Opera.operacitations": "Cited in",
+  "layout.tab.header.Opera.operacitations": "Citato in",
+  //"layout.tab.header.Opera.operaannotations": "Annotations",
+  "layout.tab.header.Opera.operaannotations": "Annotazioni",
 
   // "layout.tab.header.ScientificMaterial.relations": "Relations",
   "layout.tab.header.ScientificMaterial.relations": "Relazioni",
-  // "layout.tab.header.ScientificMaterial.scientificmaterialannotations":"Annotations"
-  "layout.tab.header.ScientificMaterial.scientificmaterialannotations": "Citato in",
+  //"layout.tab.header.ScientificMaterial.scientificmaterialannotations": "Annotations",
+  "layout.tab.header.ScientificMaterial.scientificmaterialannotations": "Annotazioni",
+  //"layout.tab.header.ScientificMaterial.scientificmaterialcitations": "Cited in",
+  "layout.tab.header.ScientificMaterial.scientificmaterialcitations": "Citato in",
 
   // "layout.tab.header.Coin.relations": "Relations",
   "layout.tab.header.Coin.relations": "Relazioni",
-  // "layout.tab.header.Coin.coinannotations":"Annotations"
-  "layout.tab.header.Coin.coinannotations": "Citato in",
+  //"layout.tab.header.Coin.coinannotations": "Annotations",
+  "layout.tab.header.Coin.coinannotations": "Annotazioni",
+  //"layout.tab.header.Coin.coincitations": "Cited in",
+  "layout.tab.header.Coin.coincitations": "Citato in",
 
   // "layout.tab.header.Artwork.relations": "Relations",
   "layout.tab.header.Artwork.relations": "Relazioni",
-  // "layout.tab.header.Artwork.artworkannotations":"Annotations"
-  "layout.tab.header.Artwork.artworkannotations": "Citato in",
+  //"layout.tab.header.Artwork.artworkannotations": "Annotations",
+  "layout.tab.header.Artwork.artworkannotations": "Annotazioni",
+  //"layout.tab.header.Artwork.artworkcitations": "Cited in",
+  "layout.tab.header.Artwork.artworkcitations": "Citato in",
 
   // "layout.tab.header.MusicalLibrettos.relations": "Relations",
   "layout.tab.header.MusicalLibrettos.relations": "Relazioni",
+  //"layout.tab.header.MusicalLibrettos.musicallibrettosannotations": "Annotations",
+  "layout.tab.header.MusicalLibrettos.musicallibrettosannotations": "Annotazioni",
+  //"layout.tab.header.MusicalLibrettos.musicallibrettoscitations": "Cited in",
+  "layout.tab.header.MusicalLibrettos.musicallibrettoscitations": "Citato in",
 
   // "layout.tab.header.Opera.relations": "Relations",
   "layout.tab.header.Opera.relations": "Relazioni",
 
   // "layout.tab.header.WebAnnotation.relations": "Relations",
   "layout.tab.header.WebAnnotation.relations": "Relazioni",
+  //"layout.tab.header.WebAnnotation.webannotationcitations": "Cited in",
+  "layout.tab.header.WebAnnotation.webannotationcitations": "Citato in",
+  //"layout.tab.header.WebAnnotation.webannotationannotations": "Annotations",
+  "layout.tab.header.WebAnnotation.webannotationannotations": "Annotazioni",
 
+  //"layout.tab.header.PersonalAnnotation.personalannotationcitations": "Cited in",
+  "layout.tab.header.PersonalAnnotation.personalannotationcitations": "Citato in",
+  //"layout.tab.header.PersonalAnnotation.personalannotationannotations": "Annotations",
+  "layout.tab.header.PersonalAnnotation.personalannotationannotations": "Annotazioni",
 
+  //"layout.tab.header.Manuscript.manuscriptcitations": "Cited in",
+  "layout.tab.header.Manuscript.manuscriptcitations": "Citato in",
+  //"layout.tab.header.Manuscript.manuscriptannotations": "Annotations",
+  "layout.tab.header.Manuscript.manuscriptannotations": "Annotazioni",
 
   // Layout - Autogenerated i18n keys: box headers
   // "layout.box.header.Person.profile": "Profile",
@@ -17515,6 +17607,10 @@
   "layout.box.header.Person.relationaggregation": "Aggregazioni",
   // "layout.box.header.Person.relationpath": "Paths",
   "layout.box.header.Person.relationpath": "Percorsi",
+  //"layout.box.header.Person.annotations": "Annotations",
+  "layout.box.header.Person.annotations": "Annotazioni",
+  //"layout.box.header.Person.citations": "Cited in",
+  "layout.box.header.Person.citations": "Citato in",
 
   // "layout.box.header.OrgUnit.details": "Details",
   "layout.box.header.OrgUnit.details": "Informazioni di Dettaglio",
@@ -17541,6 +17637,10 @@
   "layout.box.header.OrgUnit.relationaggregation": "Aggregazioni",
   // "layout.box.header.OrgUnit.relationpath": "Paths",
   "layout.box.header.OrgUnit.relationpath": "Percorsi",
+  //"layout.box.header.OrgUnit.annotations": "Annotations",
+  "layout.box.header.OrgUnit.annotations": "Annotazioni",
+  //"layout.box.header.OrgUnit.citations": "Cited in",
+  "layout.box.header.OrgUnit.citations": "Citato in",
 
   // "layout.box.header.Project.primarydata": "Primary Data",
   "layout.box.header.Project.primarydata": "Dati principali",
@@ -17552,6 +17652,8 @@
   "layout.box.header.Project.relationaggregation": "Aggregazioni",
   // "layout.box.header.Project.relationpath": "Paths",
   "layout.box.header.Project.relationpath": "Percorsi",
+  //"layout.box.header.Project.annotations": "Annotations",
+  "layout.box.header.Project.annotations": "Annotazioni",
 
   // "layout.box.header.Event.details": "Details",
   "layout.box.header.Event.details": "Informazioni di Dettaglio",
@@ -17565,8 +17667,10 @@
   "layout.box.header.Event.relationaggregation": "Aggregazioni",
   // "layout.box.header.Event.relationpath": "Paths",
   "layout.box.header.Event.relationpath": "Percorsi",
-  // "layout.tab.header.Event.eventannotations":"Annotations"
-  "layout.tab.header.Event.eventannotations": "Citato in",
+  //"layout.box.header.Event.annotations": "Annotations",
+  "layout.box.header.Event.annotations": "Annotazioni",
+  //"layout.box.header.Event.citations": "Cited in",
+  "layout.box.header.Event.citations": "Citato in",
 
   // "layout.box.header.Publication.details": "Details",
   "layout.box.header.Publication.details": "Informazioni di Dettaglio",
@@ -17589,6 +17693,11 @@
   "layout.box.header.Fonds.relationparent": "Fondo Radice",
   // "layout.box.header.Fonds.relationpath": "Paths",
   "layout.box.header.Fonds.relationpath": "Percorsi",
+  //"layout.box.header.Fonds.annotations": "Annotations",
+  "layout.box.header.Fonds.annotations": "Annotazioni",
+  //"layout.box.header.Fonds.citations": "Cited in",
+  "layout.box.header.Fonds.citations": "Citato in",
+
 
   // "layout.box.header.Place.placedescription": "Description",
   "layout.box.header.Place.placedescription": "Descrizione",
@@ -17608,8 +17717,10 @@
   "layout.box.header.Place.relationaggregation": "Aggregazioni",
   // "layout.box.header.Place.relationpath": "Paths",
   "layout.box.header.Place.relationpath": "Percorsi",
-  // "layout.tab.header.Place.placeannotations":"Annotations"
-  "layout.tab.header.Place.placeannotations": "Citato in",
+  //"layout.box.header.Place.annotations": "Annotations",
+  "layout.box.header.Place.annotations": "Annotazioni",
+  //"layout.box.header.Place.citations": "Cited in",
+  "layout.box.header.Place.citations": "Citato in",
 
   // "layout.box.header.Family.familydescription": "Description",
   "layout.box.header.Family.familydescription": "Descrizione",
@@ -17621,8 +17732,10 @@
   "layout.box.header.Family.relationaggregation": "Aggregazioni",
   // "layout.box.header.Family.relationpath": "Paths",
   "layout.box.header.Family.relationpath": "Percorsi",
-  // "layout.tab.header.Family.familyannotations":"Annotations"
-  "layout.tab.header.Family.familyannotations": "Citato in",
+  //"layout.box.header.Family.annotations": "Annotations",
+  "layout.box.header.Family.annotations": "Annotazioni",
+  //"layout.box.header.Family.citations": "Cited in",
+  "layout.box.header.Family.citations": "Citato in",
 
   // "layout.box.header.JournalFonds.journalfondsdescription": "Description",
   "layout.box.header.JournalFonds.journalfondsdescription": "Descrizione",
@@ -17636,14 +17749,28 @@
   "layout.box.header.JournalFonds.relationperson": "Persone",
   // "layout.box.header.JournalFonds.relationparent": "Parent",
   "layout.box.header.JournalFonds.relationparent": "Periodico Radice",
+  //"layout.box.header.JournalFonds.annotations": "Annotations",
+  "layout.box.header.JournalFonds.annotations": "Annotazioni",
+  //"layout.box.header.JournalFonds.citations": "Cited in",
+  "layout.box.header.JournalFonds.citations": "Citato in",
+
 
   // "layout.box.header.News.newsdescription": "Description",
   "layout.box.header.News.newsdescription": "Descrizione",
+  //"layout.box.header.News.annotations": "Annotations",
+  "layout.box.header.News.annotations": "Annotazioni",
+  //"layout.box.header.News.citations": "Cited in",
+  "layout.box.header.News.citations": "Citato in",
 
   // "layout.box.header.Path.pathpublications": "Digital Resources",
   "layout.box.header.Path.pathpublications": "Risorse digitali",
   // "layout.box.header.Path.relationaggregation": "Aggregations",
   "layout.box.header.Path.relationaggregation": "Aggregazioni",
+  //"layout.box.header.Path.citations": "Cited in",
+  "layout.box.header.Path.citations": "Citato in",
+  //"layout.box.header.Path.annotations": "Annotations",
+  "layout.box.header.Path.annotations": "Annotazioni",
+
 
   // "layout.box.header.ArchivalMaterial.details": "Description",
   "layout.box.header.ArchivalMaterial.details": "Descrizione",
@@ -17663,8 +17790,10 @@
   "layout.box.header.ArchivalMaterial.relationproject": "Progetti",
   // "layout.box.header.ArchivalMaterial.relationplace": "Places",
   "layout.box.header.ArchivalMaterial.relationplace": "Luoghi",
-  // "layout.tab.header.ArchivalMaterial.archivalmaterialannotations":"Annotations"
-  "layout.tab.header.ArchivalMaterial.archivalmaterialannotations": "Citato in",
+  //"layout.box.header.ArchivalMaterial.annotations": "Annotations",
+  "layout.box.header.ArchivalMaterial.annotations": "Annotazioni",
+  //"layout.box.header.ArchivalMaterial.citations": "Cited in",
+  "layout.box.header.ArchivalMaterial.citations": "Citato in",
 
   // "layout.box.header.WebAnnotation.relationsubject": "Subject",
   "layout.box.header.WebAnnotation.relationsubject": "Soggetto",
@@ -17686,6 +17815,10 @@
   "layout.box.header.WebAnnotation.relationdocument": "Cita",
   // "layout.box.header.WebAnnotation.relationannotation": "Annotation",
   "layout.box.header.WebAnnotation.relationannotation": "Annotazione collegata",
+  //"layout.box.header.WebAnnotation.annotations": "Annotations",
+  "layout.box.header.WebAnnotation.annotations": "Annotazioni",
+  //"layout.box.header.WebAnnotation.citations": "Cited in",
+  "layout.box.header.WebAnnotation.citations": "Citato in",
 
   // "layout.box.header.Aggregation.aggregationdescription": "Description",
   "layout.box.header.Aggregation.aggregationdescription": "Descrizione",
@@ -17697,6 +17830,10 @@
   "layout.box.header.Aggregation.children": "Livello di Descrizione Inferiore",
   // "layout.box.header.Aggregation.aggregationparent": "Aggregation’s Parent",
   "layout.box.header.Aggregation.aggregationparent": "Livello gerarchico superiore",
+  //"layout.box.header.Aggregation.annotations": "Annotations",
+  "layout.box.header.Aggregation.annotations": "Annotazioni",
+  //"layout.box.header.Aggregation.citations": "Cited in",
+  "layout.box.header.Aggregation.citations": "CItato in",
 
   // "layout.box.header.StaticPage.details": "Description",
   "layout.box.header.StaticPage.details": "Descrizione",
@@ -17711,6 +17848,10 @@
   "layout.box.header.JournalFile.relationpath": "Percorsi",
   // "layout.box.header.JournalFile.relationisreferencedby": "Related Documents",
   "layout.box.header.JournalFile.relationisreferencedby": "Documenti collegati",
+  //"layout.box.header.JournalFile.annotations": "Annotations",
+  "layout.box.header.JournalFile.annotations": "Annotazioni",
+  //"layout.box.header.JournalFile.citations": "Cited in",
+  "layout.box.header.JournalFile.citations": "Citato in",
 
   // "layout.box.header.Picture.details": "Description",
   "layout.box.header.Picture.details": "Dettagli",
@@ -17726,6 +17867,10 @@
   "layout.box.header.Picture.relationhaspart": "Contiene",
   // "layout.box.header.Picture.relationispartofcontainer": "Is part of",
   "layout.box.header.Picture.relationispartofcontainer": "Fa parte di",
+  //"layout.box.header.Picture.annotations": "Annotations",
+  "layout.box.header.Picture.annotations": "Annotazioni",
+  //"layout.box.header.Picture.citations": "Cited in",
+  "layout.box.header.Picture.citations": "Citato in",
 
   // "layout.box.header.Publication.relationpath": "Path",
   "layout.box.header.Publication.relationpath": "Percorsi",
@@ -17759,13 +17904,20 @@
   "layout.box.header.Publication.relationispartofcontainer": "Fa parte di",
   // "layout.box.header.Publication.relationhaspart": "Contains",
   "layout.box.header.Publication.relationhaspart": "Contiene",
-  // "layout.tab.header.Publication.publicationannotations":"Annotations"
-  "layout.tab.header.Publication.publicationannotations": "Citato in",
+  //"layout.box.header.Publication.citations": "Cited in",
+  "layout.box.header.Publication.citations": "Citato in",
+  //"layout.box.header.Publication.annotations": "Annotations",
+  "layout.box.header.Publication.annotations": "Annotazioni",
+
 
   // "layout.box.header.AudioVideo.details": "Details",
   "layout.box.header.AudioVideo.details": "Informazioni di Dettaglio",
   // "layout.box.header.Opera.details": "Details",
   "layout.box.header.Opera.details": "Informazioni di Dettaglio",
+  //"layout.box.header.Opera.annotations": "Annotations",
+  "layout.box.header.Opera.annotations": "Annotazioni",
+  //"layout.box.header.Opera.citations": "Cited in",
+  "layout.box.header.Opera.citations": "Citato in",
 
   // "layout.box.header.Person.relationotherlinks": "Other Links",
   // TODO New key - Add a translation
@@ -17850,9 +18002,11 @@
   "layout.box.header.AudioVideo.relationaudiovideo": "Related Documents",
   // "layout.box.header.AudioVideo.relationaggregation": "Aggregation",
   "layout.box.header.AudioVideo.relationaggregation": "Aggregazioni",
-  // "layout.tab.header.AudioVideo.audiovideoannotations":"Annotations"
-  "layout.tab.header.AudioVideo.audiovideoannotations": "Citato in",
   // "layout.box.header.Opera.relationotherlinks": "Other Links",
+  //"layout.box.header.AudioVideo.annotations": "Annotations",
+  "layout.box.header.AudioVideo.annotations": "Annotazioni",
+  //"layout.box.header.AudioVideo.citations": "Cited in",
+  "layout.box.header.AudioVideo.citations": "Citato in",
   // TODO New key - Add a translation
   "layout.box.header.Opera.relationotherlinks": "Other Links",
   // "layout.box.header.Opera.relationconference": "Event",
@@ -17875,6 +18029,10 @@
   // "layout.box.header.Coin.relationpath": "Path",
   "layout.box.header.Coin.relationpath": "Percorsi",
   // "layout.box.header.JournalIssue.relationissue": "Issue",
+  //"layout.box.header.Coin.annotations": "Annotations",
+  "layout.box.header.Coin.annotations": "Annotazioni",
+  //"layout.box.header.Coin.citations": "Cited in",
+  "layout.box.header.Coin.citations": "Citato in",
   // TODO New key - Add a translation
   "layout.box.header.JournalIssue.relationissue": "Issue",
   // "layout.box.header.JournalIssue.relationissueother": "Issue Other",
@@ -17922,6 +18080,11 @@
   // "layout.box.header.ScientificMaterial.relationpvcs": "Country",
   // TODO Source message changed - Revise the translation
   "layout.box.header.ScientificMaterial.relationpvcs": "Paese",
+  //"layout.box.header.ScientificMaterial.annotations": "Annotations",
+  "layout.box.header.ScientificMaterial.annotations": "Annotazioni",
+  //"layout.box.header.ScientificMaterial.citations": "Cited in",
+  "layout.box.header.ScientificMaterial.citations": "Citato in",
+
   // "layout.box.header.MusicalLibrettos.relationaggregation": "Aggregation",
   "layout.box.header.MusicalLibrettos.relationaggregation": "Aggregazioni",
   // "layout.box.header.MusicalLibrettos.relationpath": "Path",
@@ -17934,9 +18097,30 @@
   "layout.box.header.MusicalLibrettos.relationperson": "Persone",
   // "layout.box.header.MusicalLibrettos.relationproject": "Project",
   "layout.box.header.MusicalLibrettos.relationproject": "Progetti",
-  // "layout.tab.header.MusicalLibrettos.musicallibrettosannotations":"Annotations"
-  "layout.tab.header.MusicalLibrettos.musicallibrettosannotations": "Citato in",
+  //"layout.box.header.MusicalLibrettos.annotations": "Annotations",
+  "layout.box.header.MusicalLibrettos.annotations": "Annotazioni",
+  //"layout.box.header.MusicalLibrettos.citations": "Cited in",
+  "layout.box.header.MusicalLibrettos.citations": "Citato in",
 
+  //"layout.box.header.Artwork.annotations": "Annotations",
+  "layout.box.header.Artwork.annotations": "Annotazioni",
+  //"layout.box.header.Artwork.citations": "Cited in",
+  "layout.box.header.Artwork.citations": "Citato in",
+
+  //"layout.box.header.PersonalAnnotation.annotations": "Annotations",
+  "layout.box.header.PersonalAnnotation.annotations": "Annotazioni",
+  //"layout.box.header.PersonalAnnotation.citations": "Cited in",
+  "layout.box.header.PersonalAnnotation.citations": "Citato in",
+
+  //"layout.box.header.StaticPage.annotations": "Annotations",
+  "layout.box.header.StaticPage.annotations": "Annotazioni",
+  //"layout.box.header.StaticPage.citations": "Cited in",
+  "layout.box.header.StaticPage.citations": "Citato in",
+
+  //"layout.box.header.Manuscript.annotations": "Annotations",
+  "layout.box.header.Manuscript.annotations": "Annotazioni",
+  //"layout.box.header.Manuscript.citations": "Cited in",
+  "layout.box.header.Manuscript.citations": "Citato in",
 
   // Layout - Autogenerated i18n keys: metadata
   // "layout.field.label.Person.[crisrp.name.translated]": "Translated Name",
