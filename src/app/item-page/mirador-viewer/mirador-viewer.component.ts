@@ -26,6 +26,7 @@ import {
   Subscription,
 } from 'rxjs';
 import {
+  catchError,
   distinctUntilChanged,
   map,
   switchMap,
@@ -281,6 +282,7 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
       this.configurationDataService.findByPropertyName(this.appConfig.mirador.downloadRestConfig)
         .pipe(
           getFirstCompletedRemoteData(),
+          catchError(() => of(null)),
         ),
       this.object.owningCollection
         .pipe(getFirstCompletedRemoteData()),
@@ -293,6 +295,7 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
       switchMap((downloadLevel) => {
         return this.getIiifDownloadConfig().pipe(
           map((downloadConfig) => downloadLevel && downloadConfig.includes(downloadLevel)),
+          catchError(() => of(false)),
         );
       }),
     );
@@ -302,11 +305,14 @@ export class MiradorViewerComponent implements OnInit, OnDestroy {
     const href = `${this.appConfig.rest.baseUrl}/iiif/${this.object.id}/download`;
     return this.restService.get(href).pipe(
       map(res => res.payload as MiradorMetadataDownloadValue[]),
+      catchError(() => of([])),
     );
   }
 
   ngOnDestroy(): void {
-    this._window.nativeWindow.removeEventListener('message', this.iframeMessageListener);
+    if (isPlatformBrowser(this.platformId)) {
+      this._window.nativeWindow.removeEventListener('message', this.iframeMessageListener);
+    }
     this.subs.forEach((sub) => sub.unsubscribe());
   }
 

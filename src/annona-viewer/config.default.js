@@ -345,7 +345,8 @@ function waitForStoryboardViewer(callback) {
 
 function getManifestUrlFromQuery() {
   const params = new URLSearchParams(window.location.search);
-  return params.get('manifest');
+  // includeAnnotations is need to add annotations ref in the manifest, allowing annona to load them indipendently
+  return params.get('manifest') + '?includeAnnotations=true&';
 }
 
 async function fetchManifestFromUrl(url) {
