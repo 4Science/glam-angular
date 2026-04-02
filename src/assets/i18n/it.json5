@@ -19354,6 +19354,10 @@
   "layout.field.label.Manuscript.[dc.description]": "Descrizione",
   // "layout.field.label.Manuscript.BITSTREAM": "File / Documentation",
   "layout.field.label.Manuscript.BITSTREAM": "File",
+  // "layout.field.label.[glam.item]": "Related Item",
+  "layout.field.label.[glam.item]": "Item Associato",
+  // "layout.field.label.[glam.bitstream]": "Annotated Image",
+  "layout.field.label.[glam.bitstream]": "Immagine Annotata",
 
   // "label.link-text.description-box.section-site.pdl": "Scopri di più",
   // TODO New key - Add a translation

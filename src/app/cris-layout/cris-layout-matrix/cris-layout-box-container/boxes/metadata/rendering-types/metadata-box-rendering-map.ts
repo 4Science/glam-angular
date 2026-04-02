@@ -22,6 +22,7 @@ import { MarkdownComponent } from './markdown/markdown.component';
 import { MetadataBoxFieldRenderOptions } from './metadata-box-field-render-options';
 import { GooglemapsGroupComponent } from './metadataGroup/googlemaps-group/googlemaps-group.component';
 import { InlineComponent } from './metadataGroup/inline/inline.component';
+import { MiradorLinkComponent } from './metadataGroup/mirador-link/mirador-link.component';
 import { OpenstreetmapGroupComponent } from './metadataGroup/openstreetmap-group/openstreetmap-group.component';
 import { TableComponent } from './metadataGroup/table/table.component';
 import { OpenStreetMapRenderingComponent } from './open-street-map/open-street-map-rendering.component';
@@ -136,6 +137,10 @@ export const layoutBoxesMap = new Map<FieldRenderingType, MetadataBoxFieldRender
   } as MetadataBoxFieldRenderOptions],
   [FieldRenderingType.BACKGROUND, {
     componentRef: BackgroundComponent,
+    structured: true,
+  } as MetadataBoxFieldRenderOptions],
+  [FieldRenderingType.MIRADORLINK, {
+    componentRef: MiradorLinkComponent,
     structured: true,
   } as MetadataBoxFieldRenderOptions],
 ]);

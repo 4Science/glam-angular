@@ -1,0 +1,16 @@
+@if (entries.length > 0) {
+  <div class="mirador-link-container">
+    @for (entry of entries; track $index) {
+      @if (entry?.element?.rendering !== 'mirador') {
+        <ds-metadata-render class="w-100"
+                            [item]="item"
+                            [field]="entry?.element"
+                            [metadataValue]="entry?.metadataValue"></ds-metadata-render>
+      } @else if (entry?.element?.rendering === 'mirador') {
+        <button class="btn btn-outline-primary mb-3" (click)="openMiradorViewer(entry?.metadataValue)">
+          <i class="custom-icon" id="mirador-icon"></i> {{ 'iiiftoolbar.mirador' | translate }}
+        </button>
+      }
+    }
+  </div>
+}
