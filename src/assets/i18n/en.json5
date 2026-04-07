@@ -4324,6 +4324,10 @@
 
   "item.search.results.open-mirador": "Open results in Mirador",
 
+  "layout.field.label.[glam.item]": "Related Item",
+
+  "layout.field.label.[glam.bitstream]": "Annotated Image",
+
   "item.truncatable-part.show-more": "Show more",
 
   "item.truncatable-part.show-less": "Collapse",
