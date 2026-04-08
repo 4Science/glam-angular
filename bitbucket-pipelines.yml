@@ -385,6 +385,7 @@ pipelines:
     turn-on-test:
       - step: *turn-on-test
     build-images:
+      - step: *check-branch-name-allowed
       - step: *angular-build
       - step: *build-and-push
   branches:
