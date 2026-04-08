@@ -76,7 +76,7 @@
   </div>
   <div class="footer-copyrights">
     <div class="container">
-      <div class="d-flex flex-wrap gapx-3 my-3">
+      <div class="d-flex justify-content-center flex-wrap gapx-3 my-3">
         @if (showSendFeedback$ | async) {
           <a *ngIf="showSendFeedback$ | async" class="d-block"
              routerLink="info/feedback">{{ 'footer.link.feedback' | translate }}</a>
