@@ -10903,7 +10903,8 @@
   "layout.box.header.WebAnnotation.relationdocument": "Document",
   "layout.box.header.WebAnnotation.relationannotation": "Annotation",
   "layout.box.header.WebAnnotation.annotations": "Annotations",
-  "layout.box.header.WebAnnotation.citations": "Cited in",
+  "layout.box.header.WebAnnotation.citations": "Cited in"
+  "layout.box.header.WebAnnotation.relationmirador": "Annotated Image",
 
   "layout.box.header.Manuscript.details": "Details",
   "layout.box.header.Manuscript.relationplace": "Place",

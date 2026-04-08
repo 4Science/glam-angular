@@ -17819,6 +17819,8 @@
   "layout.box.header.WebAnnotation.annotations": "Annotazioni",
   //"layout.box.header.WebAnnotation.citations": "Cited in",
   "layout.box.header.WebAnnotation.citations": "Citato in",
+  //"layout.box.header.WebAnnotation.relationmirador": "Annotated Image",
+  "layout.box.header.WebAnnotation.relationmirador": "Immagine Annotata",
 
   // "layout.box.header.Aggregation.aggregationdescription": "Description",
   "layout.box.header.Aggregation.aggregationdescription": "Descrizione",
