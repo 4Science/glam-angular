@@ -1,5 +1,6 @@
 @if ((currentMapModes$ | async).includes(viewModeEnum.Timeline)) {
-  <ngb-accordion class="mb-3" [activeIds]="'timeline-panel'" #timelineAcc="ngbAccordion">
+  <ngb-accordion class="mb-3" [activeIds]="'timeline-panel'" #timelineAcc="ngbAccordion"
+                 [attr.aria-label]="'timeline.info' | translate">
     <ngb-panel id="timeline-panel">
       <ng-template ngbPanelTitle>
         <span class="mr-2" aria-hidden="true">
@@ -25,7 +26,8 @@
 }
 
 @if ((currentMapModes$ | async).includes(viewModeEnum.GeospatialMap)) {
-  <ngb-accordion class="mb-3" [activeIds]="'geospatial-map-panel'" #geoAcc="ngbAccordion">
+  <ngb-accordion class="mb-3" [activeIds]="'geospatial-map-panel'" #geoAcc="ngbAccordion"
+                 [attr.aria-label]="'geospatial.map.info' | translate">
     <ngb-panel id="geospatial-map-panel">
       <ng-template ngbPanelTitle>
         <span class="mr-2" aria-hidden="true">

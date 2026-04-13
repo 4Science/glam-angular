@@ -11518,8 +11518,14 @@
   // "timeline.label": "Timeline View",
   "timeline.label": "Visualizzazione cronologica",
 
+  // "timeline.info": "This section displays the results in the list below using a timeline",
+  "timeline.info": "In questa sezione sono visualizzati i risultati presenti nell’elenco sottostante mediante una linea temporale",
+
   // "geospatial.map.label": "Geospatial Map Filters",
   "geospatial.map.label": "Filtri su mappa",
+
+  // "geospatial.map.info": "This section displays the results listed below, geolocated on a map",
+  "geospatial.map.info": "In questa sezione sono visualizzati i risultati presenti nell’elenco sottostante geolocalizzati su mappa",
 
   // "social.component.title": "Social Share",
   // TODO New key - Add a translation
