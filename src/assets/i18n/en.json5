@@ -7174,7 +7174,11 @@
 
   "timeline.label": "Timeline View",
 
+  "timeline.info": "This section displays the results in the list below using a timeline",
+
   "geospatial.map.label": "Geospatial Map Filters",
+
+  "geospatial.map.info": "This section displays the results listed below, geolocated on a map",
 
   "selectable-list-item-control.deselect": "Deselect item",
 
