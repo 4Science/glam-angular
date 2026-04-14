@@ -239,7 +239,11 @@ export abstract class SliderComponent implements OnInit {
           this.itemList = [...this.itemList, ...items];
           this.itemsUpdated.emit(this.itemList);
           this.hasMoreToLoad = this.itemList.length < searchResult.totalElements;
-          return this.bitstreamImagesService.getItemToImageMap(items);
+          if (!hasValue(this.bundle) || this.bundle === 'ORIGINAL') {
+            return this.bitstreamImagesService.getItemToImageMap(items, undefined, { elementsPerPage: 1 });
+          } else {
+            return this.bitstreamImagesService.getPrimaryBitstreamInNonOriginalBundleItemToImageMap(items, this.bundle, { elementsPerPage: 1 });
+          }
         } else {
           return null;
         }
