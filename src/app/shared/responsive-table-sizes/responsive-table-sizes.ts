@@ -22,6 +22,9 @@ export class ResponsiveTableSizes {
    * @param end   Index of the last column (inclusive)
    */
   combineColumns(start: number, end: number): ResponsiveColumnSizes {
+    if (!hasValue(this.columns) || start < 0 || end < 0 || end >= this.columns.length) {
+      return undefined;
+    }
     if (start < end && hasValue(this.columns[start]) && hasValue(this.columns[end])) {
       let xs = this.columns[start].xs;
       let sm = this.columns[start].sm;
