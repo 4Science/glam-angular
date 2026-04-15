@@ -10828,6 +10828,8 @@
   "layout.box.header.PersonalAnnotation.relationitem": "Item",
   "layout.box.header.PersonalAnnotation.annotations": "Annotations",
   "layout.box.header.PersonalAnnotation.citations": "Cited in",
+  "layout.box.header.PersonalAnnotation.glam.item": "Annotated Image",
+  "layout.box.header.PersonalAnnotation.relationmirador": "Annotated Image",
 
   "layout.box.header.Picture.details": "Description",
   "layout.box.header.Picture.annotations": "Annotations",
@@ -10908,6 +10910,7 @@
   "layout.box.header.WebAnnotation.relationannotation": "Annotation",
   "layout.box.header.WebAnnotation.annotations": "Annotations",
   "layout.box.header.WebAnnotation.citations": "Cited in",
+  "layout.box.header.WebAnnotation.glam.item": "Annotated Image",
   "layout.box.header.WebAnnotation.relationmirador": "Annotated Image",
 
   "layout.box.header.Manuscript.details": "Details",
