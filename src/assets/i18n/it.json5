@@ -17825,6 +17825,8 @@
   "layout.box.header.WebAnnotation.annotations": "Annotazioni",
   //"layout.box.header.WebAnnotation.citations": "Cited in",
   "layout.box.header.WebAnnotation.citations": "Citato in",
+  // "layout.box.header.WebAnnotation.glam.item": "Annotated Image",
+  "layout.box.header.WebAnnotation.glam.item": "Immagine Annotata",
   //"layout.box.header.WebAnnotation.relationmirador": "Annotated Image",
   "layout.box.header.WebAnnotation.relationmirador": "Immagine Annotata",
 
@@ -18119,6 +18121,10 @@
   "layout.box.header.PersonalAnnotation.annotations": "Annotazioni",
   //"layout.box.header.PersonalAnnotation.citations": "Cited in",
   "layout.box.header.PersonalAnnotation.citations": "Citato in",
+  // "layout.box.header.PersonalAnnotation.glam.item": "Annotated Image",
+  "layout.box.header.PersonalAnnotation.glam.item": "Immagine Annotata",
+  // "layout.box.header.PersonalAnnotation.relationmirador": "Annotated Image",
+  "layout.box.header.PersonalAnnotation.relationmirador": "Immagine Annotata",
 
   //"layout.box.header.StaticPage.annotations": "Annotations",
   "layout.box.header.StaticPage.annotations": "Annotazioni",
