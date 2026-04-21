@@ -17449,6 +17449,8 @@
   "layout.tab.header.JournalFonds.details": "Consultazione Analitica",
   // "layout.tab.header.JournalFonds.journalfondscontext": "Journal Fonds Context",
   "layout.tab.header.JournalFonds.journalfondscontext": "Consulta il Periodico",
+  //"layout.tab.header.JournalFonds.items": "Journal Files",
+  "layout.tab.header.JournalFonds.items": "Fascicoli del Periodico",
   // "layout.tab.header.JournalFonds.children": "Journal Fonds Children",
   "layout.tab.header.JournalFonds.children": "Livello di descrizione inferiore",
   // "layout.tab.header.JournalFonds.relations": "Relations",
