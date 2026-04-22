@@ -106,7 +106,7 @@ export class SliderBrowseElementsComponent extends AbstractBrowseElementsCompone
 
     if (isPlatformBrowser(this.platformId)) {
       this.itemToImageHrefMap$ = this.searchResultArray$.pipe(
-        switchMap((res) => this.bitstreamImagesService.getItemToImageMap(res as Item[], this.topSection.bundle)),
+        switchMap((res) => this.bitstreamImagesService.getItemToImageMap(res as Item[], this.topSection.bundle ?? 'ORIGINAL')),
       );
 
       this.selectedSearchResultArray$ = combineLatest([
