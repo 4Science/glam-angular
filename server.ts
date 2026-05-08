@@ -210,23 +210,7 @@ export function app() {
   * Adapt headers to allow embedding of IIIF viewer in authorized pages
   */
   server.get('/iiif/mirador/index.html', (req, res) => {
-    const referer = req.headers.referer;
-
-    if (referer && !referer.startsWith('/')) {
-      try {
-        const origin =  new URL(referer).origin;
-        if (IIIF_ALLOWED_ORIGINS.includes(origin)) {
-          console.info('Found allowed origin, setting headers for IIIF viewer');
-          // CORS header
-          res.setHeader('Access-Control-Allow-Origin', origin);
-          // CSP for iframe embedding
-          res.setHeader('Content-Security-Policy', `frame-ancestors ${origin};`);
-          console.info('Headers have been set ', res.getHeader('Access-Control-Allow-Origin'), res.getHeader('Content-Security-Policy'));
-        }
-      } catch (error) {
-        console.error('An error occurred setting security headers in response:', error);
-      }
-    }
+    addAllowedOriginsHeader(req, res);
 
     res.sendFile(miradorHtml, (err) => {
       if (err) {
@@ -745,6 +729,7 @@ function redirectManifest(req, res) {
         if (response.status === 200) {
           const newUrl = `${environment.rest.baseUrl}/iiif/${response.data.id}/manifest`;
           console.info('Manifest found, redirect to ', newUrl);
+          addAllowedOriginsHeader(req, res);
           res.redirect(newUrl);
         }
       })
@@ -760,6 +745,19 @@ function redirectManifest(req, res) {
   }
 }
 
+function addAllowedOriginsHeader(req, res) {
+  const referer = req.headers.referer;
+
+  const origin =  new URL(referer).origin;
+  if (IIIF_ALLOWED_ORIGINS.includes(origin)) {
+    console.info('Found allowed origin, setting headers for IIIF viewer');
+    // CORS header
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    // CSP for iframe embedding
+    res.setHeader('Content-Security-Policy', `frame-ancestors ${origin};`);
+    console.info('Headers have been set ', res.getHeader('Access-Control-Allow-Origin'), res.getHeader('Content-Security-Policy'));
+  }
+}
 // Webpack will replace 'require' with '__webpack_require__'
 // '__non_webpack_require__' is a proxy to Node 'require'
 // The below code is to ensure that the server is run only when not requiring the bundle.
