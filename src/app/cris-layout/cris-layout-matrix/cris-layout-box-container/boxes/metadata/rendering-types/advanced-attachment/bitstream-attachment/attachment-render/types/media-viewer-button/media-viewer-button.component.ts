@@ -55,7 +55,7 @@ export class MediaViewerButtonComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.showButton$ = this.authorizationService.isAuthorized(FeatureID.CanDownload, this.bitstream?.self ?? undefined);
+    this.showButton$ = this.authorizationService.isAuthorized(FeatureID.CanView, this.bitstream?.self ?? undefined);
   }
 
   async openViewer() {

@@ -56,7 +56,7 @@ export class PdfViewerButtonComponent implements OnInit {
   canOpenPdf$: Observable<boolean>;
 
   ngOnInit(): void {
-    this.canOpenPdf$ = this.authorizationService.isAuthorized(FeatureID.CanDownload, isNotEmpty(this.bitstream) ? this.bitstream.self : undefined);
+    this.canOpenPdf$ = this.authorizationService.isAuthorized(FeatureID.CanView, isNotEmpty(this.bitstream) ? this.bitstream.self : undefined);
   }
 
   public async openPdfViewer() {
