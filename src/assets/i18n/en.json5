@@ -2903,6 +2903,8 @@
 
   "date.short-months.dec": "Dec",
 
+  "date.bce-suffix": "B.C.",
+
   "dataset.listelement.badge": "Dataset",
 
   "dspaceitem.listelement.badge": "Item",

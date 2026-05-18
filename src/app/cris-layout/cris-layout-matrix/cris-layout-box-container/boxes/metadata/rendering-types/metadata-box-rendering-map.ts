@@ -4,6 +4,7 @@ import { LongmarkdownComponent } from 'src/app/cris-layout/cris-layout-matrix/cr
 import { AdvancedAttachmentComponent } from './advanced-attachment/advanced-attachment.component';
 import { AttachmentComponent } from './attachment/attachment.component';
 import { BackgroundComponent } from './background/background.component';
+import { BcDateComponent } from './bc-date/bc-date.component';
 import { BrowseComponent } from './browse/browse.component';
 import { CcLicenseLargeComponent } from './cc-license-large/cc-license-large.component';
 import { CcLicenseSmallComponent } from './cc-license-small/cc-license-small.component';
@@ -142,5 +143,9 @@ export const layoutBoxesMap = new Map<FieldRenderingType, MetadataBoxFieldRender
   [FieldRenderingType.MIRADORLINK, {
     componentRef: MiradorLinkComponent,
     structured: true,
+  } as MetadataBoxFieldRenderOptions],
+  [FieldRenderingType.BCDATE, {
+    componentRef: BcDateComponent,
+    structured: false,
   } as MetadataBoxFieldRenderOptions],
 ]);

@@ -30,6 +30,11 @@ export class BcDateLabelPipe implements PipeTransform {
 
   private readonly months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
   private readonly i18nMonths = this.months.map(month => this.translateService.instant(`date.short-months.${month}`));
+  private readonly bceSuffix = this.translateService.instant('date.bce-suffix');
+
+  private appendBce(label: string, negative: boolean): string {
+    return negative ? `${label} ${this.bceSuffix}` : label;
+  }
 
   transform(value: string | null | undefined): string {
     if (value === null || value === undefined) {
@@ -60,8 +65,7 @@ export class BcDateLabelPipe implements PipeTransform {
 
     // Only year provided: show year only
     if (parts.length === 1) {
-      const label = `${Math.abs(year)}`;
-      return negative ? `${label} B.C.` : label;
+      return this.appendBce(`${Math.abs(year)}`, negative);
     }
 
     // Year and month provided: validate month and show Month Year
@@ -71,8 +75,7 @@ export class BcDateLabelPipe implements PipeTransform {
     }
 
     if (parts.length === 2) {
-      const label = `${this.i18nMonths[month - 1]}, ${Math.abs(year)}`;
-      return negative ? `${label} B.C.` : label;
+      return this.appendBce(`${this.i18nMonths[month - 1]}, ${Math.abs(year)}`, negative);
     }
 
     // Year, month and day provided: validate day and show Month Day Year
@@ -81,7 +84,6 @@ export class BcDateLabelPipe implements PipeTransform {
       return raw; // invalid day
     }
 
-    const label = `${this.i18nMonths[month - 1]} ${day}, ${Math.abs(year)}`;
-    return negative ? `${label} B.C.` : label;
+    return this.appendBce(`${this.i18nMonths[month - 1]} ${day}, ${Math.abs(year)}`, negative);
   }
 }
