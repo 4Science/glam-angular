@@ -33,5 +33,6 @@ export enum FieldRenderingType {
   CCLICENSEFULL = 'CCLICENSEFULL',
   CCLICENSE = 'CCLICENSE',
   MIRADORLINK = 'MIRADORLINK',
+  BCDATE = 'BCDATE',
 
 }

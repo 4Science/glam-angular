@@ -4594,6 +4594,9 @@
   // "date.short-months.dec": "Dec",
   "date.short-months.dec": "Dic",
 
+  // "date.bce-suffix": "B.C.",
+  "date.bce-suffix": "a.C.",
+
   // "dataset.listelement.badge": "Dataset",
   // TODO Source message changed - Revise the translation
   "dataset.listelement.badge": "Dataset",
